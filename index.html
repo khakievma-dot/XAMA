@@ -151,6 +151,13 @@
   .install small { grid-row: 2; font-size: .92rem; color: var(--muted); }
   .install .ic { grid-column: 2; grid-row: 1 / 3; width: 24px; height: 24px; }
   .downloads .install:hover { background: var(--hover); border-color: var(--ink); }
+  .guide {
+    display: flex; align-items: center; gap: 10px; padding: 11px 15px; margin-top: 12px;
+    background: var(--tray); border-radius: 14px; font-size: .95rem; line-height: 1.4;
+  }
+  .guide:hover { background: var(--hover); }
+  .guide .ic:last-child { margin-left: auto; width: 17px; }
+  .guide small { display: block; color: var(--muted); font-size: .9rem; }
   .next { margin-top: 26px; }
   .next ol { padding: 0; list-style: none; counter-reset: step; }
   .next li { margin-top: 11px; position: relative; padding-left: 35px; counter-increment: step; color: var(--muted); }
@@ -229,7 +236,7 @@
     .type { width: 74px; }
     .brand .ic { width: 25px; height: 25px; }
     nav { gap: 18px; font-size: .9rem; }
-    nav a:first-child { display: none; }
+    nav a:not(.help) { display: none; }
     #theme-toggle { width: 40px; height: 40px; }
     .choice { padding: 18px 0 10px; }
     h1 { font-size: clamp(1.63rem,7.5vw,2.15rem); }
@@ -320,6 +327,7 @@
       <path d="M10 14a4.8 4.8 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 10a4.8 4.8 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/>
     </symbol>
     <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="movie" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l5.5-3.5Z" fill="currentColor" stroke-width="1"/></symbol>
     <symbol id="apple" viewBox="0 0 24 24">
       <path fill="currentColor" stroke="none" d="M17.34 1a5.04 5.04 0 0 1-1.28 3.64 4.47 4.47 0 0 1-3.53 1.64 4.88 4.88 0 0 1 1.23-3.52A5.24 5.24 0 0 1 17.34 1ZM20.9 8.44a5.21 5.21 0 0 0-2.55 4.41 5.01 5.01 0 0 0 3.09 4.55 12.14 12.14 0 0 1-1.63 3.19c-1.01 1.42-2.03 2.75-3.63 2.71-1.51-.03-2.01-.91-3.82-.91-1.78 0-2.38.88-3.84.94-1.55.05-2.71-1.46-3.71-2.89C2.77 17.5 1.2 12.13 3.3 8.56A5.68 5.68 0 0 1 8.13 5.8c1.52-.04 2.95 1 3.86 1 .9 0 2.6-1.23 4.41-1.07a5.54 5.54 0 0 1 4.5 2.71Z"/>
     </symbol>
@@ -389,6 +397,7 @@
       </a>
       <nav aria-label="Быстрые ссылки">
         <a href="#main">Скачать клиент</a>
+        <a href="happ/">Happ на телефоне</a>
         <a class="help" href="https://lk.xama.life/support" target="_blank" rel="noopener">
           <svg class="ic" aria-hidden="true"><use href="#support"/></svg>Поддержка
         </a>
@@ -457,6 +466,11 @@
             <svg class="ic" aria-hidden="true"><use href="#download"/></svg>
           </a>
         </div>
+        <a class="guide" href="happ/#ios">
+          <svg class="ic" aria-hidden="true"><use href="#movie"/></svg>
+          <span>Как обновить Happ и перенести подписку<small>Версия из российского App Store больше не обновляется.</small></span>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+        </a>
       </div>
       <div id="android" class="plat-panel">
         <h3 class="fallback">Android</h3>
@@ -471,6 +485,11 @@
             <svg class="ic" aria-hidden="true"><use href="#download"/></svg>
           </a>
         </div>
+        <a class="guide" href="happ/#android">
+          <svg class="ic" aria-hidden="true"><use href="#movie"/></svg>
+          <span>Как установить Happ из APK и подключиться</span>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+        </a>
       </div>
       <div id="pc" class="plat-panel">
         <h3 class="fallback">Windows</h3>
@@ -552,6 +571,7 @@
           <div class="faq-body">
             <p>На <a href="#android">Android</a> выберите одно приложение. Для Happ скачайте файл <b>Happ.apk</b> на FilesHub и откройте его для установки. Incy доступен в Google Play.</p>
             <p>На <a href="#ios">iPhone и iPad</a> подходят оба приложения. Если у вас российский App Store, сначала <a href="#q-ios">смените регион аккаунта Apple</a>.</p>
+            <p>Пошаговые инструкции с видео для <a href="happ/#android">Android</a> и <a href="happ/#ios">iPhone и iPad</a>.</p>
           </div>
         </details>
         <details class="faq-item" name="faq" id="q-ios" data-keywords="айфон айпад иос ios appstore инси хапп регион страна">
@@ -560,6 +580,14 @@
             <p>Если в аккаунте Apple выбрана Россия, перед установкой Incy или Happ смените регион App Store. Выберите страну, где доступны приложения, например Казахстан или США.</p>
             <p>Откройте «Настройки», нажмите на своё имя и выберите «Медиаматериалы и покупки». При необходимости нажмите «Просмотреть», затем «Страна/регион». После смены страны вернитесь к <a href="#ios">установке на iOS</a>.</p>
             <p>Если сменить регион не получается, проверьте остаток средств и активные подписки. <a href="https://support.apple.com/ru-ru/118283" target="_blank" rel="noopener">Подробнее на сайте Apple</a>.</p>
+            <p><a href="happ/#ios">Смена региона и установка Happ с видео</a></p>
+          </div>
+        </details>
+        <details class="faq-item" name="faq" id="q-transfer" data-keywords="айфон хапп ios happ plus обновить обновление видео">
+          <summary>Как перенести подписку в новый Happ на iPhone?<svg class="ic plus" aria-hidden="true"><use href="#plus"/></svg></summary>
+          <div class="faq-body">
+            <p>Версия Happ из российского App Store больше не обновляется. <a href="happ/#ios">Установите глобальную версию</a> и оставьте старую на телефоне, пока не проверите подключение в новой.</p>
+            <p>Если новый Happ уже установлен, переходите сразу к <a href="happ/#transfer">переносу подписки с видео</a>.</p>
           </div>
         </details>
         <details class="faq-item" name="faq" id="q-connect">

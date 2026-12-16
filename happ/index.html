@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#090909">
+<title>Как настроить Happ на iPhone и Android | XAMA</title>
+<meta name="description" content="Пошаговые инструкции с видео. Смена региона App Store, установка Happ из APK на Android и перенос подписки XAMA.">
+<link rel="canonical" href="https://xama.life/happ/">
+<meta property="og:title" content="Как настроить Happ на телефоне | XAMA">
+<meta property="og:description" content="Установка на iPhone, iPad и Android. Как перенести подписку в новую версию. Видео и пошаговые инструкции.">
+<meta property="og:url" content="https://xama.life/happ/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://xama.life/og-image.png">
+<link rel="icon" type="image/svg+xml" href="../xama-icon.svg">
+<script>
+  document.documentElement.classList.add('js');
+  try {
+    if (localStorage.getItem('xama-theme') === 'light') document.documentElement.dataset.theme = 'light';
+  } catch {}
+</script>
+<style>
+  :root {
+    color-scheme: dark;
+    --paper: #090909;
+    --ink: #fafafa;
+    --muted: #b6b6b6;
+    --line: #2c2c2c;
+    --tray: #171717;
+    --hover: #242424;
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --paper: #fafafa;
+    --ink: #101010;
+    --muted: #575757;
+    --line: #d6d6d6;
+    --tray: #efefef;
+    --hover: #e6e6e6;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-padding-top: 20px; }
+  body {
+    margin: 0; color: var(--ink); background: var(--paper);
+    font: 1rem/1.5 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    letter-spacing: -.014em; -webkit-font-smoothing: antialiased;
+  }
+  :is(h1,h2,h3,p,ol,figure) { margin: 0; }
+  h1 { font-size: clamp(2.35rem,4vw,3.3rem); line-height: 1.12; letter-spacing: -.052em; text-align: center; }
+  h2 { font-size: clamp(1.7rem,2.55vw,2.05rem); line-height: 1.16; letter-spacing: -.042em; }
+  h3 { font-size: 1.09rem; line-height: 1.32; letter-spacing: -.02em; }
+  a { color: inherit; text-decoration: none; }
+  p a { color: var(--ink); text-decoration: underline; text-underline-offset: .21em; }
+  button { font: inherit; color: inherit; padding: 0; border: 0; background: none; }
+  button, summary { cursor: pointer; }
+  summary { display: flex; align-items: center; list-style: none; gap: 12px; }
+  summary::-webkit-details-marker { display:none; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  .symbols, .skip:not(:focus) {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  .skip:focus { position: fixed; top: 10px; left: 10px; z-index: 20; padding: 12px; background: var(--paper); }
+  .ic {
+    width: 21px; height: 21px; flex: none; display: block; fill: none; stroke: currentColor;
+    stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8;
+  }
+  .plus { margin-left: auto; transition: transform .18s ease; }
+  details[open] > summary .plus { transform: rotate(45deg); }
+  .wrap { width: min(940px,100% - max(8vw, 36px)); margin-inline: auto; }
+  .bar, .brand, nav, .help, .foot { display: flex; align-items: center; }
+  .bar { justify-content: space-between; gap: 12px; }
+  .bar { min-height: 76px; }
+  .brand { gap: 10px; }
+  .brand .ic { width: 30px; height: 30px; }
+  .type { width: 91px; height: 19px; }
+  nav { gap: 30px; font-weight: 500; font-size: .94rem; color: var(--muted); }
+  nav a, .foot a { padding-block: 12px; }
+  .help { gap: 8px; }
+  .help .ic { width: 18px; height: 18px; }
+  #theme-toggle { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid var(--line); border-radius: 50%; }
+  .moon, [data-theme="light"] .sun { display: none; }
+  [data-theme="light"] .moon { display: block; }
+  nav a:hover, .foot a:hover { color: var(--ink); }
+  #theme-toggle:hover { background: var(--tray); }
+
+  .foot {
+    gap: 24px; padding-block: 10px calc(10px + env(safe-area-inset-bottom)); color: var(--muted);
+    border-top: 1px solid var(--line); font-size: .925rem;
+  }
+  .foot img { width: 68px; height: 68px; object-fit: cover; border-radius: 50%; }
+  .foot span { margin-right: auto; }
+  .intro { padding: clamp(22px,3vw,42px) 0 30px; text-align: center; }
+  .platforms {
+    display: flex; padding: 4px; background: var(--tray); border-radius: 30px;
+    max-width: 366px; margin: 24px auto 0; gap: 4px; border: 1px solid var(--line);
+  }
+  .platforms a {
+    flex: 1; display: flex; align-items: center; justify-content: center; min-height: 46px; gap: 8px;
+    border-radius: 26px; font-size: .99rem; font-weight: 600; color: var(--muted);
+  }
+  .platforms a:hover { background: var(--hover); color: var(--ink); }
+  .platforms a[aria-current] { color: var(--paper); background: var(--ink); }
+  /* Оставляем переключатель в поле зрения и при прямой ссылке на платформу. */
+  .js :is(#ios, #android) { scroll-margin-top: 38rem; }
+  .platforms .ic { width: 20px; height: 20px; }
+  .intro p { color: var(--muted); line-height: 1.5; max-width: 62ch; margin: 20px auto 0; text-wrap: balance; }
+  .intro .jump { display: inline-flex; gap: 7px; align-items: center; padding: 10px 0 0; font-weight: 500; }
+  .jump:hover, .source:hover, summary:hover { text-decoration: underline; text-underline-offset: .24em; }
+  .jump .ic, .source .ic { width: 16px; height: 16px; }
+  .topic {
+    padding-block: clamp(28px,4vw,48px); border-top: 1px solid var(--line);
+    display: grid; grid-template-columns: minmax(0,1fr) 35%; gap: 22px 6%; align-items: start;
+    grid-template-areas: "title movie" "steps movie";
+  }
+  .topic h2 { grid-area: title; font-size: clamp(1.55rem,2.7vw,2rem); }
+  .steps { grid-area: steps; }
+  .steps ol { padding: 0; list-style: none; counter-reset: step; }
+  .steps li { position: relative; padding-left: 42px; counter-increment: step; }
+  .steps li + li { margin-top: 22px; }
+  .steps li::before {
+    content: counter(step); position: absolute; top: -3px; left: 0; display: grid; place-items: center;
+    border: 1px solid var(--line); background: var(--tray); border-radius: 50%;
+    color: var(--ink); font-size: .9rem; font-weight: 600; width: 28px; height: 28px;
+  }
+  .steps p { margin-top: 6px; color: var(--muted); text-wrap: pretty; }
+  strong { font-weight: 600; color: var(--ink); }
+  .action {
+    display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+    padding: 12px 19px; margin-top: 15px; background: var(--ink); color: var(--paper);
+    border-radius: 13px; font-weight: 600; font-size: .97rem; line-height: 1.5;
+  }
+  .action:hover, .account a:hover { opacity: .8; }
+  .action .ic { width: 19px; height: 19px; }
+  .steps > p { margin-top: 22px; }
+  .steps details { margin-top: 18px; border-top: 1px solid var(--line); }
+  .steps summary { min-height: 46px; line-height: 1.35; font-weight: 500; padding: 14px 0 4px; }
+  .steps summary .ic { width: 18px; }
+  .steps details p { margin: 10px 0 0; }
+  .media { grid-area: movie; }
+  .poster {
+    display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between;
+    position: relative; overflow: hidden; isolation: isolate; min-height: 214px; color: white; padding: 23px; gap: 14px;
+    background: radial-gradient(ellipse at 86% 22%,#414141 0%,transparent 63%), linear-gradient(115deg,#1d1d1d,#101010);
+    border-radius: 21px; box-shadow: inset 0 1px 0 #ffffff35, inset 0 0 0 1px #ffffff20;
+  }
+  .poster:focus-visible { outline-color: var(--ink); }
+  .mockup { position: absolute; width: 50%; right: -3%; top: 16%; z-index: -1; transform: rotate(12deg); transition: transform .32s; }
+  .poster:hover .mockup { transform: translate(-2%,-3%) rotate(9deg); }
+  .play { display: grid; place-items: center; width: 56px; height: 56px; background: #fff; border-radius: 50%; }
+  .play svg { width: 23px; height: 23px; fill: #0c0c0c; }
+  .poster:hover .play { box-shadow: 0 0 0 6px #ffffff1a; }
+  .caption { max-width: 58%; text-shadow: 0 1px 7px #000; font-size: 1.16rem; letter-spacing: -.024em; line-height: 1.2; font-weight: 600; }
+  .caption small { display: block; margin-top: 7px; color: #cecece; font-size: .89rem; letter-spacing: -.012em; font-weight: 400; }
+  .source { color: var(--muted); display: inline-flex; align-items: center; gap: 6px; font-size: .92rem; padding: 12px 0; }
+  .connect { grid-template-areas: "title login" "steps login"; }
+  .account { grid-area: login; padding: 22px; background: var(--tray); border-radius: 20px; }
+  .account p { margin: 6px 0 16px; color: var(--muted); font-size: .97rem; }
+  .account a { min-height: 46px; text-align: center; width: 100%; margin-top: 0; }
+  .account a:last-child { background: none; color: var(--ink); border: 1px solid var(--muted); margin-top: 10px; }
+  html:has(dialog[open]) { overflow: hidden; }
+  dialog {
+    margin: auto; padding: 0; background: #111; color: #fafafa; width: min(94vw, var(--width,540px));
+    max-height: 96vh; max-height: 96dvh; max-width: 96vw; border: 1px solid #444; border-radius: 18px;
+  }
+  dialog::backdrop { background: #000c; }
+  .player-head { padding: 8px 10px 8px 18px; display: flex; align-items: center; gap: 12px; justify-content: space-between; }
+  .player-head h2 { font-size: 1.08rem; letter-spacing: -.024em; }
+  .player-head button { display: grid; place-items: center; border-radius: 50%; background: #303030; width: 40px; height: 40px; }
+  .player-head .ic { transform: rotate(45deg); }
+  video { display: block; width: 100%; max-height: calc(94vh - 110px); max-height: calc(94dvh - 110px); background: #000; }
+  #failure { padding: 12px 18px 0; font-size: .94rem; }
+  #external { display: block; padding: 12px 18px; color: #ddd; font-size: .92rem; text-decoration: underline; text-underline-offset: 3px; }
+  html:not(.js) #theme-toggle { display: none; }
+  @media (max-width: 760px) {
+    .wrap { max-width: 520px; }
+    .bar { min-height: 60px; }
+    .type { width: 74px; }
+    .brand { gap: 8px; }
+    .brand .ic { width: 25px; height: 25px; }
+    nav { gap: 16px; font-size: .9rem; }
+    nav a:first-child, .help .ic { display: none; }
+    #theme-toggle { width: 40px; height: 40px; }
+    .intro { padding: 18px 0 21px; }
+    h1 { font-size: clamp(1.78rem,8vw,2.15rem); }
+    .platforms { margin-top: 18px; }
+    .platforms a { min-height: 42px; font-size: .94rem; gap: 6px; }
+    .intro p { margin-top: 16px; font-size: .96rem; }
+    .intro .jump { font-size: .93rem; }
+    .topic { grid-template-columns: 1fr; grid-template-areas: "title" "movie" "steps"; padding: 24px 0; gap: 17px; }
+    .topic h2 { font-size: 1.49rem; }
+    .poster { min-height: 152px; padding: 17px 19px; border-radius: 17px; gap: 12px; }
+    .mockup { width: min(43%,162px); right: 2%; top: 12%; }
+    .caption { font-size: 1.12rem; max-width: 60%; }
+    .play { width: 46px; height: 46px; }
+    .play svg { width: 20px; height: 20px; }
+    .source { padding-bottom: 5px; }
+    .steps li { padding-left: 37px; }
+    .steps li + li { margin-top: 19px; }
+    .steps li::before { width: 25px; height: 25px; top: -2px; }
+    .steps h3 { font-size: 1.045rem; }
+    .steps p { font-size: .97rem; }
+    .action { width: 100%; font-size: .93rem; padding-inline: 8px; }
+    .connect { grid-template-areas: "title" "login" "steps"; }
+    .account { padding: 17px; }
+    .foot { font-size: .85rem; gap: 12px; flex-wrap: wrap; }
+    .foot img { width: 40px; height: 40px; }
+  }
+  @media (max-width: 370px) {
+    .foot img, .jump .ic { display: none; }
+    .foot { gap: 8px; font-size: .8rem; }
+    .platforms a { font-size: .88rem; }
+    .mockup { right: 0; }
+    .intro .jump { font-size: .85rem; }
+    .poster { min-height: 142px; }
+    .action { font-size: .89rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="mark" viewBox="82 82 348 348">
+      <path d="M106 106 406 406M406 106 106 406" stroke-width="30"/>
+      <path d="m172 106 84 84 84-84M172 406l84-84 84 84M106 172l84 84-84 84m300-168-84 84 84 84" stroke-width="18"/>
+    </symbol>
+    <symbol id="wordmark" viewBox="0 0 506 96">
+      <g fill="currentColor" fill-rule="evenodd">
+        <path d="M1 0h38l22 30L84 0h36L80 47l41 49H83L60 65 37 96H0l41-49z"/>
+        <path id="letter-a" d="M124 96 168 0h38l44 96h-34l-7-17h-45l-7 17zm49-39h27l-13.5-33z"/>
+        <path d="M255 96V0h39l20 48 20-48h39v96h-29V41l-22 55h-17l-22-55v55z"/>
+        <use href="#letter-a" x="256"/>
+      </g>
+    </symbol>
+    <symbol id="support" viewBox="0 0 24 24">
+      <path d="M3 14v-3a9 9 0 1 1 18 0v5c0 3-2 5-5 5h-3"/>
+      <rect x="3" y="11" width="4.5" height="7" rx="2"/><rect x="16.5" y="11" width="4.5" height="7" rx="2"/>
+    </symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="apple" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M17.34 1a5.04 5.04 0 0 1-1.28 3.64 4.47 4.47 0 0 1-3.53 1.64 4.88 4.88 0 0 1 1.23-3.52A5.24 5.24 0 0 1 17.34 1ZM20.9 8.44a5.21 5.21 0 0 0-2.55 4.41 5.01 5.01 0 0 0 3.09 4.55 12.14 12.14 0 0 1-1.63 3.19c-1.01 1.42-2.03 2.75-3.63 2.71-1.51-.03-2.01-.91-3.82-.91-1.78 0-2.38.88-3.84.94-1.55.05-2.71-1.46-3.71-2.89C2.77 17.5 1.2 12.13 3.3 8.56A5.68 5.68 0 0 1 8.13 5.8c1.52-.04 2.95 1 3.86 1 .9 0 2.6-1.23 4.41-1.07a5.54 5.54 0 0 1 4.5 2.71Z"/>
+    </symbol>
+    <symbol id="android-icon" viewBox="0 0 24 24">
+      <path d="m5.3 4.5 2.1 3.6m11.3-3.6-2.1 3.6"/>
+      <path stroke="none" fill="currentColor" fill-rule="evenodd" d="M.6 17.9a11.4 11.4 0 0 1 22.8 0ZM6 13a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0m9.7 0a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0"/>
+    </symbol>
+    <symbol id="download" viewBox="0 0 24 24">
+      <path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>
+    </symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4Q6 2 8 3L21 11Q23 12 21 13L8 21Q6 22 6 20Z"/></symbol>
+    <linearGradient id="frame" x1="20%" y1="0%" x2="53%" y2="100%">
+      <stop stop-color="#f8f8f8"/><stop offset=".08" stop-color="#686868"/><stop offset=".2" stop-color="#f8f8f8"/>
+      <stop offset=".35" stop-color="#888"/><stop offset=".6" stop-color="#282828"/><stop offset=".7" stop-color="#ddd"/>
+      <stop offset="1" stop-color="#050505"/>
+    </linearGradient>
+    <linearGradient id="glass" x2="48%" y2="85%">
+      <stop stop-color="#3d3d3d"/><stop offset=".38" stop-color="#111"/><stop offset="1" stop-color="#202020"/>
+    </linearGradient>
+    <symbol id="phone" viewBox="0 0 180 345">
+      <rect x="3" y="1" width="172" height="340" rx="33" fill="url(#frame)"/>
+      <path d="M4 35v65m0 7v26m0 4v26m171-74v42" fill="none" stroke="#797979" stroke-width="4" stroke-linecap="round"/>
+      <rect x="8" y="3" width="166" height="335" rx="31" fill="#030303" stroke="#555"/>
+      <rect x="14" y="9" width="154" height="323" rx="26" fill="url(#glass)"/>
+      <rect x="67" y="15" width="48" height="12" rx="6" fill="#030303"/>
+      <circle cx="107" cy="21" r="2" fill="#424242"/>
+      <path d="M38 156h105m-105 36h105m-105 36h105" stroke="#ffffff17" stroke-width="27" stroke-linecap="round"/>
+      <path d="M37 156h56m-56 36h85m-85 36h68" stroke="#ffffff6a" stroke-width="6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="region-art" viewBox="0 0 180 345">
+      <use href="#phone"/>
+      <g transform="rotate(-27 91 89)" stroke="url(#frame)" stroke-width="2.1" fill="none">
+        <circle cx="91" cy="89" r="36"/><ellipse cx="91" cy="89" rx="18" ry="36"/>
+        <ellipse cx="91" cy="89" ry="17" rx="36"/><path d="M55 89h72M91 53v72" stroke="#ccc" stroke-width="1.7"/>
+      </g>
+    </symbol>
+    <symbol id="copy-art" viewBox="0 0 180 345">
+      <use href="#phone"/>
+      <g stroke="url(#frame)" stroke-width="2">
+        <rect x="62" y="54" width="46" height="53" rx="9" fill="#383838"/>
+        <rect x="76" y="70" width="46" height="53" rx="9" fill="url(#glass)"/>
+      </g>
+      <path d="m88 96 8 8 14-17" stroke="white" stroke-width="3" stroke-linecap="round" fill="none"/>
+    </symbol>
+    <symbol id="apk-art" viewBox="0 0 180 345">
+      <use href="#phone"/>
+      <path d="M65 121V55h35l18 18v48Z" fill="#272727" stroke="url(#frame)" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M100 55v18h18" stroke="#bbb" fill="none" stroke-width="2.5"/>
+      <path d="M91 79v28m-10-10 10 10 10-10" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+  <a class="skip" href="#main">Перейти к инструкции</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="../" aria-label="XAMA, на главную">
+        <svg class="ic" aria-hidden="true"><use href="#mark"/></svg>
+        <svg class="type" viewBox="0 0 506 96" aria-hidden="true"><use href="#wordmark"/></svg>
+      </a>
+      <nav aria-label="Быстрые ссылки">
+        <a href="../">На главную</a>
+        <a class="help" href="https://lk.xama.life/support" target="_blank" rel="noopener">
+          <svg class="ic" aria-hidden="true"><use href="#support"/></svg>Поддержка
+        </a>
+        <button id="theme-toggle" type="button" aria-label="Светлая тема" aria-pressed="false">
+          <svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9.1 9.1 0 0 1 11 3a9.1 9.1 0 1 0 10 10Z"/></svg>
+          <svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <div class="intro">
+      <h1>Как настроить Happ</h1>
+      <div class="platforms" aria-label="Устройство" role="navigation">
+        <a href="#ios"><svg class="ic" aria-hidden="true"><use href="#apple"/></svg>iPhone / iPad</a>
+        <a href="#android"><svg class="ic" aria-hidden="true"><use href="#android-icon"/></svg>Android</a>
+      </div>
+      <div data-device="ios">
+        <p>Happ из российского App Store больше не обновляется. Установите глобальную версию и перенесите подписку XAMA.</p>
+        <a class="jump" href="#transfer">Уже установили? Перенести подписку
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>
+        </a>
+      </div>
+      <div data-device="android">
+        <p>Для Android скачайте файл Happ.apk с FilesHub. Если приложение уже установлено, проверьте, есть ли в нём подписка XAMA.</p>
+        <a class="jump" href="#connect">Как подключить подписку
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <section class="topic" data-device="ios" id="ios" aria-labelledby="ios-title">
+      <h2 id="ios-title">Установка на iPhone и iPad</h2>
+      <div class="media">
+        <a class="poster" href="https://happ.info/media/happ-instrukciya-720x1280-web.mp4" data-width="380" aria-label="Смотреть видео Happ о смене региона, 39 секунд">
+          <svg class="mockup" viewBox="0 0 180 345" aria-hidden="true"><use href="#region-art"/></svg>
+          <span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+          <span class="caption"><span>Смена региона</span><small>Видео Happ · 0:39</small></span>
+        </a>
+        <a class="source" href="https://happ.info/ru/apple-region/" target="_blank" rel="noopener">Инструкция Happ со скриншотами<svg class="ic" aria-hidden="true"><use href="#out"/></svg></a>
+      </div>
+      <div class="steps">
+        <ol>
+          <li>
+            <h3>Проверьте регион App Store</h3>
+            <p>Нажмите на фото профиля в App Store, затем на своё имя. Подтвердите вход, если потребуется. Откройте «Страна/регион».</p>
+            <p>Если глобальная версия уже доступна, переходите к шагу 3.</p>
+          </li>
+          <li>
+            <h3>Выберите другую страну</h3>
+            <p>Нажмите «Изменить страну или регион», если видите этот пункт. Выберите страну, где доступен Happ, например Казахстан или США. В видео показан Казахстан.</p>
+            <p>Нажмите «Продолжить», прочитайте и примите условия Apple. Укажите адрес и способ оплаты. Если доступен вариант «Нет», можно выбрать его. Сохраните изменения.</p>
+          </li>
+          <li>
+            <h3>Установите глобальную версию Happ</h3>
+            <p>Снова откройте App Store по кнопке ниже. Нажмите «Загрузить» или «Открыть». <strong>Старое приложение пока не удаляйте.</strong></p>
+            <a class="action" href="https://apps.apple.com/app/happ-proxy-utility/id6504287215" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#apple"/></svg>Happ в App Store</a>
+          </li>
+        </ol>
+        <p>Устанавливаете Happ впервые? <a href="#connect">Добавьте подписку из кабинета</a>.</p>
+        <details>
+          <summary>Почему не меняется регион?<svg class="ic plus" aria-hidden="true"><use href="#plus"/></svg></summary>
+          <p>Проверьте баланс аккаунта Apple, незавершённые покупки и возвраты, а также семейный доступ. Остаток средств нужно потратить. Если смене страны мешает подписка Apple, отмените её продление и дождитесь конца оплаченного срока.</p>
+          <p>В новом регионе Apple может запросить местный способ оплаты. <a href="https://support.apple.com/ru-ru/118283" target="_blank" rel="noopener">Что проверить перед сменой страны</a>.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="topic" data-device="ios" id="transfer" aria-labelledby="transfer-title">
+      <h2 id="transfer-title">Перенос подписки на iPhone и iPad</h2>
+      <div class="media">
+        <a class="poster" href="https://happ.info/media/happ-subscription-transfer-web.mp4" data-width="580" aria-label="Смотреть видео Happ о переносе подписки, 26 секунд">
+          <svg class="mockup" viewBox="0 0 180 345" aria-hidden="true"><use href="#copy-art"/></svg>
+          <span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+          <span class="caption"><span>Перенос подписки</span><small>Видео Happ · 0:26</small></span>
+        </a>
+        <a class="source" href="https://happ.info/ru/subscription-transfer/" target="_blank" rel="noopener">Перенос на скриншотах Happ<svg class="ic" aria-hidden="true"><use href="#out"/></svg></a>
+      </div>
+      <div class="steps">
+        <ol>
+          <li>
+            <h3>Откройте старое приложение</h3>
+            <p>Найдите подписку XAMA, нажмите «…» и выберите «Изменить» (Edit). В ролике показан пример с Happ Plus.</p>
+          </li>
+          <li>
+            <h3>Скопируйте ссылку</h3>
+            <p>Нажмите значок копирования у поля Subscription. Не отправляйте эту ссылку другим людям. Она даёт доступ к вашей подписке.</p>
+          </li>
+          <li>
+            <h3>Вставьте её в новый Happ</h3>
+            <p>Нажмите «+» вверху справа и выберите «Вставить из буфера обмена» (Paste from Clipboard). Если iPhone запросит разрешение на вставку, подтвердите её.</p>
+          </li>
+          <li>
+            <h3>Проверьте подключение</h3>
+            <p>Отключитесь в старом приложении. В новом выберите «Авто-выбор» и нажмите кнопку подключения. Удалять прежнюю версию можно, когда убедитесь, что всё работает.</p>
+          </li>
+        </ol>
+        <p>Старое приложение уже удалено или нет ссылки? <a href="#connect">Подключитесь через кабинет XAMA</a>.</p>
+      </div>
+    </section>
+
+    <section class="topic" data-device="android" id="android" aria-labelledby="android-title">
+      <h2 id="android-title">Установка на Android</h2>
+      <div class="media">
+        <a class="poster" href="android.mp4" data-width="465" aria-label="Смотреть видео XAMA об установке APK и подключении, 35 секунд">
+          <svg class="mockup" viewBox="0 0 180 345" aria-hidden="true"><use href="#apk-art"/></svg>
+          <span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+          <span class="caption"><span>От APK до подключения</span><small>Видео XAMA · 0:35</small></span>
+        </a>
+        <a class="source" href="android.mp4" download="XAMA-Android.mp4">Скачать видео<svg class="ic" aria-hidden="true"><use href="#download"/></svg></a>
+      </div>
+      <div class="steps">
+        <ol>
+          <li>
+            <h3>Скачайте Happ.apk</h3>
+            <p>На FilesHub откройте вкладку <strong>Stable</strong>. В последнем выпуске найдите строку «Android (universal)» и нажмите на файл <strong>Happ.apk</strong>.</p>
+            <a class="action" href="https://files-hub.com/?p=android" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#download"/></svg>Открыть FilesHub</a>
+          </li>
+          <li>
+            <h3>Откройте файл</h3>
+            <p>Дождитесь загрузки. Нажмите на уведомление или найдите Happ.apk в «Загрузках» браузера.</p>
+          </li>
+          <li>
+            <h3>Подтвердите установку</h3>
+            <p>Если Android попросит разрешение, нажмите «Настройки» и разрешите установку только тому браузеру или файловому менеджеру, из которого открыли APK.</p>
+            <p>Вернитесь к файлу и нажмите «Установить» или «Обновить». После установки отключите выданное разрешение. Оставьте Google Play Защиту включённой.</p>
+          </li>
+          <li>
+            <h3>Запустите Happ</h3>
+            <p>Если подписка XAMA уже есть в списке, выберите «Авто-выбор» и подключитесь. Если список пуст, <a href="#connect">добавьте подписку через кабинет</a>.</p>
+          </li>
+        </ol>
+        <details>
+          <summary>Как отключить разрешение на установку?<svg class="ic plus" aria-hidden="true"><use href="#plus"/></svg></summary>
+          <p>В настройках телефона откройте «Приложения», затем «Специальный доступ» и «Установка неизвестных приложений». Выберите нужное приложение и отключите разрешение. На некоторых телефонах названия отличаются. <a href="https://support.google.com/pixelphone/answer/7391672?hl=ru" target="_blank" rel="noopener">Справка Google</a>.</p>
+        </details>
+        <details>
+          <summary>Что делать, если Happ не обновляется?<svg class="ic plus" aria-hidden="true"><use href="#plus"/></svg></summary>
+          <p>Скачайте свежий файл с вкладки Stable и откройте его поверх установленной версии. Если Android сообщает о конфликте пакетов или предупреждает об угрозе, остановите установку. Сохраните старое приложение и <a href="https://lk.xama.life/support" target="_blank" rel="noopener">сообщите в поддержку</a> текст ошибки без ссылки подписки.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="topic connect" id="connect" aria-labelledby="connect-title">
+      <h2 id="connect-title">Подключение через кабинет</h2>
+      <div class="account">
+        <h3>Открыть кабинет XAMA</h3>
+        <p>Войдите тем же способом, что и при оформлении подписки.</p>
+        <a class="action" href="https://lk.xama.life" target="_blank" rel="noopener">В браузере</a>
+        <a class="action" href="https://t.me/XAMA_life_bot" target="_blank" rel="noopener">В Telegram</a>
+      </div>
+      <div class="steps">
+        <ol>
+          <li>
+            <h3>Добавьте устройство</h3>
+            <p>В кабинете нажмите «Подключить устройство». Выберите свою платформу и приложение Happ.</p>
+          </li>
+          <li>
+            <h3>Передайте подписку в Happ</h3>
+            <p>Нажмите «Добавить подписку» и подтвердите переход в приложение. Дождитесь появления списка серверов.</p>
+          </li>
+          <li>
+            <h3>Включите подключение</h3>
+            <p>Нажмите «Авто-выбор», затем кнопку подключения. При первом запуске подтвердите системный запрос на создание подключения.</p>
+          </li>
+        </ol>
+        <p>Если в кабинете нет вашей подписки или Happ не открывается, <a href="https://lk.xama.life/support" target="_blank" rel="noopener">напишите в поддержку</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="player" aria-labelledby="video-title">
+    <div class="player-head">
+      <h2 id="video-title"></h2>
+      <form method="dialog"><button type="submit" aria-label="Закрыть видео" autofocus><svg class="ic" aria-hidden="true"><use href="#plus"/></svg></button></form>
+    </div>
+    <video controls playsinline preload="none" aria-labelledby="video-title"></video>
+    <p id="failure" role="status" hidden>Видео не загрузилось. Откройте ролик отдельно или воспользуйтесь шагами под видео.</p>
+    <a id="external" target="_blank" rel="noopener noreferrer">Открыть видео отдельно</a>
+  </dialog>
+  <footer>
+    <div class="wrap foot">
+      <img src="../xama-cat.webp" alt="" width="90" height="90" loading="lazy">
+      <span>© 2026 XAMA</span>
+      <a href="../">На главную</a>
+      <a href="https://lk.xama.life/support" target="_blank" rel="noopener">Поддержка</a>
+    </div>
+  </footer>
+  <script>
+    const root = document.documentElement;
+    const byId = id => document.getElementById(id);
+    const theme = byId('theme-toggle');
+    const syncTheme = () => {
+      const light = root.dataset.theme === 'light';
+      theme.setAttribute('aria-pressed', String(light));
+      document.querySelector('meta[name="theme-color"]').content = light ? '#fafafa' : '#090909';
+    };
+    syncTheme();
+    theme.addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+      syncTheme();
+      try { localStorage.setItem('xama-theme', root.dataset.theme); } catch {}
+    });
+
+    const platforms = document.querySelectorAll('.platforms a');
+    const sections = document.querySelectorAll('[data-device]');
+    let device = /Android/i.test(navigator.userAgent) ? 'android' : 'ios';
+
+    function showGuide() {
+      const hash = location.hash;
+      if (hash === '#android') device = 'android';
+      if (hash === '#transfer' || hash === '#ios') device = 'ios';
+      sections.forEach(section => { section.hidden = section.dataset.device !== device; });
+      platforms.forEach(link => {
+        if (link.hash === '#' + device) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      });
+      if (hash === '#transfer' || hash === '#connect') byId(hash.slice(1)).scrollIntoView();
+    }
+    showGuide();
+    window.addEventListener('hashchange', showGuide);
+
+    const player = byId('player');
+    const video = player.querySelector('video');
+    if (typeof player.showModal === 'function') {
+      document.querySelectorAll('.poster').forEach(poster => {
+        poster.setAttribute('aria-haspopup', 'dialog');
+        poster.addEventListener('click', event => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
+          event.preventDefault();
+          byId('video-title').textContent = poster.querySelector('.caption span').textContent;
+          byId('failure').hidden = true;
+          byId('external').href = poster.href;
+          player.style.setProperty('--width', poster.dataset.width + 'px');
+          player.showModal();
+          video.src = poster.href;
+          // Если браузер блокирует запуск, видео можно включить в самом плеере.
+          video.play().catch(() => {});
+        });
+      });
+      video.addEventListener('error', () => { byId('failure').hidden = false; });
+      player.addEventListener('click', event => {
+        if (event.target !== player) return;
+        const bounds = player.getBoundingClientRect();
+        if (event.clientX < bounds.left || event.clientX > bounds.right ||
+            event.clientY < bounds.top || event.clientY > bounds.bottom) player.close();
+      });
+      player.addEventListener('close', () => {
+        video.pause();
+        video.removeAttribute('src');
+        video.load();
+      });
+    }
+  </script>
+</body>
+</html>
