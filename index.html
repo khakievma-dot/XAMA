@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="description" content="Сеть XAMA — подписки, приложения для всех устройств и поддержка.">
-<meta name="theme-color" content="#000000">
-<title>XAMA — Сетевой портал</title>
+<meta name="description" content="Войдите в кабинет XAMA через браузер или Telegram. Скачайте Happ или Incy и подключите устройство.">
+<meta name="theme-color" content="#090909">
+<title>XAMA | Вход и скачивание клиента</title>
 
 <!-- Open Graph — превью для Telegram / WhatsApp / VK -->
-<meta property="og:title" content="Сеть XAMA — сетевой портал">
-<meta property="og:description" content="Подписки, приложения для всех устройств и поддержка">
+<meta property="og:title" content="XAMA | Личный кабинет">
+<meta property="og:description" content="Вход через браузер или Telegram. Установка Happ и Incy.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://xama.life/">
 <meta property="og:image" content="https://xama.life/og-image.png">
@@ -18,1144 +18,816 @@
 
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23000'/%3E%3Cg fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M106 106L406 406M406 106L106 406' stroke-width='30'/%3E%3Cpath d='M172 106L256 190L340 106' stroke-width='18'/%3E%3Cpath d='M172 406L256 322L340 406' stroke-width='18'/%3E%3Cpath d='M106 172L190 256L106 340' stroke-width='18'/%3E%3Cpath d='M406 172L322 256L406 340' stroke-width='18'/%3E%3C/g%3E%3C/svg%3E">
 <script>
-  (function(){
-    try{
-      var saved = localStorage.getItem('xama-theme');
-      if(saved === 'light') document.documentElement.setAttribute('data-theme','light');
-    }catch(e){}
-  })();
+  document.documentElement.classList.add('js');
+  try {
+    if (localStorage.getItem('xama-theme') === 'light') document.documentElement.dataset.theme = 'light';
+  } catch {}
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  /* ==================================================================
-     ЦВЕТА И БАЗОВЫЕ НАСТРОЙКИ — меняете здесь, меняется весь сайт
-     ================================================================== */
-  :root{
-    --bg: #000000;
-    --surface: #0e0e0e;
-    --surface-2: #181818;
-    --border: #262626;
-    --border-strong: #434343;
-    --ink: #f5f5f3;
-    --ink-dim: #9a9a97;
-    --ink-faint: #636361;
-    --white: #ffffff;
-    --invert: #000000;
-    --glow: rgba(255,255,255,0.10);
-    --bg-translucent: rgba(0,0,0,0.88);
-    --radius: 16px;
-    --radius-sm: 11px;
-    --topbar-h: 64px;
-    --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
-    --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  :root {
+    color-scheme: dark;
+    --paper: #090909;
+    --ink: #fafafa;
+    --muted: #b6b6b6;
+    --line: #2c2c2c;
+    --tray: #171717;
+    --hover: #242424;
   }
-  html[data-theme="light"]{
-    --bg: #ffffff;
-    --surface: #f5f5f4;
-    --surface-2: #ebebe9;
-    --border: #dcdcda;
-    --border-strong: #b6b6b3;
-    --ink: #0a0a0a;
-    --ink-dim: #5c5c5a;
-    --ink-faint: #8a8a87;
-    --white: #000000;
-    --invert: #ffffff;
-    --glow: rgba(0,0,0,0.06);
-    --bg-translucent: rgba(255,255,255,0.88);
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --paper: #fafafa;
+    --ink: #101010;
+    --muted: #575757;
+    --line: #d6d6d6;
+    --tray: #efefef;
+    --hover: #e6e6e6;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-padding-top: 20px; }
+  body {
+    margin: 0; color: var(--ink); background: var(--paper);
+    font: 1rem/1.5 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    letter-spacing: -.014em; -webkit-font-smoothing: antialiased;
+  }
+  :is(h1,h2,h3,p,ol) { margin: 0; }
+  h1 { font-size: clamp(2.35rem,4vw,3.3rem); line-height: 1.12; letter-spacing: -.052em; text-align: center; }
+  h2 { font-size: clamp(1.7rem,2.55vw,2.05rem); line-height: 1.16; letter-spacing: -.042em; }
+  h3 { font-size: 1.16rem; line-height: 1.28; letter-spacing: -.024em; }
+  a { color: inherit; text-decoration: none; }
+  :is(p,li) a, .region a { color: var(--ink); text-decoration: underline; text-underline-offset: .21em; }
+  button, input, select { font: inherit; color: inherit; padding: 0; border: 0; background: none; }
+  button, summary, select, input[type="range"] { cursor: pointer; }
+  summary { display: flex; align-items: center; list-style: none; gap: 12px; }
+  summary::-webkit-details-marker { display:none; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  .symbols, .skip:not(:focus) {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  .skip:focus { position: fixed; top: 10px; left: 10px; z-index: 20; padding: 12px; background: var(--paper); }
+  .ic {
+    width: 21px; height: 21px; flex: none; display: block; fill: none; stroke: currentColor;
+    stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8;
+  }
+  .plus { margin-left: auto; transition: transform .18s ease; }
+  details[open] > summary .plus { transform: rotate(45deg); }
+  .wrap { width: min(940px,100% - max(8vw, 36px)); margin-inline: auto; }
+  .bar, .brand, nav, .help, .section-head, .foot { display: flex; align-items: center; }
+  .bar, .section-head { justify-content: space-between; gap: 12px; }
+  .bar { min-height: 76px; }
+  .brand { gap: 10px; }
+  .brand .ic { width: 30px; height: 30px; }
+  .type { width: 91px; height: 19px; }
+  nav { gap: 30px; font-weight: 500; font-size: .94rem; color: var(--muted); }
+  nav a, .foot a { padding-block: 12px; }
+  .help { gap: 8px; }
+  .help .ic { width: 18px; height: 18px; }
+  #theme-toggle { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid var(--line); border-radius: 50%; }
+  .moon, [data-theme="light"] .sun { display: none; }
+  [data-theme="light"] .moon { display: block; }
+  nav a:hover, .foot a:hover, .linked summary:hover { color: var(--ink); }
+  #theme-toggle:hover { background: var(--tray); }
+
+  /* Оба варианта открывают кабинет без промежуточного экрана. */
+  .choice { padding: clamp(24px, 3.2vw, 50px) 0 24px; }
+  .entries, .downloads { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
+  .entries { margin-top: 32px; }
+  .entry {
+    position: relative; isolation: isolate; overflow: hidden; border-radius: 24px;
+    background: radial-gradient(ellipse at 92% 38%, #303030 0%, transparent 58%), linear-gradient(112deg,#191919,#111);
+    box-shadow: inset 0 0 0 1px #ffffff20, inset 0 1px 0 #ffffff17;
+    padding: clamp(22px,2.4vw,32px); color: #fff;
+    display: flex; flex-direction: column; align-items: flex-start;
+    transition: box-shadow .22s;
+  }
+  .entry:focus-visible { outline-color: var(--ink); }
+  .entry p { color: #c5c5c5; margin: 10px 0 24px; width: 61%; text-wrap: pretty; line-height: 1.46; }
+  .art { position: absolute; top: 50%; right: 1%; transform: translateY(-50%); width: 39%; z-index: -1; transition: transform .34s; }
+  .entry:last-child .art { width: 36%; right: 3%; }
+  .cta, .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    font-weight: 600; border-radius: 12px; font-size: .96rem; padding: 12px 19px;
+  }
+  .cta { background: #fff; color: #090909; margin-top: auto; min-width: 60%; }
+  .entry:active .cta { background: #ddd; }
+  .linked { font-size: .94rem; color: var(--muted); margin: 10px auto 0; }
+  .linked summary { gap: 9px; min-height: 46px; width: fit-content; margin-inline: auto; }
+  .linked .ic { width: 18px; height: 18px; }
+  .linked p { max-width: 60ch; margin: 6px auto 12px; font-size: 1rem; text-align: center; text-wrap: pretty; }
+  @media (hover:hover) {
+    .entry:hover { box-shadow: inset 0 0 0 1px #ffffff65, inset 0 1px 0 #ffffff17; }
+    .entry:hover .art { transform: translateY(-50%) rotate(-7deg) scale(1.05); }
+    .entry:last-child:hover .art { transform: translate(4%,-54%); }
   }
 
-  *{ box-sizing:border-box; -webkit-tap-highlight-color: transparent; }
-  html{ background:var(--bg); transition: background-color .2s ease; }
-  body{
-    font-family: var(--sans); background: var(--bg); color: var(--ink);
-    margin:0; line-height:1.55; -webkit-font-smoothing: antialiased;
-    padding-bottom: 48px;
+  /* Скачивание и подключение */
+  .client { padding: 30px 0 28px; border-top: 1px solid var(--line); }
+  .picker { position: relative; display: grid; align-items: center; }
+  .picker .ic { position: absolute; left: 16px; height: 18px; width: 18px; pointer-events: none; }
+  .picker .ic:last-child { left: auto; right: 12px; }
+  .picker select {
+    appearance: none; -webkit-appearance: none; min-height: 46px; padding: 0 38px 0 44px;
+    border-radius: 24px; border: 1px solid var(--line); background: var(--tray); font-weight: 500;
   }
-  a{ color:inherit; }
-  :focus-visible{ outline:2px solid var(--white); outline-offset:2px; border-radius:8px; }
-  @media (prefers-reduced-motion: reduce){
-    *{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition:none !important; }
+  .picker select:hover { background: var(--hover); }
+  .picker option { background: var(--paper); color: var(--ink); }
+  .plat-panel { scroll-margin-top: 78px; }
+  .js .fallback { display: none; }
+  .fallback { margin-top: 26px; }
+  .client p { color: var(--muted); margin-top: 12px; }
+  .client b { color: var(--ink); font-weight: 600; }
+  .region summary { width: fit-content; font-size: .95rem; min-height: 42px; gap: 8px; font-weight: 500; }
+  .region summary .ic { width: 17px; }
+  .region p { margin: 0 0 12px; max-width: 80ch; }
+  .region a { display: inline-block; padding-block: 4px; }
+  .downloads { margin-top: 20px; }
+  .region:not([open]) + .downloads { margin-top: 6px; }
+  .install {
+    display: grid; align-items: center; grid-template-columns: 1fr auto; gap: 2px 8px;
+    border: 1px solid #494949; padding: 16px 21px; border-radius: 16px; transition: background .2s, border-color .2s;
   }
+  [data-theme="light"] .install { background: white; border-color: #bcbcbc; }
+  .install span { font-size: 1.125rem; font-weight: 600; letter-spacing: -.028em; }
+  .install small { grid-row: 2; font-size: .92rem; color: var(--muted); }
+  .install .ic { grid-column: 2; grid-row: 1 / 3; width: 24px; height: 24px; }
+  .downloads .install:hover { background: var(--hover); border-color: var(--ink); }
+  .next { margin-top: 26px; }
+  .next ol { padding: 0; list-style: none; counter-reset: step; }
+  .next li { margin-top: 11px; position: relative; padding-left: 35px; counter-increment: step; color: var(--muted); }
+  .next li::before {
+    content: counter(step); position: absolute; top: 0; left: 0; display: grid; place-items: center;
+    background: var(--hover); border-radius: 50%; color: var(--ink); font-size: .875rem; width: 24px; height: 24px;
+  }
+  .calc { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 7%; }
+  .sliders h3 { font-size: clamp(1.3rem,2.05vw,1.75rem); }
+  .sliders p { margin: 12px 0 26px; }
+  .calc-row { display: grid; grid-template-columns: 1fr auto; align-items: center; margin-top: 12px; }
+  .calc-row output { font-weight: 600; font-variant-numeric: tabular-nums; }
+  input[type="range"] { grid-column: 1 / -1; width: 100%; margin: 0; height: 36px; accent-color: var(--ink); }
+  .estimate { border-radius: 22px; padding: clamp(22px, 2.8vw, 38px); background: var(--tray); }
+  .result { margin-bottom: 24px; font-weight: 500; }
+  .result strong { margin-right: 5px; font-size: clamp(2.5rem,4vw,3.8rem); line-height: 1; letter-spacing: -.055em; font-variant-numeric: tabular-nums; }
+  #c-pick { font-size: 1.13rem; margin-top: 8px; }
+  .plans article {
+    padding: 16px; border-radius: 11px; display: grid;
+    grid-template-columns: 1.2fr .75fr 1fr; align-items: center; gap: 8px;
+  }
+  .plans h3 { font-size: 1rem; font-weight: 600; }
+  .plans article span { text-align: right; white-space: nowrap; font-size: .94rem; }
+  .plans .fit { color: var(--paper); background: var(--ink); }
+  .fine { margin: 14px 0 20px; font-size: .875rem; color: var(--muted); }
+  .estimate .btn { width: 100%; }
 
-  .wrap{ max-width:680px; margin:0 auto; padding:0 16px; }
-  @media (min-width:900px){ .wrap{ max-width:960px; padding:0 28px; } }
-
-  .ic{
-    width:18px; height:18px; flex-shrink:0; display:block;
-    fill:none; stroke:currentColor; stroke-width:2;
-    stroke-linecap:round; stroke-linejoin:round;
+  /* Вопросы и поддержка */
+  .faq-search {
+    display: flex; align-items: center; gap: 12px; width: 100%;
+    padding-inline: 20px; height: 52px; border-radius: 40px; background: var(--tray);
   }
-
-  /* ---------- ШАПКА ---------- */
-  .topbar{
-    position:sticky; top:0; z-index:30;
-    background:var(--bg-translucent);
-    backdrop-filter:blur(16px) saturate(150%);
-    -webkit-backdrop-filter:blur(16px) saturate(150%);
-    border-bottom:1px solid var(--border);
+  .faq-search input { width: 100%; min-width: 0; outline: none; }
+  .faq-search:focus-within { outline: 2px solid currentColor; }
+  .faq-search .ic, .faq-search input::placeholder { color: var(--muted); }
+  .faq-item { border-block-start: 1px solid var(--line); }
+  .faq-item:last-child { border-block-end: 1px solid var(--line); }
+  .faq-item summary { padding: 22px 0; line-height: 1.42; font-weight: 600; font-size: 1.15rem; letter-spacing: -.023em; }
+  .faq-body { max-width: 78ch; padding-bottom: 16px; }
+  .faq-body p:first-child { margin-top: 0; }
+  .faq-link { display: flex; gap: 8px; align-items: center; font-size: .9rem; min-height: 44px; margin-top: 10px; }
+  .faq-link .ic { width: 17px; }
+  .faq-link:hover { text-decoration: underline; }
+  .extras { padding-bottom: 12px; }
+  .fold { border-top: 1px solid var(--line); }
+  .fold > summary { font-size: 1.16rem; font-weight: 600; letter-spacing: -.025em; padding-block: 21px; }
+  .fold[open] { padding-bottom: 22px; }
+  .faq-search { margin: 0 0 18px; }
+  .faq-item summary { font-size: 1rem; font-weight: 500; padding-block: 16px; }
+  .faq-body p, .sliders p { color: var(--muted); margin-top: 12px; }
+  .estimate .btn { background: var(--ink); color: var(--paper); }
+  .estimate { padding: clamp(18px,2.4vw,27px); }
+  .calc { gap: 4%; }
+  .calc-row { gap: 0 5px; }
+  .plans article { padding: 14px 10px; }
+  .foot {
+    gap: 24px; padding-block: 10px calc(10px + env(safe-area-inset-bottom)); color: var(--muted);
+    border-top: 1px solid var(--line); font-size: .925rem;
   }
-  .topbar-inner{
-    max-width:680px; margin:0 auto; padding:13px 16px;
-    display:flex; align-items:center; justify-content:space-between; gap:12px;
-    min-height:60px;
+  .foot img { width: 68px; height: 68px; object-fit: cover; border-radius: 50%; }
+  .foot span { margin-right: auto; }
+  html:not(.js) :is(.sliders,.result,.fine,.faq-search,#theme-toggle) { display:none; }
+  html:not(.js) .estimate { grid-column: 1/-1; }
+  @media (max-width: 860px) {
+    .entry { padding: 22px; }
+    .entry p { font-size: .96rem; width: 65%; }
+    .art { width: 35%; }
+    .entry:last-child .art { width: 32%; }
+    .cta { padding-inline: 12px; }
+    .calc { grid-template-columns: 1fr; gap: 22px; }
   }
-  @media (min-width:900px){ .topbar-inner{ max-width:960px; padding:13px 28px; } }
-  .brand{ display:flex; align-items:center; gap:9px; text-decoration:none; }
-  .brand-icon{ width:26px; height:26px; flex-shrink:0; display:block; color:var(--ink); }
-  .brand-mark{ font-weight:800; font-size:19px; letter-spacing:.09em; margin-right:-.09em; line-height:1; }
-  .topbar-right{ display:flex; align-items:center; gap:8px; }
-  .topbar-cta{
-    display:flex; align-items:center; gap:7px;
-    font-size:13px; font-weight:600; text-decoration:none;
-    background:var(--white); color:var(--invert); border:1px solid var(--white);
-    padding:8px 14px; border-radius:999px; white-space:nowrap;
-    transition:opacity .15s ease;
+  @media (max-width: 720px) {
+    .wrap { max-width: 500px; }
+    .bar { min-height: 60px; }
+    .brand { gap: 8px; }
+    .type { width: 74px; }
+    .brand .ic { width: 25px; height: 25px; }
+    nav { gap: 18px; font-size: .9rem; }
+    nav a:first-child { display: none; }
+    #theme-toggle { width: 40px; height: 40px; }
+    .choice { padding: 18px 0 10px; }
+    h1 { font-size: clamp(1.63rem,7.5vw,2.15rem); }
+    .entries { grid-template-columns: 1fr; gap: 12px; margin-top: 20px; }
+    .entry { padding: 16px 18px; border-radius: 18px; }
+    .entry h2 { font-size: 1.38rem; }
+    .entry p { font-size: .935rem; line-height: 1.35; width: 67%; margin: 6px 0 12px; }
+    .entry .art { right: 1%; width: min(33%, 135px); }
+    .entry:last-child .art { right: 3%; width: min(30%, 127px); }
+    .cta { min-width: min(185px,68%); padding: 9px 12px; font-size: .9rem; border-radius: 10px; }
+    .linked { margin-top: 5px; }
+    .linked summary { font-size: .875rem; gap: 6px; }
+    .linked p { text-align: left; }
+    .client { padding: 19px 0 24px; }
+    .section-head { gap: 6px; flex-wrap: wrap; }
+    .client h2 { font-size: clamp(1.25rem,5.55vw,1.58rem); }
+    .picker select { padding: 0 28px 0 32px; min-height: 42px; font-size: 1rem; }
+    .picker .ic { left: 10px; width: 15px; }
+    .picker .ic:last-child { right: 8px; }
+    .downloads { gap: 10px; margin-top: 15px; }
+    .install { padding: 14px; gap: 3px 4px; border-radius: 14px; }
+    .install span { font-size: 1rem; }
+    .install small { font-size: .845rem; grid-column: span 2; }
+    .install .ic { grid-row: 1; width: 17px; height: 17px; }
+    .next h3, .fold > summary { font-size: 1.065rem; }
+    .next li { padding-left: 32px; }
+    .plans article { grid-template-columns: 1fr auto; padding: 10px 12px; gap: 4px; }
+    .plans article span:last-child { grid-column: 1 / -1; text-align: left; }
+    .foot { font-size: .85rem; gap: 12px; flex-wrap: wrap; }
+    .foot img { width: 42px; height: 42px; }
   }
-  .topbar-cta:active{ opacity:.75; }
-  .topbar-cta .ic{ width:15px; height:15px; }
-  .topbar-cta.ghost{ background:transparent; color:var(--ink); border-color:var(--border-strong); }
-  .topbar-cta.ghost:hover{ border-color:var(--white); }
-  /* на узких экранах у Telegram остаётся только значок */
-  @media (max-width:389px){
-    .topbar-cta.ghost{ padding:8px 10px; }
-    .topbar-cta.ghost .cta-label{ display:none; }
+  @media (max-width: 405px) {
+    .install { padding: 12px 10px; }
+    .install span { font-size: .94rem; }
+    .help .ic { display: none; }
   }
-  .theme-toggle{
-    display:flex; align-items:center; justify-content:center;
-    width:34px; height:34px; flex-shrink:0;
-    border-radius:999px; border:1px solid var(--border);
-    background:var(--surface); color:var(--ink); cursor:pointer; padding:0;
-    transition:border-color .15s ease;
+  @media (max-width: 365px) {
+    .picker .ic:first-child { display: none; }
+    .picker select { padding-left: 10px; }
+    .type { width: 66px; }
+    nav { gap: 12px; }
+    .client h2 { font-size: 1.18rem; }
+    .entry .cta { min-width: 72%; }
+    .linked summary { gap: 5px; }
+    .linked summary .ic:first-child { display: none; }
+    .entry { padding: 16px; }
+    .entry p { width: 71%; }
+    .entry .art { width: 29%; }
+    .entry:last-child .art { width: 27%; }
+    .install .ic { display: none; }
+    .install { padding: 12px 8px; gap: 3px 0; }
+    .install small { font-size: .79rem; }
+    .install span { font-size: .9rem; }
+    .picker select { width: 126px; }
+    .client p { font-size: .95rem; }
+    .foot { gap: 10px; }
+    .foot img { width: 32px; height: 32px; }
   }
-  .theme-toggle:hover{ border-color:var(--border-strong); }
-  .theme-toggle svg{ width:16px; height:16px; display:block; }
-  .theme-toggle .icon-sun{ display:none; }
-  html[data-theme="light"] .theme-toggle .icon-moon{ display:none; }
-  html[data-theme="light"] .theme-toggle .icon-sun{ display:block; }
-
-  /* ==================================================================
-     ВСТУПЛЕНИЕ — знак прорисовывается, затем уголки «дышат» к центру
-     ================================================================== */
-  .hero{
-    position:relative; overflow:hidden;
-    text-align:center;
-    padding:46px 0 34px;
-    margin:0 -16px;
+  @media (max-width: 335px) {
+    .picker select { width: 122px; padding: 0 22px 0 8px; font-size: .93rem; }
+    .picker .ic:last-child { right: 4px; }
+    .client h2 { font-size: 1.13rem; }
+    h1 { font-size: 1.54rem; }
+    .entry p { font-size: .9rem; }
   }
-  @media (min-width:900px){ .hero{ padding:72px 0 46px; margin:0; } }
-
-  /* огромный контур знака на фоне, еле вращается */
-  .hero-ghost{
-    position:absolute; left:50%; top:50%;
-    width:640px; height:640px;
-    margin:-320px 0 0 -320px;
-    color:var(--border);
-    pointer-events:none;
-    animation:ghost-spin 140s linear infinite;
-    -webkit-mask-image:radial-gradient(circle, #000 12%, transparent 46%);
-            mask-image:radial-gradient(circle, #000 12%, transparent 46%);
-  }
-  @media (min-width:900px){ .hero-ghost{ width:900px; height:900px; margin:-450px 0 0 -450px; } }
-  @keyframes ghost-spin{ to{ transform:rotate(360deg); } }
-
-  /* мягкое свечение за знаком */
-  .hero-glow{
-    position:absolute; left:50%; top:118px;
-    width:300px; height:300px; margin-left:-150px;
-    border-radius:50%;
-    background:radial-gradient(circle, var(--glow), transparent 68%);
-    pointer-events:none;
-  }
-  @media (min-width:900px){ .hero-glow{ top:150px; width:420px; height:420px; margin-left:-210px; } }
-
-  .hero-mark{
-    position:relative;
-    width:112px; height:112px; margin:0 auto 26px;
-    color:var(--ink); display:block; overflow:visible;
-  }
-  @media (min-width:900px){ .hero-mark{ width:150px; height:150px; margin-bottom:32px; } }
-
-  .hero-mark .cross{
-    stroke-dasharray:900; stroke-dashoffset:900;
-    animation:draw 1s cubic-bezier(.6,.05,.3,1) .15s forwards;
-  }
-  .hero-mark .chev{
-    stroke-dasharray:320; stroke-dashoffset:320;
-    animation:draw .7s cubic-bezier(.6,.05,.3,1) forwards;
-  }
-  .hero-mark .c1{ animation-delay:.85s; }
-  .hero-mark .c2{ animation-delay:.95s; }
-  .hero-mark .c3{ animation-delay:1.05s; }
-  .hero-mark .c4{ animation-delay:1.15s; }
-  @keyframes draw{ to{ stroke-dashoffset:0; } }
-
-  /* после прорисовки уголки стягиваются к центру и обратно */
-  .hero-mark .breathe{ animation:breathe 3.6s ease-in-out 2s infinite; }
-  .hero-mark .b1{ --dx:0px;   --dy:24px;  }
-  .hero-mark .b2{ --dx:0px;   --dy:-24px; }
-  .hero-mark .b3{ --dx:24px;  --dy:0px;   }
-  .hero-mark .b4{ --dx:-24px; --dy:0px;   }
-  @keyframes breathe{
-    0%,100%{ transform:translate(0,0); }
-    50%{ transform:translate(var(--dx), var(--dy)); }
-  }
-
-  .hero-word{
-    position:relative;
-    font-size:clamp(40px, 12vw, 66px);
-    font-weight:800; line-height:1;
-    letter-spacing:.16em; margin:0 -.16em 12px 0;
-    opacity:0;
-    animation:word-in 1.1s cubic-bezier(.2,.7,.2,1) 1.2s forwards;
-  }
-  @keyframes word-in{
-    from{ opacity:0; letter-spacing:.42em; margin-right:-.42em; }
-    to{ opacity:1; letter-spacing:.16em; margin-right:-.16em; }
-  }
-  .hero-sub{
-    position:relative;
-    font-size:16px; color:var(--ink-dim);
-    margin:0 auto; max-width:30ch;
-    opacity:0; animation:fade .8s ease 1.7s forwards;
-  }
-  @media (min-width:900px){ .hero-sub{ font-size:18px; } }
-  @keyframes fade{ to{ opacity:1; } }
-
-  /* ---------- ДВА ВХОДА В КАБИНЕТ ---------- */
-  .entries{ display:grid; gap:10px; grid-template-columns:1fr; margin-top:6px; }
-  @media (min-width:560px){ .entries{ grid-template-columns:1fr 1fr; } }
-  .entry{
-    display:flex; flex-direction:column; gap:10px;
-    background:var(--surface); border:1px solid var(--border);
-    border-radius:var(--radius); padding:18px;
-    text-decoration:none;
-    transition:border-color .15s ease, background-color .15s ease;
-  }
-  .entry:hover{ border-color:var(--border-strong); background:var(--surface-2); }
-  .entry.primary{ border-color:var(--border-strong); }
-  .entry-head{ display:flex; align-items:center; gap:10px; }
-  .entry-head .ic{ width:20px; height:20px; }
-  .entry-title{ font-size:16px; font-weight:700; margin:0; }
-  .entry-go{ margin-left:auto; width:18px; height:18px; color:var(--ink-faint); }
-  .entry p{ font-size:14px; color:var(--ink-dim); margin:0; }
-  .chips{ display:flex; flex-wrap:wrap; gap:6px; }
-  .chip{
-    font-size:12px; color:var(--ink-dim);
-    border:1px solid var(--border-strong); border-radius:999px;
-    padding:3px 10px;
-  }
-  .entries-note{ font-size:13.5px; color:var(--ink-dim); margin:12px 2px 0; }
-  .entries-note strong{ color:var(--ink); font-weight:600; }
-
-  /* ---------- НАВИГАЦИЯ ПО РАЗДЕЛАМ ---------- */
-  .nav-holder{
-    position:sticky; top:var(--topbar-h); z-index:20;
-    padding:14px 0 16px; margin-top:26px;
-    background:linear-gradient(var(--bg) 66%, transparent);
-  }
-  @media (min-width:900px){ .nav-holder{ display:flex; justify-content:center; } }
-  .segmented{
-    position:relative; display:flex; gap:2px;
-    background:var(--surface); border:1px solid var(--border);
-    border-radius:999px; padding:4px; width:100%;
-  }
-  @media (min-width:900px){ .segmented{ width:auto; min-width:430px; } }
-  .seg-indicator{
-    position:absolute; top:4px; bottom:4px; left:4px;
-    border-radius:999px; background:var(--white);
-    transition:transform .28s cubic-bezier(.4,.1,.2,1), width .28s cubic-bezier(.4,.1,.2,1);
-    pointer-events:none;
-  }
-  .seg-btn{
-    position:relative; z-index:1; flex:1 1 0;
-    display:flex; align-items:center; justify-content:center; gap:7px;
-    padding:10px 6px;
-    font-family:var(--mono); font-size:12.5px; font-weight:600; letter-spacing:.01em;
-    background:transparent; border:0; border-radius:999px;
-    color:var(--ink-dim); cursor:pointer; white-space:nowrap;
-    transition:color .2s ease;
-  }
-  .seg-btn:hover{ color:var(--ink); }
-  .seg-btn.active{ color:var(--invert); }
-  .seg-btn .seg-ic{
-    width:16px; height:16px; flex-shrink:0; display:block;
-    fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;
-  }
-  @media (min-width:900px){ .seg-btn{ padding:11px 22px; font-size:13.5px; } }
-
-  /* ---------- ОБЩЕЕ ---------- */
-  .content-section{ display:none; }
-  .content-section.active{ display:block; }
-
-  h2.section-title{ font-size:21px; font-weight:700; letter-spacing:-.015em; margin:34px 0 6px; }
-  .content-section > h2.section-title:first-child{ margin-top:8px; }
-  @media (min-width:900px){ h2.section-title{ font-size:25px; } }
-  .section-lead{ font-size:15px; color:var(--ink-dim); margin:0 0 16px; max-width:62ch; }
-
-  p{ margin:0 0 12px; font-size:15px; color:var(--ink); }
-  p:last-child{ margin-bottom:0; }
-
-  .card{
-    background:var(--surface); border:1px solid var(--border);
-    border-radius:var(--radius); padding:18px; margin-bottom:12px;
-  }
-  @media (min-width:900px){ .card{ padding:24px; } }
-  h3.card-title{ font-size:15.5px; font-weight:700; margin:0 0 4px; display:flex; align-items:center; gap:9px; }
-  .muted{ color:var(--ink-dim); }
-
-  /* ---------- КНОПКИ ---------- */
-  .btn-group{ display:flex; flex-direction:column; gap:9px; }
-  @media (min-width:480px){ .btn-group.pair{ flex-direction:row; } }
-  .btn{
-    display:flex; align-items:center; justify-content:center; gap:9px;
-    padding:14px 20px; border-radius:var(--radius-sm);
-    text-decoration:none; font-weight:600; font-size:14.5px;
-    border:1px solid transparent; flex:1;
-    transition:opacity .15s ease, background-color .15s ease, border-color .15s ease;
-  }
-  .btn:active{ opacity:.75; }
-  .btn .ic{ width:17px; height:17px; }
-  .btn-primary{ background:var(--white); color:var(--invert); }
-  .btn-primary:hover{ background:#e6e6e6; }
-  html[data-theme="light"] .btn-primary:hover{ background:#262626; }
-  .btn-outline{ background:transparent; color:var(--ink); border-color:var(--border-strong); }
-  .btn-outline:hover{ border-color:var(--white); background:var(--surface-2); }
-
-  /* ---------- ПОДКЛЮЧЕНИЕ: ВЫБОР ПЛАТФОРМЫ ---------- */
-  .plat{
-    display:flex; gap:2px;
-    background:var(--bg); border:1px solid var(--border);
-    border-radius:999px; padding:3px; margin-bottom:6px;
-  }
-  .plat button{
-    flex:1 1 0; border:0; border-radius:999px;
-    padding:9px 4px; background:transparent;
-    font-family:var(--sans); font-size:13.5px; font-weight:600;
-    color:var(--ink-dim); cursor:pointer; white-space:nowrap;
-    transition:background-color .2s ease, color .2s ease;
-  }
-  .plat button:hover{ color:var(--ink); }
-  .plat button.on{ background:var(--white); color:var(--invert); }
-  .plat-hint{ font-size:12.5px; color:var(--ink-faint); margin:0 0 16px 4px; min-height:1em; }
-
-  .plat-panel{ display:none; }
-  .plat-panel.on{ display:block; }
-  .plat-note{
-    display:flex; gap:11px; align-items:flex-start;
-    border:1px solid var(--border-strong); border-radius:var(--radius-sm);
-    padding:12px 14px; margin-bottom:12px; background:var(--surface-2);
-  }
-  .plat-note .ic{ width:17px; height:17px; margin-top:2px; }
-  .plat-note p{ font-size:13.5px; color:var(--ink-dim); margin:0; }
-  .plat-note strong{ color:var(--ink); }
-  .app-sub{ font-size:12.5px; color:var(--ink-faint); margin:10px 2px 0; }
-
-  .steps{ list-style:none; margin:20px 0 0; padding:0; counter-reset:step; display:grid; gap:0; }
-  .steps li{
-    counter-increment:step;
-    position:relative;
-    padding:0 0 16px 40px;
-    font-size:14.5px; color:var(--ink-dim);
-  }
-  .steps li:last-child{ padding-bottom:0; }
-  .steps li::before{
-    content:counter(step);
-    position:absolute; left:0; top:-1px;
-    width:26px; height:26px; border-radius:50%;
-    border:1px solid var(--border-strong);
-    display:flex; align-items:center; justify-content:center;
-    font-family:var(--mono); font-size:12px; font-weight:600; color:var(--ink);
-  }
-  .steps li::after{
-    content:""; position:absolute; left:12.5px; top:28px; bottom:2px;
-    width:1px; background:var(--border);
-  }
-  .steps li:last-child::after{ display:none; }
-  .steps li strong{ color:var(--ink); font-weight:600; }
-
-  /* ---------- АВТО-ВЫБОР ---------- */
-  .auto-card{
-    background:var(--surface-2); border:1px solid var(--border-strong);
-    border-radius:var(--radius); padding:20px 18px;
-  }
-  @media (min-width:900px){ .auto-card{ padding:26px; } }
-  .auto-head{ display:flex; align-items:center; gap:12px; margin-bottom:10px; }
-  .auto-badge{
-    width:40px; height:40px; flex-shrink:0;
-    display:flex; align-items:center; justify-content:center;
-    border-radius:12px; background:var(--white); color:var(--invert);
-  }
-  .auto-badge .ic{ width:20px; height:20px; }
-  .auto-name{ font-size:18px; font-weight:800; letter-spacing:-.01em; margin:0; }
-  .auto-sub{ font-size:13px; color:var(--ink-faint); }
-  .auto-card > p{ font-size:14.5px; color:var(--ink-dim); margin:0 0 16px; }
-  .auto-points{ display:grid; gap:8px; }
-  @media (min-width:560px){ .auto-points{ grid-template-columns:1fr 1fr; } }
-  .auto-point{
-    display:flex; gap:11px; align-items:flex-start;
-    background:var(--surface); border:1px solid var(--border);
-    border-radius:var(--radius-sm); padding:13px 14px;
-  }
-  .auto-point .ic{ width:17px; height:17px; margin-top:2px; }
-  .auto-point b{ display:block; font-size:14px; color:var(--ink); margin-bottom:1px; font-weight:600; }
-  .auto-point span{ display:block; font-size:12.5px; color:var(--ink-dim); line-height:1.4; }
-
-  /* раскрывающиеся блоки: техничка и вопросы */
-  .fold-plus{
-    margin-left:auto; flex-shrink:0; width:18px; height:18px; color:var(--ink-faint);
-    transition:transform .22s ease, color .22s ease;
-    fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round;
-  }
-  details[open] > summary .fold-plus{ transform:rotate(45deg); color:var(--ink); }
-
-  /* короткие ссылки внизу главной */
-  .quick{ display:flex; flex-wrap:wrap; gap:8px; margin-top:26px; }
-  .quick a{
-    display:inline-flex; align-items:center; gap:8px;
-    font-size:14px; font-weight:600; text-decoration:none; color:var(--ink);
-    border:1px solid var(--border); border-radius:999px; padding:10px 16px;
-    transition:border-color .15s ease;
-  }
-  .quick a:hover{ border-color:var(--border-strong); }
-  .quick .ic{ width:16px; height:16px; }
-
-  /* ---------- ТАРИФЫ И КАЛЬКУЛЯТОР ---------- */
-  .calc{ background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:20px 18px; }
-  @media (min-width:900px){ .calc{ padding:26px; display:grid; grid-template-columns:1.2fr 1fr; gap:34px; align-items:center; } }
-  .calc-row{ display:grid; grid-template-columns:1fr auto; align-items:center; gap:4px 12px; margin-bottom:16px; }
-  .calc-row label{ font-size:14px; color:var(--ink-dim); }
-  .calc-row output{ font-family:var(--mono); font-size:14px; font-weight:600; color:var(--ink); }
-  .calc-row input{ grid-column:1 / -1; width:100%; margin:0; accent-color:var(--white); height:22px; cursor:pointer; }
-  .calc-result{ border-top:1px solid var(--border); padding-top:16px; }
-  @media (min-width:900px){ .calc-result{ border-top:0; border-left:1px solid var(--border); padding:0 0 0 30px; } }
-  .calc-gb{ font-family:var(--mono); font-size:40px; font-weight:700; letter-spacing:-.03em; line-height:1; }
-  .calc-gb small{ font-size:15px; font-weight:500; color:var(--ink-dim); letter-spacing:0; margin-left:6px; }
-  .calc-pick{ font-size:15px; color:var(--ink); margin:12px 0 6px; font-weight:600; }
-  .calc-note{ font-size:13px; color:var(--ink-faint); margin:0; }
-
-  .plans{ display:grid; gap:10px; grid-template-columns:1fr; margin-top:12px; }
-  @media (min-width:600px){ .plans{ grid-template-columns:repeat(3,1fr); } }
-  .plan{
-    background:var(--surface); border:1px solid var(--border);
-    border-radius:var(--radius); padding:20px 18px;
-    display:flex; flex-direction:column; gap:14px;
-    transition:border-color .2s ease, background-color .2s ease;
-  }
-  .plan.fit{ border-color:var(--white); background:var(--surface-2); }
-  .plan-top{ display:flex; align-items:center; gap:8px; }
-  .plan-name{ font-size:16px; font-weight:700; margin:0; }
-  .plan-tag{
-    margin-left:auto; font-size:11px; font-weight:700;
-    color:var(--invert); background:var(--white);
-    padding:3px 8px; border-radius:6px; display:none;
-  }
-  .plan.fit .plan-tag{ display:inline-block; }
-  .plan-figures{ display:flex; gap:28px; }
-  .plan-fig{ display:flex; flex-direction:column; gap:3px; }
-  .plan-num{ font-family:var(--mono); font-size:29px; font-weight:700; line-height:1; letter-spacing:-.02em; }
-  .plan-unit{ font-size:12.5px; color:var(--ink-faint); }
-  .plan-note{ font-size:13.5px; color:var(--ink-dim); margin:0; }
-
-  /* ---------- ВОПРОСЫ ---------- */
-  .faq-search{ position:relative; margin:8px 0 14px; }
-  .faq-search .ic{
-    position:absolute; left:15px; top:50%; transform:translateY(-50%);
-    width:17px; height:17px; color:var(--ink-faint); pointer-events:none;
-  }
-  .faq-search input{
-    width:100%; font-family:var(--sans); font-size:15px; color:var(--ink);
-    background:var(--surface); border:1px solid var(--border); border-radius:999px;
-    padding:13px 18px 13px 42px; outline:none; transition:border-color .15s ease;
-  }
-  .faq-search input::placeholder{ color:var(--ink-faint); }
-  .faq-search input:focus{ border-color:var(--border-strong); }
-
-  .faq-item{
-    background:var(--surface); border:1px solid var(--border);
-    border-radius:var(--radius); margin-bottom:10px; overflow:hidden;
-    transition:border-color .15s ease;
-    scroll-margin-top:150px;
-  }
-  .faq-item:hover{ border-color:var(--border-strong); }
-  .faq-item.flash{ border-color:var(--white); }
-  .faq-item summary{
-    list-style:none; cursor:pointer; padding:17px 18px;
-    font-weight:700; font-size:15px; color:var(--ink);
-    display:flex; align-items:center; gap:12px;
-  }
-  .faq-item summary::-webkit-details-marker{ display:none; }
-  .faq-body{ padding:0 18px 18px; }
-  .faq-body p{ font-size:14.5px; color:var(--ink-dim); margin:0 0 14px; }
-  .faq-body p strong{ color:var(--ink); }
-  .faq-body .btn-group{ margin-bottom:14px; }
-  .faq-link{
-    display:inline-flex; align-items:center; gap:7px;
-    font-family:var(--sans); font-size:13px; font-weight:600; color:var(--ink-faint);
-    background:transparent; border:0; padding:4px 0; cursor:pointer;
-    transition:color .15s ease;
-  }
-  .faq-link:hover{ color:var(--ink); }
-  .faq-link .ic{ width:15px; height:15px; }
-  .faq-item.hidden{ display:none; }
-  .faq-empty{ display:none; text-align:center; padding:26px 10px; font-size:14px; color:var(--ink-faint); }
-  .faq-empty.show{ display:block; }
-
-  /* ---------- ПОДВАЛ ---------- */
-  .footer{
-    margin-top:52px; padding-top:22px; border-top:1px solid var(--border);
-    display:flex; flex-direction:column; align-items:center; gap:14px;
-  }
-  .footer-links{ display:flex; flex-wrap:wrap; justify-content:center; gap:9px 22px; }
-  .footer-links a{ font-size:13px; color:var(--ink-dim); text-decoration:none; transition:color .15s ease; }
-  .footer-links a:hover{ color:var(--ink); }
-  .footer-help{
-    width:100%; display:flex; flex-direction:column; align-items:center; gap:14px;
-    text-align:center; padding-bottom:22px; border-bottom:1px solid var(--border);
-  }
-  .footer-help p{ font-size:16px; font-weight:600; color:var(--ink); margin:0; }
-  .footer-help .btn{ flex:0 0 auto; padding:12px 22px; }
-  .footer-mark{ display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--ink-faint); }
-  .footer-mark svg{ width:14px; height:14px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="mark" viewBox="82 82 348 348">
+      <path d="M106 106 406 406M406 106 106 406" stroke-width="30"/>
+      <path d="m172 106 84 84 84-84M172 406l84-84 84 84M106 172l84 84-84 84m300-168-84 84 84 84" stroke-width="18"/>
+    </symbol>
+    <symbol id="wordmark" viewBox="0 0 506 96">
+      <g fill="currentColor" fill-rule="evenodd">
+        <path d="M1 0h38l22 30L84 0h36L80 47l41 49H83L60 65 37 96H0l41-49z"/>
+        <path id="letter-a" d="M124 96 168 0h38l44 96h-34l-7-17h-45l-7 17zm49-39h27l-13.5-33z"/>
+        <path d="M255 96V0h39l20 48 20-48h39v96h-29V41l-22 55h-17l-22-55v55z"/>
+        <use href="#letter-a" x="256"/>
+      </g>
+    </symbol>
+    <symbol id="support" viewBox="0 0 24 24">
+      <path d="M3 14v-3a9 9 0 1 1 18 0v5c0 3-2 5-5 5h-3"/>
+      <rect x="3" y="11" width="4.5" height="7" rx="2"/><rect x="16.5" y="11" width="4.5" height="7" rx="2"/>
+    </symbol>
+    <symbol id="chain" viewBox="0 0 24 24">
+      <path d="M10 14a4.8 4.8 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 10a4.8 4.8 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/>
+    </symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="apple" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M17.34 1a5.04 5.04 0 0 1-1.28 3.64 4.47 4.47 0 0 1-3.53 1.64 4.88 4.88 0 0 1 1.23-3.52A5.24 5.24 0 0 1 17.34 1ZM20.9 8.44a5.21 5.21 0 0 0-2.55 4.41 5.01 5.01 0 0 0 3.09 4.55 12.14 12.14 0 0 1-1.63 3.19c-1.01 1.42-2.03 2.75-3.63 2.71-1.51-.03-2.01-.91-3.82-.91-1.78 0-2.38.88-3.84.94-1.55.05-2.71-1.46-3.71-2.89C2.77 17.5 1.2 12.13 3.3 8.56A5.68 5.68 0 0 1 8.13 5.8c1.52-.04 2.95 1 3.86 1 .9 0 2.6-1.23 4.41-1.07a5.54 5.54 0 0 1 4.5 2.71Z"/>
+    </symbol>
+    <symbol id="android-icon" viewBox="0 0 24 24">
+      <path d="m5.3 4.5 2.1 3.6m11.3-3.6-2.1 3.6"/>
+      <path stroke="none" fill="currentColor" fill-rule="evenodd" d="M.6 17.9a11.4 11.4 0 0 1 22.8 0ZM6 13a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0m9.7 0a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0"/>
+    </symbol>
+    <symbol id="win" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M2 2h9v9H2zm11 0h9v9h-9zM2 13h9v9H2zm11 0h9v9h-9z"/>
+    </symbol>
+    <symbol id="tv" viewBox="0 0 24 24">
+      <rect x="1.5" y="4" width="21" height="14" rx="2.5"/><path d="M8 21h8"/>
+    </symbol>
+    <symbol id="download" viewBox="0 0 24 24">
+      <path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>
+    </symbol>
+    <!-- Серебристые пиктограммы двух способов входа. -->
+    <linearGradient id="silver" x1="13%" y1="8%" x2="83%" y2="95%">
+      <stop stop-color="#fff"/><stop offset=".24" stop-color="#999"/><stop offset=".46" stop-color="#fafafa"/>
+      <stop offset=".65" stop-color="#8d8d8d"/><stop offset=".9" stop-color="#4a4a4a"/><stop offset="1" stop-color="#aaa"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="75%" y1="6%" x2="55%" y2="92%">
+      <stop stop-color="#fafafa"/><stop offset=".53" stop-color="#aaa"/><stop offset="1" stop-color="#494949"/>
+    </linearGradient>
+    <linearGradient id="crease" x1="70%" y1="25%" x2="40%" y2="88%">
+      <stop stop-color="#111"/><stop offset=".7" stop-color="#545454"/><stop offset="1" stop-color="#959595"/>
+    </linearGradient>
+    <radialGradient id="sphere" cx=".28" cy=".14" r=".9">
+      <stop stop-color="#bbb" stop-opacity=".42"/><stop offset=".45" stop-color="#717171" stop-opacity=".2"/>
+      <stop offset=".85" stop-color="#101010" stop-opacity=".5"/><stop offset="1" stop-color="#aaa" stop-opacity=".26"/>
+    </radialGradient>
+    <symbol id="web-art" viewBox="0 0 210 210">
+      <g transform="rotate(22 105 105)">
+        <circle cx="105" cy="105" r="84" fill="url(#sphere)"/>
+        <g fill="none" stroke="url(#silver)" stroke-width="2.4">
+          <circle cx="105" cy="105" r="84" stroke-width="3"/>
+          <ellipse cx="105" cy="105" rx="38" ry="84"/>
+          <ellipse cx="105" cy="105" rx="70" ry="84"/>
+          <path d="M37 56Q105 80 173 56M24 82Q105 108 186 82M22 111Q105 138 188 111M31 143Q105 167 179 143M53 171Q105 185 157 171M57 37Q105 55 153 37"/>
+        </g>
+        <path d="M21 105A84 84 0 0 1 152 35" stroke="#fff" stroke-width="1.7" fill="none"/>
+      </g>
+      <path d="M30 84C-20 142 30 157 125 119C196 90 233 32 166 53" fill="none" stroke="url(#silver)" stroke-width="1.6"/>
+      <circle cx="15" cy="133" r="4" fill="#fff"/>
+    </symbol>
+    <symbol id="plane-art" viewBox="0 0 210 210">
+      <g transform="rotate(5 105 105)" stroke-linejoin="round">
+        <path d="M15 100 183 20Q196 14 194 29L173 179Q171 193 159 186L108 155 79 181 62 123 15 110Q4 106 15 100Z" fill="url(#fold)" stroke="url(#silver)" stroke-width="2"/>
+        <path d="M13 100 183 20Q192 15 194 23L62 123 15 110Q4 106 13 100Z" fill="url(#silver)"/>
+        <path d="M62 123 177 40 87 134 79 181Z" fill="url(#crease)"/>
+        <path d="M79 181 87 134 111 154Z" fill="#373737"/>
+        <path d="M62 123 177 40 87 134 162 185" stroke="url(#silver)" stroke-width="1.35" fill="none"/>
+        <path d="M87 134 177 40 193 22 109 118Z" fill="#fff" opacity=".19"/>
+      </g>
+    </symbol>
+    <symbol id="laptop" viewBox="0 0 24 24">
+      <rect x="4" y="4" width="16" height="13" rx="2"/><path d="M2 19h20"/>
+    </symbol>
+  </svg>
 
-  <div class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="#main" aria-label="XAMA — на главную">
-        <svg class="brand-icon" viewBox="0 0 512 512" aria-hidden="true">
-          <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M106 106 L406 406 M406 106 L106 406" stroke-width="30"/>
-            <path d="M172 106 L256 190 L340 106" stroke-width="18"/>
-            <path d="M172 406 L256 322 L340 406" stroke-width="18"/>
-            <path d="M106 172 L190 256 L106 340" stroke-width="18"/>
-            <path d="M406 172 L322 256 L406 340" stroke-width="18"/>
-          </g>
-        </svg>
-        <span class="brand-mark">XAMA</span>
+  <a class="skip" href="#main">Скачать клиент</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#login" aria-label="XAMA, вход в кабинет">
+        <svg class="ic" aria-hidden="true"><use href="#mark"/></svg>
+        <svg class="type" viewBox="0 0 506 96" aria-hidden="true"><use href="#wordmark"/></svg>
       </a>
-      <div class="topbar-right">
-        <a class="topbar-cta" href="https://lk.xama.life" target="_blank" rel="noopener">
-          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.9-3.6 3.9-5.5 7.5-5.5s6.6 1.9 7.5 5.5"/></svg>
-          Кабинет
+      <nav aria-label="Быстрые ссылки">
+        <a href="#main">Скачать клиент</a>
+        <a class="help" href="https://lk.xama.life/support" target="_blank" rel="noopener">
+          <svg class="ic" aria-hidden="true"><use href="#support"/></svg>Поддержка
         </a>
-        <a class="topbar-cta ghost" href="https://t.me/XAMA_life_bot" target="_blank" rel="noopener" aria-label="Кабинет в Telegram">
-          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 3.4 2.9 10.5c-.8.3-.7 1.4.1 1.6l4.7 1.4 1.8 5.2c.3.7 1.2.8 1.6.2l2.4-2.5 4.6 3.4c.6.4 1.4.1 1.6-.6l3-14.4c.1-.8-.6-1.5-1.4-1.2z"/><path d="M7.7 13.5 19.6 6.2"/></svg>
-          <span class="cta-label">Telegram</span>
-        </a>
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить светлую и тёмную тему">
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66 4.93 19.07M19.07 4.93 17.66 6.34"/></svg>
+        <button id="theme-toggle" type="button" aria-label="Светлая тема" aria-pressed="false">
+          <svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9.1 9.1 0 0 1 11 3a9.1 9.1 0 1 0 10 10Z"/></svg>
+          <svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
         </button>
-      </div>
-    </div>
-  </div>
-
-  <div class="wrap">
-
-    <!-- ================= ВСТУПЛЕНИЕ ================= -->
-    <header class="hero">
-      <svg class="hero-ghost" viewBox="0 0 512 512" aria-hidden="true">
-        <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
-          <path d="M106 106 L406 406 M406 106 L106 406"/>
-          <path d="M172 106 L256 190 L340 106"/>
-          <path d="M172 406 L256 322 L340 406"/>
-          <path d="M106 172 L190 256 L106 340"/>
-          <path d="M406 172 L322 256 L406 340"/>
-        </g>
-      </svg>
-      <div class="hero-glow" aria-hidden="true"></div>
-
-      <svg class="hero-mark" viewBox="0 0 512 512" aria-hidden="true">
-        <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-          <path class="cross" d="M106 106 L406 406 M406 106 L106 406" stroke-width="30"/>
-          <g class="breathe b1"><path class="chev c1" d="M172 106 L256 190 L340 106" stroke-width="18"/></g>
-          <g class="breathe b2"><path class="chev c2" d="M172 406 L256 322 L340 406" stroke-width="18"/></g>
-          <g class="breathe b3"><path class="chev c3" d="M106 172 L190 256 L106 340" stroke-width="18"/></g>
-          <g class="breathe b4"><path class="chev c4" d="M406 172 L322 256 L406 340" stroke-width="18"/></g>
-        </g>
-      </svg>
-
-      <h1 class="hero-word">XAMA</h1>
-      <p class="hero-sub">Быстрый интернет на всех ваших устройствах</p>
-    </header>
-
-    <!-- ================= ДВА ВХОДА В КАБИНЕТ ================= -->
-    <div class="entries">
-      <a class="entry primary" href="https://lk.xama.life" target="_blank" rel="noopener">
-        <div class="entry-head">
-          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5a15 15 0 0 1 4 9.5 15 15 0 0 1-4 9.5 15 15 0 0 1-4-9.5 15 15 0 0 1 4-9.5z"/></svg>
-          <h2 class="entry-title">Кабинет в браузере</h2>
-          <svg class="ic entry-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
-        </div>
-        <p>Быстрый вход через привычный аккаунт или регистрация по почте.</p>
-        <div class="chips"><span class="chip">Google</span><span class="chip">VK</span><span class="chip">Яндекс</span><span class="chip">Почта</span></div>
-      </a>
-
-      <a class="entry" href="https://t.me/XAMA_life_bot" target="_blank" rel="noopener">
-        <div class="entry-head">
-          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 3.4 2.9 10.5c-.8.3-.7 1.4.1 1.6l4.7 1.4 1.8 5.2c.3.7 1.2.8 1.6.2l2.4-2.5 4.6 3.4c.6.4 1.4.1 1.6-.6l3-14.4c.1-.8-.6-1.5-1.4-1.2z"/><path d="M7.7 13.5 19.6 6.2"/></svg>
-          <h2 class="entry-title">Кабинет в Telegram</h2>
-          <svg class="ic entry-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
-        </div>
-        <p>Регистрация в одно касание через бота — кабинет открывается прямо в чате.</p>
-        <div class="chips"><span class="chip">Без пароля</span><span class="chip">Мини-приложение</span></div>
-      </a>
-    </div>
-    <p class="entries-note">Это один и тот же кабинет с общей подпиской. В разделе <strong>«Профиль»</strong> можно привязать сразу несколько способов входа — чтобы не потерять доступ, если один из них станет недоступен.</p>
-
-
-    <!-- ================= НАВИГАЦИЯ — собирается сама из секций ниже ================= -->
-    <div class="nav-holder">
-      <nav class="segmented" id="segmented" role="tablist" aria-label="Разделы">
-        <span class="seg-indicator" id="seg-indicator" aria-hidden="true"></span>
       </nav>
     </div>
+  </header>
 
-    <!-- ==================================================================
-         РАЗДЕЛЫ. Добавить раздел: скопируйте <section class="content-section">
-         и поменяйте id, data-label и data-icon (иконки — в SECTION_ICONS внизу).
-         ================================================================== -->
-
-    <!-- РАЗДЕЛ: ГЛАВНОЕ -->
-    <section id="main" class="content-section" data-label="Главное" data-icon="home" role="tabpanel" tabindex="0">
-
-      <h2 class="section-title">Подключение</h2>
-      <p class="section-lead">Выберите устройство — покажем приложение и шаги. В кабинете есть такая же инструкция.</p>
-
-      <div class="card">
-        <div class="plat" id="plat" role="tablist" aria-label="Устройство">
-          <button type="button" data-plat="ios">iPhone</button>
-          <button type="button" data-plat="android">Android</button>
-          <button type="button" data-plat="pc">Windows</button>
-          <button type="button" data-plat="tv">ТВ</button>
+  <main class="wrap">
+    <section class="choice" id="login" aria-labelledby="name">
+      <h1 id="name">Где открыть кабинет?</h1>
+      <div class="entries">
+        <a class="entry" href="https://lk.xama.life" target="_blank" rel="noopener">
+          <svg class="art" viewBox="0 0 210 210" aria-hidden="true"><use href="#web-art"/></svg>
+          <h2>В браузере</h2>
+          <p>Вход через Google, VK, Яндекс или по почте.</p>
+          <span class="cta">Открыть в браузере</span>
+        </a>
+        <a class="entry" href="https://t.me/XAMA_life_bot" target="_blank" rel="noopener">
+          <svg class="art" viewBox="0 0 210 210" aria-hidden="true"><use href="#plane-art"/></svg>
+          <h2>В Telegram</h2>
+          <p>Прямо в чате с ботом, без почты и пароля.</p>
+          <span class="cta">Запустить бота</span>
+        </a>
+      </div>
+      <details class="linked">
+        <summary><svg class="ic" aria-hidden="true"><use href="#chain"/></svg>Как связать оба способа входа?<svg class="ic plus" aria-hidden="true"><use href="#plus"/></svg></summary>
+        <p>Войдите тем способом, которым оформили подписку. В «Профиле» привяжите второй способ входа. После этого в браузере и Telegram будет открываться один и тот же кабинет.</p>
+      </details>
+    </section>
+    <section class="client" id="main" aria-labelledby="connect-title">
+      <div class="section-head">
+        <h2 id="connect-title">Скачать клиент</h2>
+        <label class="picker" hidden>
+          <svg class="ic" aria-hidden="true"><use id="os-icon" href="#win"/></svg>
+          <select id="device" aria-label="Выберите устройство">
+            <option value="ios" data-icon="apple">iPhone / iPad</option>
+            <option value="android" data-icon="android-icon">Android</option>
+            <option value="pc" data-icon="win">Windows</option>
+            <option value="mac" data-icon="apple">macOS</option>
+            <option value="television" data-icon="tv">Android TV</option>
+            <option value="linux" data-icon="laptop">Linux</option>
+          </select>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </label>
+      </div>
+      <div id="ios" class="plat-panel">
+        <h3 class="fallback">iPhone / iPad</h3>
+        <p>Если в App Store выбрана Россия, смените регион, например на <b>Казахстан</b> или <b>США</b>. Выберите <b>Happ</b> или <b>Incy</b> и нажмите «Загрузить».</p>
+        <details class="region">
+              <summary>Как сменить регион?<svg class="ic plus" aria-hidden="true"><use href="#plus"/></svg></summary>
+              <p>В «Настройках» нажмите на своё имя и откройте «Медиаматериалы и покупки». Если появится меню, нажмите «Просмотреть». В разделе «Страна/регион» выберите новую страну и следуйте подсказкам Apple.</p>
+              <p>Apple может попросить потратить остаток на балансе, дождаться окончания подписок или указать способ оплаты для новой страны.</p>
+              <a href="https://support.apple.com/ru-ru/118283" target="_blank" rel="noopener">Инструкция Apple</a>
+            </details>
+        <div class="downloads">
+          <a class="install" href="https://apps.apple.com/app/happ-proxy-utility/id6504287215" target="_blank" rel="noopener">
+            <span>Скачать Happ</span><small>App Store</small>
+            <svg class="ic" aria-hidden="true"><use href="#download"/></svg>
+          </a>
+          <a class="install" href="https://apps.apple.com/app/incy/id6756943388" target="_blank" rel="noopener">
+            <span>Скачать Incy</span><small>App Store</small>
+            <svg class="ic" aria-hidden="true"><use href="#download"/></svg>
+          </a>
         </div>
-        <p class="plat-hint" id="plat-hint"></p>
-
-        <!-- iPhone -->
-        <div class="plat-panel" data-plat="ios">
-          <div class="plat-note">
-            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 8v5M12 16.5h.01"/></svg>
-            <p>Happ удалён из российского App Store. С российским аккаунтом ставьте <strong>Incy</strong>, Happ доступен только в App Store других стран.</p>
-          </div>
-          <div class="btn-group pair">
-            <a href="https://apps.apple.com/us/app/incy/id6756943388" class="btn btn-primary" target="_blank" rel="noopener">Incy · российский App Store</a>
-            <a href="https://apps.apple.com/us/app/happ-proxy-utility/id6504287215" class="btn btn-outline" target="_blank" rel="noopener">Happ · другие страны</a>
-          </div>
+      </div>
+      <div id="android" class="plat-panel">
+        <h3 class="fallback">Android</h3>
+        <p>Выберите Happ или Incy и нажмите «Установить» в Google Play.</p>
+        <div class="downloads">
+          <a class="install" href="https://play.google.com/store/apps/details?id=com.happproxy" target="_blank" rel="noopener">
+            <span>Скачать Happ</span><small>Google Play</small>
+            <svg class="ic" aria-hidden="true"><use href="#download"/></svg>
+          </a>
+          <a class="install" href="https://play.google.com/store/apps/details?id=llc.itdev.incy" target="_blank" rel="noopener">
+            <span>Скачать Incy</span><small>Google Play</small>
+            <svg class="ic" aria-hidden="true"><use href="#download"/></svg>
+          </a>
         </div>
-
-        <!-- Android -->
-        <div class="plat-panel" data-plat="android">
-          <div class="btn-group pair">
-            <a href="https://play.google.com/store/apps/details?id=com.happproxy" class="btn btn-primary" target="_blank" rel="noopener">Happ · Google Play</a>
-            <a href="https://play.google.com/store/apps/details?id=llc.itdev.incy" class="btn btn-outline" target="_blank" rel="noopener">Incy · Google Play</a>
-          </div>
+      </div>
+      <div id="pc" class="plat-panel">
+        <h3 class="fallback">Windows</h3>
+        <p>Скачайте Happ или Incy. Откройте файл .exe и следуйте подсказкам установщика.</p>
+        <div class="downloads">
+          <a class="install" href="https://github.com/Happ-proxy/happ-desktop/releases/latest/download/setup-Happ.x64.exe" target="_blank" rel="noopener">
+            <span>Скачать Happ</span><small>Windows x64 · .exe</small>
+            <svg class="ic" aria-hidden="true"><use href="#download"/></svg>
+          </a>
+          <a class="install" href="https://github.com/INCY-DEV/incy-platforms/releases/latest/download/incy-windows-setup.exe" target="_blank" rel="noopener">
+            <span>Скачать Incy</span><small>Windows x64 · .exe</small>
+            <svg class="ic" aria-hidden="true"><use href="#download"/></svg>
+          </a>
         </div>
-
-        <!-- Windows -->
-        <div class="plat-panel" data-plat="pc">
-          <div class="btn-group pair">
-            <a href="https://github.com/Happ-proxy/happ-desktop/releases/latest/download/setup-Happ.x64.exe" class="btn btn-primary" target="_blank" rel="noopener">
-              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
-              Happ для Windows
-            </a>
-            <a href="https://github.com/INCY-DEV/incy-platforms/releases/download/desktop-v3.8.8/incy-windows-setup.exe" class="btn btn-outline" target="_blank" rel="noopener">
-              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
-              Incy для Windows
-            </a>
-          </div>
+      </div>
+      <details class="region" data-for="pc">
+        <summary>У вас Windows на ARM?<svg class="ic plus" aria-hidden="true"><use href="#plus"/></svg></summary>
+        <p>Скачайте версию для ARM64. Выберите <a href="https://github.com/Happ-proxy/happ-desktop/releases/latest/download/setup-Happ.arm64.exe">Happ</a> или <a href="https://github.com/INCY-DEV/incy-platforms/releases/latest/download/incy-windows-arm64-setup.exe">Incy</a>.</p>
+      </details>
+      <div id="mac" class="plat-panel">
+        <h3 class="fallback">macOS</h3>
+        <p>Выберите одно приложение. Откройте файл .dmg и перетащите приложение в «Программы».</p>
+        <div class="downloads">
+          <a class="install" href="https://github.com/Happ-proxy/happ-desktop/releases/latest/download/Happ.macOS.universal.dmg" target="_blank" rel="noopener">
+            <span>Скачать Happ</span><small>Все Mac · .dmg</small>
+            <svg class="ic" aria-hidden="true"><use href="#download"/></svg>
+          </a>
+          <a class="install" href="https://github.com/INCY-DEV/incy-platforms/releases/latest/download/incy-macos-arm64.dmg" target="_blank" rel="noopener">
+            <span>Скачать Incy</span><small>Apple Silicon · .dmg</small>
+            <svg class="ic" aria-hidden="true"><use href="#download"/></svg>
+          </a>
         </div>
-
-        <!-- ТВ -->
-        <div class="plat-panel" data-plat="tv">
-          <div class="btn-group">
-            <a href="https://play.google.com/store/apps/details?id=com.happproxy" class="btn btn-primary" target="_blank" rel="noopener">Happ · Android TV</a>
-          </div>
-          <p class="app-sub">Установите из Google Play прямо на телевизоре.</p>
+      </div>
+      <p class="extra" data-for="mac">Если у вас Mac с процессором Intel, <a href="https://github.com/INCY-DEV/incy-platforms/releases/latest/download/incy-macos-intel.dmg">скачайте Incy для Intel</a>.</p>
+      <div id="television" class="plat-panel">
+        <h3 class="fallback">Android TV</h3>
+        <p>Откройте Google Play на телевизоре с Android TV, найдите «Happ – Proxy Utility» и нажмите «Установить».</p>
+        <div class="downloads">
+          <a class="install" href="https://play.google.com/store/apps/details?id=com.happproxy" target="_blank" rel="noopener">
+            <span>Скачать Happ</span><small>Google Play · Android TV</small>
+            <svg class="ic" aria-hidden="true"><use href="#download"/></svg>
+          </a>
         </div>
-
-        <ol class="steps">
-          <li>Откройте кабинет и на главной нажмите <strong>«Подключить устройство»</strong>.</li>
-          <li>Выберите приложение и своё устройство, установите приложение по кнопке, если ещё не стоит.</li>
-          <li>Нажмите <strong>«Добавить подписку»</strong> — приложение откроется, и подписка добавится сама.</li>
-          <li>Выберите <strong>«Авто-выбор»</strong> и подключитесь. Готово.</li>
+      </div>
+      <div id="linux" class="plat-panel">
+        <h3 class="fallback">Linux</h3>
+        <p>Выберите Happ или Incy. Скачайте пакет для своего дистрибутива из раздела Assets на GitHub.</p>
+        <div class="downloads">
+          <a class="install" href="https://github.com/Happ-proxy/happ-desktop/releases/latest" target="_blank" rel="noopener">
+            <span>Скачать Happ</span><small>Пакеты для Linux</small>
+            <svg class="ic" aria-hidden="true"><use href="#download"/></svg>
+          </a>
+          <a class="install" href="https://github.com/INCY-DEV/incy-platforms/releases/latest" target="_blank" rel="noopener">
+            <span>Скачать Incy</span><small>Пакеты для Linux</small>
+            <svg class="ic" aria-hidden="true"><use href="#download"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="next">
+        <h3>Как подключиться после установки</h3>
+        <ol>
+          <li>Откройте <a href="#login">кабинет</a> и нажмите «Подключить устройство».</li>
+          <li>Выберите устройство и установленное приложение. Нажмите «Добавить подписку».</li>
+          <li>В приложении выберите «Авто-выбор» и нажмите кнопку подключения.</li>
         </ol>
       </div>
-
-      <h2 class="section-title">Авто-выбор</h2>
-      <p class="section-lead">Единственный режим, который нужен. Включили один раз — дальше он всё решает сам.</p>
-
-      <div class="auto-card">
-        <div class="auto-head">
-          <span class="auto-badge">
-            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
-          </span>
-          <div>
-            <h3 class="auto-name">Авто-выбор</h3>
-            <span class="auto-sub">сам подбирает маршрут и сервер</span>
-          </div>
-        </div>
-        <p>Российские сервисы работают напрямую от вашего провайдера, а всё остальное идёт через самый быстрый на данный момент сервер сети.</p>
-
-        <div class="auto-points">
-          <div class="auto-point">
-            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>
-            <div><b>Российское — напрямую</b><span>Банки, Госуслуги и маркетплейсы открываются как обычно и не тратят трафик подписки.</span></div>
-          </div>
-          <div class="auto-point">
-            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>
-            <div><b>Самый быстрый сервер</b><span>Скорость отклика проверяется каждые 10 секунд.</span></div>
-          </div>
-          <div class="auto-point">
-            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 4v6h-6M2 20v-6h6"/><path d="M19.5 9A8.5 8.5 0 0 0 5.4 5.8L2 10m20 4-3.4 4.2A8.5 8.5 0 0 1 4.5 15"/></svg>
-            <div><b>Незаметное переключение</b><span>Если сервер не ответил, трафик сразу уходит на соседний.</span></div>
-          </div>
-          <div class="auto-point">
-            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m5.3 5.3 13.4 13.4"/></svg>
-            <div><b>Меньше рекламы</b><span>Крупные рекламные сети и трекеры отсекаются.</span></div>
-          </div>
-        </div>
-      </div>
-
-
     </section>
-
-    <!-- РАЗДЕЛ: ТАРИФЫ -->
-    <section id="plans" class="content-section" data-label="Тарифы" data-icon="card" role="tabpanel" tabindex="0">
-
-      <h2 class="section-title">Сколько вам нужно</h2>
-      <p class="section-lead">Прикиньте, сколько в среднем за день у всей семьи уходит на зарубежные сервисы. Российские сайты и приложения трафик подписки не тратят.</p>
-
-      <div class="calc">
-        <div>
-          <div class="calc-row">
-            <label for="c-video">Видео — YouTube, стриминги</label>
-            <output id="c-video-out">2 ч</output>
-            <input type="range" id="c-video" min="0" max="12" step="1" value="2" data-gb="1.5">
-          </div>
-          <div class="calc-row">
-            <label for="c-social">Соцсети и мессенджеры</label>
-            <output id="c-social-out">2 ч</output>
-            <input type="range" id="c-social" min="0" max="12" step="1" value="2" data-gb="0.5">
-          </div>
-          <div class="calc-row">
-            <label for="c-calls">Видеозвонки</label>
-            <output id="c-calls-out">0 ч</output>
-            <input type="range" id="c-calls" min="0" max="8" step="1" value="0" data-gb="0.5">
-          </div>
-          <div class="calc-row" style="margin-bottom:0">
-            <label for="c-dev">Устройств</label>
-            <output id="c-dev-out">1</output>
-            <input type="range" id="c-dev" min="1" max="8" step="1" value="1">
-          </div>
-        </div>
-        <div class="calc-result">
-          <div class="calc-gb" id="c-gb">≈ 120<small>ГБ в месяц</small></div>
-          <p class="calc-pick" id="c-pick"></p>
-          <p class="calc-note" id="c-note">Оценка для видео в HD-качестве. Если не хватит — трафик можно докупить в кабинете.</p>
-        </div>
-      </div>
-
-      <!-- ТАРИФЫ: data-gb — трафик в ГБ, data-dev — устройств. Калькулятор читает их отсюда. -->
-      <div class="plans" id="plan-list">
-        <article class="plan" data-gb="100" data-dev="1">
-          <div class="plan-top"><h3 class="plan-name">Стандартный</h3><span class="plan-tag">Вам подходит</span></div>
-          <div class="plan-figures">
-            <div class="plan-fig"><span class="plan-num">100</span><span class="plan-unit">ГБ трафика</span></div>
-            <div class="plan-fig"><span class="plan-num">1</span><span class="plan-unit">устройство</span></div>
-          </div>
-          <p class="plan-note">Для одного телефона или ноутбука.</p>
-        </article>
-
-        <article class="plan" data-gb="300" data-dev="2">
-          <div class="plan-top"><h3 class="plan-name">Личный</h3><span class="plan-tag">Вам подходит</span></div>
-          <div class="plan-figures">
-            <div class="plan-fig"><span class="plan-num">300</span><span class="plan-unit">ГБ трафика</span></div>
-            <div class="plan-fig"><span class="plan-num">2</span><span class="plan-unit">устройства</span></div>
-          </div>
-          <p class="plan-note">Телефон и компьютер с запасом на каждый день.</p>
-        </article>
-
-        <article class="plan" data-gb="1000" data-dev="8">
-          <div class="plan-top"><h3 class="plan-name">Семейный</h3><span class="plan-tag">Вам подходит</span></div>
-          <div class="plan-figures">
-            <div class="plan-fig"><span class="plan-num">1000</span><span class="plan-unit">ГБ трафика</span></div>
-            <div class="plan-fig"><span class="plan-num">8</span><span class="plan-unit">устройств</span></div>
-          </div>
-          <p class="plan-note">На всю семью и домашнюю технику.</p>
-        </article>
-      </div>
-
-      <div class="card" style="margin-top:16px;">
-        <h3 class="card-title">
-          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-          Докупить трафик и устройства
-        </h3>
-        <p class="muted" style="font-size:14.5px;">Менять подписку не нужно — добавьте недостающее к текущей в кабинете.</p>
-        <div class="btn-group pair" style="margin-top:14px;">
-          <a href="https://lk.xama.life" class="btn btn-primary" target="_blank" rel="noopener">Кабинет в браузере</a>
-          <a href="https://t.me/XAMA_life_bot" class="btn btn-outline" target="_blank" rel="noopener">Кабинет в Telegram</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- РАЗДЕЛ: ВОПРОСЫ
-         Добавить вопрос: скопируйте блок <details> целиком и поменяйте:
-           • id="q-..."   — короткое имя латиницей; по нему работает ссылка xama.life/#q-...
-           • текст вопроса и ответа
-         Кнопка «Скопировать ссылку» и поиск подхватят новый вопрос сами.
-         name="faq" оставляйте — он закрывает соседние вопросы. -->
-    <section id="faq" class="content-section" data-label="Вопросы" data-icon="help" role="tabpanel" tabindex="0">
-
-      <div class="faq-search">
-        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input type="search" id="faq-input" placeholder="Поиск по вопросам" aria-label="Поиск по вопросам" autocomplete="off">
-      </div>
-
+    <section class="extras" aria-label="Справка">
+      <details class="fold" id="faq">
+        <summary>Частые вопросы<svg class="ic plus" aria-hidden="true"><use href="#plus"/></svg></summary>
+        <label class="faq-search">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m20 20-4.5-4.5"/></svg>
+          <input type="search" id="faq-input" placeholder="Поиск по вопросам" aria-label="Поиск по вопросам" autocomplete="off">
+        </label>
       <div id="faq-list">
-        <details class="faq-item" name="faq" id="q-apps">
-          <summary>Есть ли у вас свои приложения для Android и iOS?<svg class="fold-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <details class="faq-item" name="faq" id="q-apps" data-keywords="андроид иос инси хапп">
+          <summary>Какое приложение установить на Android или iOS?<svg class="ic plus" aria-hidden="true"><use href="#plus"/></svg></summary>
           <div class="faq-body">
-            <p>Для Android и iOS мы настоятельно рекомендуем использовать приложение <strong>Happ</strong>. Мы могли бы чисто на вайбе накодить свои мобильные приложения, как это делают многие другие сервисы, но давайте будем честны — это не сравнится по качеству и стабильности с Happ, над которым постоянно трудится огромная команда разработчиков. Мы предпочитаем рекомендовать вам лучший инструмент из существующих.</p>
-            <p>Если у вас iPhone с российским аккаунтом App Store, ставьте <strong>Incy</strong> — Happ оттуда удалён. Happ на iPhone доступен только в App Store других стран.</p>
-            <p>Ссылки на оба приложения — в разделе «Главное».</p>
+            <p>Для Android рекомендуем Happ из Google Play. Можно также использовать Incy. На iPhone и iPad подходят оба приложения. Если у вас российский App Store, сначала <a href="#q-ios">смените регион аккаунта Apple</a>.</p>
+            <p><a href="#main">Выбрать устройство и скачать приложение</a></p>
           </div>
         </details>
-
+        <details class="faq-item" name="faq" id="q-ios" data-keywords="айфон айпад иос ios appstore инси хапп регион страна">
+          <summary>Как скачать Incy или Happ на iPhone?<svg class="ic plus" aria-hidden="true"><use href="#plus"/></svg></summary>
+          <div class="faq-body">
+            <p>Если в аккаунте Apple выбрана Россия, перед установкой Incy или Happ смените регион App Store. Выберите страну, где доступны приложения, например Казахстан или США.</p>
+            <p>Откройте «Настройки», нажмите на своё имя и выберите «Медиаматериалы и покупки». При необходимости нажмите «Просмотреть», затем «Страна/регион». После смены страны вернитесь к <a href="#ios">установке на iOS</a>.</p>
+            <p>Если сменить регион не получается, проверьте остаток средств и активные подписки. <a href="https://support.apple.com/ru-ru/118283" target="_blank" rel="noopener">Подробнее на сайте Apple</a>.</p>
+          </div>
+        </details>
         <details class="faq-item" name="faq" id="q-connect">
-          <summary>Как подключить устройство?<svg class="fold-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <summary>Как подключить устройство?<svg class="ic plus" aria-hidden="true"><use href="#plus"/></svg></summary>
           <div class="faq-body">
-            <p>В кабинете на главной нажмите «Подключить устройство», выберите приложение и платформу, затем «Добавить подписку» — приложение откроется и добавит её само. Останется выбрать «Авто-выбор» и подключиться. Ссылки на приложения — в разделе «Главное».</p>
+            <p><a href="#main">Установите приложение</a>. В кабинете нажмите «Подключить устройство», укажите устройство и приложение. Нажмите «Добавить подписку». Когда откроется приложение, выберите «Авто-выбор» и подключитесь.</p>
           </div>
         </details>
-
         <details class="faq-item" name="faq" id="q-buy">
-          <summary>Как оформить подписку?<svg class="fold-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <summary>Как оформить подписку?<svg class="ic plus" aria-hidden="true"><use href="#plus"/></svg></summary>
           <div class="faq-body">
-            <p>В кабинете — в браузере или в Telegram, как вам удобнее. Выбираете тариф, оплачиваете, и подписка сразу готова к подключению.</p>
-            <div class="btn-group pair">
-              <a href="https://lk.xama.life" class="btn btn-primary" target="_blank" rel="noopener">Кабинет в браузере</a>
-              <a href="https://t.me/XAMA_life_bot" class="btn btn-outline" target="_blank" rel="noopener">Кабинет в Telegram</a>
+            <p>Войдите <a href="#login">в кабинет</a> через браузер или Telegram. Выберите тариф и оплатите его. Подписку можно подключить сразу после оплаты.</p>
+            <p><a href="#plans">Рассчитать расход трафика и подобрать тариф</a></p>
+          </div>
+        </details>
+        <details class="faq-item" name="faq" id="q-login">
+          <summary>Чем отличается вход в браузере от входа через Telegram?<svg class="ic plus" aria-hidden="true"><use href="#plus"/></svg></summary>
+          <div class="faq-body">
+            <p>В браузере можно войти через Google, VK, Яндекс или зарегистрироваться по почте. В Telegram откройте бота. Он зарегистрирует вас автоматически и покажет кабинет прямо в чате.</p>
+            <p>Чтобы открывать одну и ту же подписку обоими способами, войдите в существующий кабинет и привяжите второй способ входа в разделе «Профиль».</p>
+          </div>
+        </details>
+        <details class="faq-item" name="faq" id="q-no-telegram">
+          <summary>Можно ли войти без Telegram?<svg class="ic plus" aria-hidden="true"><use href="#plus"/></svg></summary>
+          <div class="faq-body">
+            <p>Да, все функции доступны <a href="https://lk.xama.life" target="_blank" rel="noopener">в браузере</a>. Войдите через Google, VK, Яндекс или по почте.</p>
+          </div>
+        </details>
+        <details class="faq-item" name="faq" id="q-server">
+          <summary>Нужно ли выбирать сервер вручную?<svg class="ic plus" aria-hidden="true"><use href="#plus"/></svg></summary>
+          <div class="faq-body">
+            <p>Обычно достаточно включить «Авто-выбор». XAMA проверяет отклик серверов каждые 10 секунд и переключается на другой сервер, если текущий перестаёт отвечать. В этом режиме также блокируются крупные рекламные сети и трекеры.</p>
+            <p>Если сервис при каждой смене страны просит подтвердить вход, выберите одну страну вручную. Это может пригодиться при работе с нейросетями.</p>
+          </div>
+        </details>
+        <details class="faq-item" name="faq" id="q-ru-traffic">
+          <summary>Тратят ли российские сайты трафик подписки?<svg class="ic plus" aria-hidden="true"><use href="#plus"/></svg></summary>
+          <div class="faq-body">
+            <p>В режиме «Авто-выбор» российские сайты и приложения работают напрямую через вашего провайдера. Банки, Госуслуги, маркетплейсы, ВК и Яндекс не расходуют трафик подписки.</p>
+          </div>
+        </details>
+        <details class="faq-item" name="faq" id="q-torrents">
+          <summary>Почему не скачиваются торренты?<svg class="ic plus" aria-hidden="true"><use href="#plus"/></svg></summary>
+          <div class="faq-body">
+            <p>Торрент-трафик в сети XAMA отключён, чтобы сохранить скорость для всех. На время скачивания отключите соединение в приложении.</p>
+          </div>
+        </details>
+        <details class="faq-item" name="faq" id="q-more">
+          <summary>Что делать, если закончился трафик или не хватает устройств?<svg class="ic plus" aria-hidden="true"><use href="#plus"/></svg></summary>
+          <div class="faq-body">
+            <p>К любой подписке можно <a href="https://lk.xama.life" target="_blank" rel="noopener">докупить трафик или добавить устройства</a>. Менять тариф не нужно.</p>
+          </div>
+        </details>
+        <details class="faq-item" name="faq" id="q-referral">
+          <summary>Как участвовать в реферальной программе?<svg class="ic plus" aria-hidden="true"><use href="#plus"/></svg></summary>
+          <div class="faq-body">
+            <p>Скопируйте <a href="https://lk.xama.life/referral" target="_blank" rel="noopener">личную реферальную ссылку</a> в кабинете и поделитесь ею с друзьями. Там же можно подать заявку на партнёрство.</p>
+          </div>
+        </details>
+        <details class="faq-item" name="faq" id="q-support">
+          <summary>Как связаться с поддержкой?<svg class="ic plus" aria-hidden="true"><use href="#plus"/></svg></summary>
+          <div class="faq-body">
+            <p>Откройте <a href="https://lk.xama.life/support" target="_blank" rel="noopener">раздел поддержки</a> в кабинете и опишите ситуацию. Укажите, на каком устройстве возникла проблема.</p>
+          </div>
+        </details>
+        <details class="faq-item" name="faq" id="q-bug">
+          <summary>Как сообщить об ошибке?<svg class="ic plus" aria-hidden="true"><use href="#plus"/></svg></summary>
+          <div class="faq-body">
+            <p><a href="https://lk.xama.life/support" target="_blank" rel="noopener">Напишите нам</a>, что именно не работает и когда возникла ошибка. По возможности приложите скриншот.</p>
+          </div>
+        </details>
+      </div>
+      <p id="faq-empty" role="status" hidden>Ничего не нашлось. Попробуйте другое слово или <a href="https://lk.xama.life/support" target="_blank" rel="noopener">напишите в поддержку</a>.</p>
+      </details>
+      <details class="fold" id="plans">
+        <summary>Подобрать тариф<svg class="ic plus" aria-hidden="true"><use href="#plus"/></svg></summary>
+        <div class="calc">
+          <div class="sliders">
+            <h3>Сколько трафика вам нужно?</h3>
+            <p>Укажите общее время за день на всех устройствах. Учитывайте только зарубежные сервисы.</p>
+            <div class="calc-row">
+              <label for="c-video">Видео и стримы</label>
+              <output for="c-video" id="c-video-out">2 ч</output>
+              <input type="range" id="c-video" min="0" max="12" value="2" data-gb="1.5">
+            </div>
+            <div class="calc-row">
+              <label for="c-social">Соцсети и мессенджеры</label>
+              <output for="c-social" id="c-social-out">2 ч</output>
+              <input type="range" id="c-social" min="0" max="12" value="2" data-gb="0.5">
+            </div>
+            <div class="calc-row">
+              <label for="c-calls">Видеозвонки</label>
+              <output for="c-calls" id="c-calls-out">0 ч</output>
+              <input type="range" id="c-calls" min="0" max="8" value="0" data-gb="0.5">
+            </div>
+            <div class="calc-row">
+              <label for="c-dev">Устройства</label>
+              <output for="c-dev" id="c-dev-out">1</output>
+              <input type="range" id="c-dev" min="1" max="8" value="1">
             </div>
           </div>
-        </details>
-
-        <details class="faq-item" name="faq" id="q-login">
-          <summary>Как войти в кабинет?<svg class="fold-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <div class="faq-body">
-            <p>В браузере — через Google, VK или Яндекс в один клик, либо зарегистрируйтесь по почте. В Telegram — просто запустите бота: регистрация происходит автоматически, а кабинет открывается прямо в чате.</p>
-            <p>Это один и тот же кабинет. В разделе «Профиль» можно привязать несколько способов входа сразу — тогда доступ сохранится, даже если один из них станет недоступен.</p>
+          <div class="estimate">
+            <div class="result" aria-live="polite" aria-atomic="true">
+              <p><strong id="c-gb">≈ 120</strong> ГБ в месяц</p>
+              <p id="c-pick"></p>
+            </div>
+            <div class="plans" id="plan-list">
+              <article data-gb="100" data-dev="1">
+                <h3>Стандартный</h3><span>100 ГБ</span><span>1 устройство</span>
+              </article>
+              <article data-gb="300" data-dev="2">
+                <h3>Личный</h3><span>300 ГБ</span><span>2 устройства</span>
+              </article>
+              <article data-gb="1000" data-dev="8">
+                <h3>Семейный</h3><span>1 000 ГБ</span><span>8 устройств</span>
+              </article>
+            </div>
+            <p class="fine">Примерный расход при просмотре видео в HD.</p>
+            <a class="btn" href="#login">Оформить в кабинете</a>
           </div>
-        </details>
-
-        <details class="faq-item" name="faq" id="q-no-telegram">
-          <summary>У меня нет Telegram — что делать?<svg class="fold-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <div class="faq-body">
-            <p>Telegram не обязателен. Откройте кабинет в браузере и войдите через Google, VK, Яндекс или по почте — все возможности будут доступны так же.</p>
-            <div class="btn-group"><a href="https://lk.xama.life" class="btn btn-primary" target="_blank" rel="noopener">Открыть кабинет</a></div>
-          </div>
-        </details>
-
-        <details class="faq-item" name="faq" id="q-server">
-          <summary>Нужно ли выбирать сервер вручную?<svg class="fold-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <div class="faq-body">
-            <p>Нет — включите «Авто-выбор», он сам подберёт самый быстрый сервер и переключится, если тот перестанет отвечать.</p>
-            <p>Выбрать страну вручную стоит, если вы часто работаете с нейросетями: при автоматической смене сервера такие сервисы иногда просят заново подтвердить вход.</p>
-          </div>
-        </details>
-
-        <details class="faq-item" name="faq" id="q-ru-traffic">
-          <summary>Тратят ли российские сайты трафик подписки?<svg class="fold-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <div class="faq-body">
-            <p>Нет. В режиме «Авто-выбор» российские сайты и приложения — банки, Госуслуги, маркетплейсы, ВК, Яндекс — работают напрямую от вашего провайдера и в расход подписки не попадают.</p>
-          </div>
-        </details>
-
-        <details class="faq-item" name="faq" id="q-torrents">
-          <summary>Почему не качаются торренты?<svg class="fold-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <div class="faq-body">
-            <p>Торрент-трафик в сети XAMA отключён — так серверы остаются быстрыми для всех. Для загрузки торрентов выключите приложение на время скачивания.</p>
-          </div>
-        </details>
-
-        <details class="faq-item" name="faq" id="q-more">
-          <summary>Закончился трафик или не хватает устройств<svg class="fold-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <div class="faq-body">
-            <p>Менять подписку не нужно. К любой из них можно докупить трафик или дополнительные устройства — прямо в кабинете.</p>
-            <div class="btn-group"><a href="https://lk.xama.life" class="btn btn-primary" target="_blank" rel="noopener">Докупить в кабинете</a></div>
-          </div>
-        </details>
-
-        <details class="faq-item" name="faq" id="q-referral">
-          <summary>Как участвовать в реферальной программе?<svg class="fold-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <div class="faq-body">
-            <p>Получите личную реферальную ссылку в кабинете и делитесь ею. Там же можно отправить заявку на партнёрство, если хотите сотрудничать с нами на постоянной основе.</p>
-            <div class="btn-group"><a href="https://lk.xama.life/referral" class="btn btn-primary" target="_blank" rel="noopener">Получить ссылку</a></div>
-          </div>
-        </details>
-
-        <details class="faq-item" name="faq" id="q-support">
-          <summary>Как связаться с поддержкой?<svg class="fold-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <div class="faq-body">
-            <p>Через раздел поддержки в кабинете — опишите ситуацию, поможем разобраться.</p>
-            <div class="btn-group"><a href="https://lk.xama.life/support" class="btn btn-primary" target="_blank" rel="noopener">Написать в поддержку</a></div>
-          </div>
-        </details>
-
-        <details class="faq-item" name="faq" id="q-bug">
-          <summary>Хочу сообщить об ошибке<svg class="fold-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <div class="faq-body">
-            <p>Спасибо, что помогаете нам стать лучше. Напишите, что именно не работает — по возможности приложите скриншот.</p>
-            <div class="btn-group"><a href="https://lk.xama.life/support" class="btn btn-primary" target="_blank" rel="noopener">Сообщить об ошибке</a></div>
-          </div>
-        </details>
-
-        <details class="faq-item" name="faq" id="q-dev">
-          <summary>Хочу заказать сайт, бота или приложение<svg class="fold-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <div class="faq-body">
-            <p>Это уже не про сеть XAMA — разработкой занимается отдельная студия. Переходите к ней, там всё расскажут и посчитают.</p>
-            <div class="btn-group"><a href="https://khakiev.ru/" class="btn btn-primary" target="_blank" rel="noopener">Перейти к разработчикам</a></div>
-          </div>
-        </details>
-      </div>
-
-      <div class="faq-empty" id="faq-empty">Ничего не нашлось. Попробуйте другое слово или напишите в поддержку.</div>
+        </div>
+      </details>
     </section>
-
-    <footer class="footer">
-      <div class="footer-help">
-        <p>Не нашли ответ? Напишите в поддержку — разберёмся вместе.</p>
-        <a href="https://lk.xama.life/support" class="btn btn-outline" target="_blank" rel="noopener">Написать в поддержку</a>
-      </div>
-      <div class="footer-links">
-        <a href="https://lk.xama.life" target="_blank" rel="noopener">Кабинет</a>
-        <a href="https://t.me/XAMA_life_bot" target="_blank" rel="noopener">Telegram</a>
-        <a href="https://lk.xama.life/referral" target="_blank" rel="noopener">Партнёрам</a>
-        <a href="https://khakiev.ru/" target="_blank" rel="noopener">Разработка сайтов и ботов</a>
-      </div>
-      <div class="footer-mark">
-        <svg viewBox="0 0 512 512" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M106 106 L406 406 M406 106 L106 406" stroke-width="34"/><path d="M172 106 L256 190 L340 106" stroke-width="22"/><path d="M172 406 L256 322 L340 406" stroke-width="22"/><path d="M106 172 L190 256 L106 340" stroke-width="22"/><path d="M406 172 L322 256 L406 340" stroke-width="22"/></g></svg>
-        © 2026 XAMA
-      </div>
-    </footer>
-  </div>
-
+  </main>
+  <footer>
+    <div class="wrap foot">
+      <img src="xama-cat.webp" alt="" width="90" height="90" loading="lazy">
+      <span>© 2026 XAMA</span>
+      <a href="https://lk.xama.life/referral" target="_blank" rel="noopener">Партнёрам</a>
+      <a href="https://lk.xama.life/support" target="_blank" rel="noopener">Поддержка</a>
+    </div>
+  </footer>
   <script>
-    /* ИКОНКИ РАЗДЕЛОВ — в data-icon у секции пишете имя отсюда */
-    var SECTION_ICONS = {
-      home: '<path d="M3 11 12 3l9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/>',
-      card: '<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/>',
-      help: '<circle cx="12" cy="12" r="9.5"/><path d="M9.2 9.3a2.8 2.8 0 0 1 5.4 1c0 1.9-2.6 2.3-2.6 3.7"/><path d="M12 17h.01"/>'
+    const root = document.documentElement;
+    const byId = id => document.getElementById(id);
+    const theme = byId('theme-toggle');
+    const syncTheme = () => {
+      const light = root.dataset.theme === 'light';
+      theme.setAttribute('aria-pressed', String(light));
+      document.querySelector('meta[name="theme-color"]').content = light ? '#fafafa' : '#090909';
     };
+    syncTheme();
+    theme.addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+      syncTheme();
+      try { localStorage.setItem('xama-theme', root.dataset.theme); } catch {}
+    });
 
-    /* ---------- РАЗДЕЛЫ ---------- */
-    var Sections = (function(){
-      var nav = document.getElementById('segmented');
-      var indicator = document.getElementById('seg-indicator');
-      var panels = Array.prototype.slice.call(document.querySelectorAll('.content-section'));
-      var buttons = [];
+    // Показываем только ссылки для выбранной платформы.
+    const picker = byId('device');
+    const panels = Array.from(document.querySelectorAll('.plat-panel'));
+    function device() {
+      const ua = navigator.userAgent;
+      if (/Android TV|AFT\w*|BRAVIA|Smart[- ]?TV|GoogleTV|Tizen|WebOS|\bTV\b/i.test(ua)) return 'television';
+      if (/iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) return 'ios';
+      if (/Android/.test(ua)) return 'android';
+      if (/Macintosh/.test(ua)) return 'mac';
+      if (/Linux/.test(ua)) return 'linux';
+      return 'pc';
+    }
+    function selectDevice(id) {
+      picker.value = id;
+      byId('os-icon').setAttribute('href', '#' + picker.selectedOptions[0].dataset.icon);
+      panels.forEach(panel => { panel.hidden = panel.id !== id; });
+      document.querySelectorAll('[data-for]').forEach(node => { node.hidden = node.dataset.for !== id; });
+    }
+    const isDevice = id => panels.some(panel => panel.id === id);
+    picker.addEventListener('change', () => {
+      selectDevice(picker.value);
+      if (isDevice(location.hash.slice(1))) history.replaceState(null, '', '#' + picker.value);
+    });
+    selectDevice(device());
+    picker.closest('label').hidden = false;
 
-      panels.forEach(function(panel){
-        var btn = document.createElement('button');
-        btn.className = 'seg-btn'; btn.type = 'button';
-        btn.id = 'seg-' + panel.id;
-        btn.setAttribute('role','tab');
-        btn.setAttribute('aria-controls', panel.id);
-        btn.innerHTML = '<svg class="seg-ic" viewBox="0 0 24 24" aria-hidden="true">' +
-          (SECTION_ICONS[panel.getAttribute('data-icon')] || '') + '</svg><span>' +
-          (panel.getAttribute('data-label') || panel.id) + '</span>';
-        panel.setAttribute('aria-labelledby', btn.id);
-        nav.appendChild(btn); buttons.push(btn);
-      });
-
-      function moveIndicator(i){
-        indicator.style.width = 'calc(' + (100 / buttons.length) + '% - ' + (8 / buttons.length).toFixed(2) + 'px)';
-        indicator.style.transform = 'translateX(' + (i * 100) + '%)';
+    // Часы указываются суммарно за сутки. Число устройств ограничивает выбор тарифа.
+    const inputs = Array.from(document.querySelectorAll('.calc-row input'));
+    const plans = Array.from(byId('plan-list').children);
+    function calculate() {
+      let daily = 0;
+      for (const input of inputs) {
+        const hours = input.hasAttribute('data-gb');
+        const label = input.value + (hours ? ' ч' : '');
+        byId(input.id + '-out').textContent = label;
+        input.setAttribute('aria-valuetext', label);
+        if (hours) daily += Number(input.value) * Number(input.dataset.gb);
       }
+      const gb = Math.round(daily * 30);
+      const devices = Number(byId('c-dev').value);
+      const match = plans.find(plan => gb <= Number(plan.dataset.gb) && devices <= Number(plan.dataset.dev));
+      plans.forEach(plan => plan.classList.toggle('fit', plan === match));
+      byId('c-gb').textContent = '≈ ' + gb;
+      byId('c-pick').textContent = match
+        ? 'Подойдёт тариф «' + match.querySelector('h3').textContent + '»'
+        : 'Нужны дополнительные пакеты. Напишите в поддержку.';
+    }
+    inputs.forEach(input => input.addEventListener('input', calculate));
+    calculate();
 
-      function activate(id, opts){
-        opts = opts || {};
-        var idx = buttons.findIndex(function(b){ return b.getAttribute('aria-controls') === id; });
-        if(idx < 0) return;
-        buttons.forEach(function(b){ b.classList.remove('active'); b.setAttribute('aria-selected','false'); b.tabIndex = -1; });
-        panels.forEach(function(p){ p.classList.remove('active'); });
-        buttons[idx].classList.add('active'); buttons[idx].setAttribute('aria-selected','true'); buttons[idx].tabIndex = 0;
-        document.getElementById(id).classList.add('active');
-        moveIndicator(idx);
-        if(opts.focus) buttons[idx].focus();
-        if(opts.hash && history.replaceState) history.replaceState(null, '', '#' + id);
-      }
-
-      buttons.forEach(function(btn, i){
-        btn.addEventListener('click', function(){ activate(btn.getAttribute('aria-controls'), {hash:true}); });
-        btn.addEventListener('keydown', function(e){
-          var n = null;
-          if(e.key === 'ArrowRight') n = buttons[(i + 1) % buttons.length];
-          if(e.key === 'ArrowLeft')  n = buttons[(i - 1 + buttons.length) % buttons.length];
-          if(n){ e.preventDefault(); activate(n.getAttribute('aria-controls'), {focus:true, hash:true}); }
-        });
+    // Поиск по вопросам и ответам. Тексты кнопок в поиск не попадают.
+    const search = byId('faq-input');
+    const items = Array.from(document.querySelectorAll('.faq-item'));
+    const normalize = text => text.toLowerCase().replace(/ё/g, 'е').replace(/[^а-яa-z0-9]+/g, ' ').trim();
+    const searchText = items.map(item => normalize(item.textContent + ' ' + (item.dataset.keywords || '')));
+    function filterQuestions() {
+      const words = normalize(search.value).split(' ');
+      items.forEach((item, index) => {
+        item.hidden = !words.every(word => searchText[index].includes(word));
+        if (item.hidden) item.open = false;
       });
-
-      window.addEventListener('resize', function(){
-        var i = buttons.findIndex(function(b){ return b.classList.contains('active'); });
-        if(i >= 0) moveIndicator(i);
-      });
-
-      return { activate: activate, first: panels.length ? panels[0].id : null };
-    })();
-
-    /* ---------- ВОПРОСЫ: ссылки, поиск ---------- */
-    (function(){
-      var list = document.getElementById('faq-list');
-      var items = Array.prototype.slice.call(list.querySelectorAll('.faq-item'));
-
-      /* кнопка «Скопировать ссылку» в каждом ответе */
-      items.forEach(function(item){
-        if(!item.id) return;
-        var btn = document.createElement('button');
-        btn.type = 'button'; btn.className = 'faq-link';
-        var label = 'Скопировать ссылку на ответ';
-        btn.innerHTML = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3.3-3.3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0L5 13.3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>' + label + '</span>';
-        btn.addEventListener('click', function(){
-          var url = location.origin + location.pathname + '#' + item.id;
-          var done = function(){
-            btn.querySelector('span').textContent = 'Ссылка скопирована';
-            setTimeout(function(){ btn.querySelector('span').textContent = label; }, 1800);
-          };
-          if(navigator.clipboard && navigator.clipboard.writeText){
-            navigator.clipboard.writeText(url).then(done, function(){ prompt('Скопируйте ссылку:', url); });
-          } else { prompt('Скопируйте ссылку:', url); }
-        });
-        item.querySelector('.faq-body').appendChild(btn);
-      });
-
-      /* поиск */
-      var input = document.getElementById('faq-input');
-      var empty = document.getElementById('faq-empty');
-      input.addEventListener('input', function(){
-        var q = input.value.trim().toLowerCase(), shown = 0;
-        items.forEach(function(item){
-          var hit = !q || item.textContent.toLowerCase().indexOf(q) !== -1;
-          item.classList.toggle('hidden', !hit);
-          if(hit) shown++; else item.open = false;
-        });
-        empty.classList.toggle('show', shown === 0);
-      });
-
-      /* открыть вопрос по ссылке вида #q-torrents */
-      window.openQuestion = function(id){
-        var item = document.getElementById(id);
-        if(!item || !item.classList.contains('faq-item')) return false;
-        Sections.activate('faq');
-        item.open = true;
-        item.classList.add('flash');
-        setTimeout(function(){ item.classList.remove('flash'); }, 1600);
-        setTimeout(function(){ item.scrollIntoView({behavior:'smooth', block:'start'}); }, 60);
-        return true;
-      };
-    })();
-
-    /* ---------- ПЕРЕХОД ПО ССЫЛКЕ (#plans, #faq, #q-...) ---------- */
-    (function(){
-      function route(){
-        var id = decodeURIComponent((location.hash || '').slice(1));
-        if(id && id.indexOf('q-') === 0 && window.openQuestion(id)) return;
-        if(id && document.getElementById('seg-' + id)) Sections.activate(id);
-        else if(Sections.first) Sections.activate(Sections.first);
-      }
-      route();
-      window.addEventListener('hashchange', route);
-    })();
-
-    /* ---------- ПЛАТФОРМА: выбираем ту, с которой зашли ---------- */
-    (function(){
-      var ua = navigator.userAgent || '';
-      var isIPad = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
-      var detected = null;
-      if(/iPhone|iPad|iPod/.test(ua) || isIPad) detected = 'ios';
-      else if(/Android/.test(ua)) detected = /TV|AFT|BRAVIA|SmartTV|GoogleTV/i.test(ua) ? 'tv' : 'android';
-      else if(/Windows/.test(ua)) detected = 'pc';
-      else if(/SMART-TV|SmartTV|Tizen|WebOS/i.test(ua)) detected = 'tv';
-
-      var names = { ios:'iPhone', android:'Android', pc:'Windows', tv:'телевизор' };
-      var buttons = Array.prototype.slice.call(document.querySelectorAll('#plat button'));
-      var panels = Array.prototype.slice.call(document.querySelectorAll('.plat-panel'));
-      var hint = document.getElementById('plat-hint');
-
-      function pick(p, auto){
-        buttons.forEach(function(b){ var on = b.dataset.plat === p; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
-        panels.forEach(function(el){ el.classList.toggle('on', el.dataset.plat === p); });
-        hint.textContent = auto ? 'Похоже, у вас ' + names[p] + ' — выбрали за вас. Другие устройства рядом.' : '';
-      }
-      buttons.forEach(function(b){ b.addEventListener('click', function(){ pick(b.dataset.plat, false); }); });
-      pick(detected || (navigator.maxTouchPoints > 0 ? 'ios' : 'pc'), !!detected);
-    })();
-
-    /* ---------- КАЛЬКУЛЯТОР ТРАФИКА ---------- */
-    (function(){
-      var ids = ['c-video','c-social','c-calls'];
-      var dev = document.getElementById('c-dev');
-      var plans = Array.prototype.slice.call(document.querySelectorAll('#plan-list .plan'));
-      var gbEl = document.getElementById('c-gb');
-      var pick = document.getElementById('c-pick');
-
-      function plural(n, one, few, many){
-        var m10 = n % 10, m100 = n % 100;
-        if(m10 === 1 && m100 !== 11) return one;
-        if(m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
-        return many;
-      }
-
-      function calc(){
-        var perDay = 0;
-        ids.forEach(function(id){
-          var el = document.getElementById(id);
-          perDay += (+el.value) * parseFloat(el.dataset.gb);
-          document.getElementById(id + '-out').textContent = el.value + ' ч';
-        });
-        var d = +dev.value;
-        document.getElementById('c-dev-out').textContent = d;
-        var gb = Math.round(perDay * 30);
-        gbEl.innerHTML = '≈ ' + gb + '<small>ГБ в месяц</small>';
-
-        var fit = null;
-        plans.forEach(function(p){
-          p.classList.remove('fit');
-          if(!fit && gb <= +p.dataset.gb && d <= +p.dataset.dev) fit = p;
-        });
-        if(fit){
-          fit.classList.add('fit');
-          pick.textContent = 'Подойдёт «' + fit.querySelector('.plan-name').textContent + '»';
-        } else {
-          var last = plans[plans.length - 1];
-          if(d > +last.dataset.dev){
-            pick.textContent = 'Больше ' + last.dataset.dev + ' ' + plural(+last.dataset.dev,'устройства','устройств','устройств') + ' — напишите в поддержку, подберём вариант';
-          } else {
-            last.classList.add('fit');
-            pick.textContent = '«' + last.querySelector('.plan-name').textContent + '» плюс докупка трафика в кабинете';
-          }
+      byId('faq-empty').hidden = items.some(item => !item.hidden);
+    }
+    search.addEventListener('input', filterQuestions);
+    window.addEventListener('pageshow', () => {
+      calculate();
+      filterQuestions();
+    });
+    items.forEach(item => {
+      const copy = document.createElement('button');
+      const label = 'Скопировать ссылку на ответ';
+      copy.type = 'button';
+      copy.className = 'faq-link';
+      copy.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#chain"/></svg><span aria-live="polite"></span>';
+      const text = copy.querySelector('span');
+      text.textContent = label;
+      let timer;
+      copy.addEventListener('click', async () => {
+        const url = new URL('#' + item.id, location.href);
+        url.search = '';
+        try {
+          await navigator.clipboard.writeText(url.href);
+          text.textContent = 'Ссылка скопирована';
+          clearTimeout(timer);
+          timer = setTimeout(() => { text.textContent = label; }, 1800);
+        } catch {
+          window.prompt('Скопируйте ссылку', url.href);
         }
-      }
-      ids.concat(['c-dev']).forEach(function(id){ document.getElementById(id).addEventListener('input', calc); });
-      calc();
-    })();
-
-    /* ---------- ТЕМА ---------- */
-    (function(){
-      var root = document.documentElement;
-      var toggle = document.getElementById('theme-toggle');
-      var meta = document.querySelector('meta[name="theme-color"]');
-      function syncMeta(){ if(meta) meta.setAttribute('content', root.getAttribute('data-theme') === 'light' ? '#ffffff' : '#000000'); }
-      syncMeta();
-      toggle.addEventListener('click', function(){
-        var isLight = root.getAttribute('data-theme') === 'light';
-        if(isLight) root.removeAttribute('data-theme'); else root.setAttribute('data-theme','light');
-        try{ localStorage.setItem('xama-theme', isLight ? 'dark' : 'light'); }catch(e){}
-        syncMeta();
       });
-    })();
+      item.querySelector('.faq-body').append(copy);
+    });
+
+    function reveal(hash) {
+      const id = hash.slice(1);
+      const question = items.find(item => item.id === id);
+      if (question) {
+        byId('faq').open = true;
+        if (search.value) {
+          search.value = '';
+          filterQuestions();
+        }
+        question.open = true;
+        question.scrollIntoView();
+      } else if (id === 'faq' || id === 'plans') {
+        byId(id).open = true;
+        byId(id).scrollIntoView();
+      } else if (isDevice(id)) {
+        selectDevice(id);
+        byId('main').scrollIntoView();
+      }
+    }
+    window.addEventListener('hashchange', () => reveal(location.hash));
+    document.addEventListener('click', event => {
+      const link = event.target.closest('a[href^="#"]');
+      if (link && link.hash === location.hash) {
+        event.preventDefault();
+        reveal(link.hash);
+        if (['#main', '#login'].includes(link.hash)) byId(link.hash.slice(1)).scrollIntoView();
+      }
+    });
+    reveal(location.hash);
   </script>
 </body>
 </html>
