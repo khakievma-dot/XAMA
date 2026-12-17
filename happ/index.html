@@ -68,15 +68,19 @@
   .plus { margin-left: auto; transition: transform .18s ease; }
   details[open] > summary .plus { transform: rotate(45deg); }
   .wrap { width: min(940px,100% - max(8vw, 36px)); margin-inline: auto; }
-  .bar, .brand, nav, .help { display: flex; align-items: center; }
-  .bar { justify-content: space-between; gap: 12px; }
-  .bar { min-height: 76px; }
+  .bar, .brand, nav, .help, .home { display: flex; align-items: center; }
+  .bar { justify-content: space-between; gap: 12px; min-height: 76px; flex-wrap: wrap; }
   .brand { gap: 10px; }
   .brand .ic { width: 30px; height: 30px; }
   .type { width: 91px; height: 19px; }
   nav { gap: 30px; font-weight: 500; font-size: .94rem; color: var(--muted); }
-  nav a { padding-block: 12px; }
-  .help { gap: 8px; }
+  .home {
+    gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 24px;
+    background: var(--tray); border: 1px solid var(--line); color: var(--ink); white-space: nowrap;
+  }
+  .home .ic { width: 18px; height: 18px; }
+  .home:hover { background: var(--hover); }
+  .help { gap: 8px; min-height: 44px; }
   .help .ic { width: 18px; height: 18px; }
   #theme-toggle { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid var(--line); border-radius: 50%; }
   .moon, [data-theme="light"] .sun { display: none; }
@@ -181,7 +185,8 @@
     .brand { gap: 8px; }
     .brand .ic { width: 25px; height: 25px; }
     nav { gap: 16px; font-size: .9rem; }
-    nav a:first-child, .help .ic { display: none; }
+    .home { padding-inline: 12px; gap: 6px; min-height: 40px; }
+    .home .ic { width: 16px; height: 16px; }
     #theme-toggle { width: 40px; height: 40px; }
     .intro { padding: 18px 0 21px; }
     h1 { font-size: clamp(1.78rem,8vw,2.15rem); }
@@ -208,13 +213,25 @@
     .account { padding: 17px; }
   }
   @media (max-width: 480px) {
+    .bar, nav { gap: 6px; }
+    .help { width: 40px; justify-content: center; color: var(--ink); }
+    .help .ic { width: 20px; height: 20px; }
+    .help span { display: none; }
     .long-ios { display: none; }
     .short-ios { display: inline; }
     .platforms a:first-child { flex: .76; }
     .platforms .ic { width: 17px; height: 17px; }
     .platforms a { gap: 5px; font-size: .89rem; }
   }
+  @media (max-width: 390px) {
+    .brand { gap: 5px; }
+    .type { width: 64px; }
+    .home { padding-inline: 9px; font-size: .86rem; gap: 4px; }
+  }
   @media (max-width: 370px) {
+    .brand .ic { display: none; }
+    .bar, nav { gap: 3px; }
+    .type { width: clamp(54px, 100vw - 266px, 74px); }
     .jump .ic { display: none; }
     .platforms a { font-size: .86rem; }
     .platforms .ic { display: none; }
@@ -310,9 +327,11 @@
         <svg class="type" viewBox="0 0 506 96" aria-hidden="true"><use href="#wordmark"/></svg>
       </a>
       <nav aria-label="Быстрые ссылки">
-        <a href="../">На главную</a>
-        <a class="help" href="https://lk.xama.life/support" target="_blank" rel="noopener">
-          <svg class="ic" aria-hidden="true"><use href="#support"/></svg>Поддержка
+        <a class="home" href="../">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg>На главную
+        </a>
+        <a class="help" href="https://lk.xama.life/support" target="_blank" rel="noopener" aria-label="Поддержка">
+          <svg class="ic" aria-hidden="true"><use href="#support"/></svg><span>Поддержка</span>
         </a>
         <button id="theme-toggle" type="button" aria-label="Светлая тема" aria-pressed="false">
           <svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9.1 9.1 0 0 1 11 3a9.1 9.1 0 1 0 10 10Z"/></svg>
