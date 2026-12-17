@@ -157,8 +157,9 @@
   .connect { grid-template-areas: "title login" "steps login"; }
   .account { grid-area: login; padding: 22px; background: var(--tray); border-radius: 20px; }
   .account p { margin: 6px 0 16px; color: var(--muted); font-size: .97rem; }
-  .account a { min-height: 46px; text-align: center; width: 100%; margin-top: 0; }
-  .account a:last-child { background: none; color: var(--ink); border: 1px solid var(--muted); margin-top: 10px; }
+  .account .action { min-height: 46px; text-align: center; width: 100%; margin-top: 0; }
+  .account .action + .action { background: none; color: var(--ink); border: 1px solid var(--muted); margin-top: 10px; }
+  .account .bot-help { display: flex; margin: 10px auto -6px; }
   html:has(dialog[open]) { overflow: hidden; }
   dialog {
     margin: auto; padding: 0; background: #111; color: #fafafa; width: min(94vw, var(--width,540px));
@@ -224,7 +225,7 @@
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
-<link rel="stylesheet" href="../footer.css?v=2">
+<link rel="stylesheet" href="../footer.css?v=3">
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -240,6 +241,7 @@
         <use href="#letter-a" x="256"/>
       </g>
     </symbol>
+    <symbol id="external-arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
     <symbol id="support" viewBox="0 0 24 24">
       <path d="M3 14v-3a9 9 0 1 1 18 0v5c0 3-2 5-5 5h-3"/>
       <rect x="3" y="11" width="4.5" height="7" rx="2"/><rect x="16.5" y="11" width="4.5" height="7" rx="2"/>
@@ -301,7 +303,7 @@
     </symbol>
   </svg>
   <a class="skip" href="#main">Перейти к инструкции</a>
-  <header>
+  <header id="top">
     <div class="wrap bar">
       <a class="brand" href="../" aria-label="XAMA, на главную">
         <svg class="ic" aria-hidden="true"><use href="#mark"/></svg>
@@ -515,6 +517,7 @@
         <p>Войдите тем же способом, что и при оформлении подписки.</p>
         <a class="action" href="https://lk.xama.life" target="_blank" rel="noopener">В браузере</a>
         <a class="action" href="https://t.me/XAMA_life_bot" target="_blank" rel="noopener">В Telegram</a>
+        <a class="bot-help" href="https://t.me/XAMAsupport" target="_blank" rel="noopener noreferrer">Бот не отвечает? <span>Написать оператору<svg class="ic" aria-hidden="true"><use href="#external-arrow"/></svg></span></a>
       </div>
       <div class="steps">
         <ol>
@@ -548,11 +551,25 @@
   <footer>
     <div class="wrap foot">
       <div class="signature">
-        <img src="../xama-cat.webp" alt="" width="48" height="48">
-        <span>© <span class="year">2026 </span>XAMA</span>
+        <svg viewBox="0 0 506 96" role="img" aria-label="XAMA"><use href="#wordmark"/></svg>
+        <span>© 2026</span>
       </div>
-      <a href="../"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg>На главную</a>
-      <a href="https://lk.xama.life/support" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#support"/></svg>Поддержка</a>
+      <div class="foot-links">
+        <a href="../"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg>На главную</a>
+        <a href="https://lk.xama.life/support" target="_blank" rel="noopener" aria-label="Поддержка в кабинете">
+          <svg class="ic" aria-hidden="true"><use href="#support"/></svg>Поддержка
+        </a>
+      </div>
+      <a class="operator" href="https://t.me/XAMAsupport" target="_blank" rel="noopener noreferrer">
+        <svg class="plane" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2 10.6 20.8 3c1.7-.7 2.4.1 2.1 1.7l-3.1 15.1c-.3 1.5-1.1 1.8-2.4 1l-6.2-4.6c-.9-.7-.8-1.3-.1-2l7.3-7c.5-.5.2-.8-.4-.4l-9.6 6.1c-.7.4-1.3.5-2.1.3L2 12c-1.3-.4-1.2-.9 0-1.4Z"/>
+        </svg>
+        <span><strong>Оператор в Telegram</strong><small>@XAMAsupport</small></span>
+        <svg class="ic" aria-hidden="true"><use href="#external-arrow"/></svg>
+      </a>
+      <a class="to-top" href="#top" aria-label="Наверх">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+      </a>
     </div>
   </footer>
   <script>
