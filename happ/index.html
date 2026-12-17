@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#090909">
-<title>Как настроить Happ на iPhone и Android | XAMA</title>
-<meta name="description" content="Пошаговые инструкции с видео. Смена региона App Store, установка Happ из APK на Android и перенос подписки XAMA.">
+<title>Как настроить Happ на iPhone, Android и Windows | XAMA</title>
+<meta name="description" content="Установка Happ на Windows, Android, iPhone и iPad. Как выбрать установщик, добавить подписку XAMA или перенести её в новое приложение. Инструкции с видео.">
 <link rel="canonical" href="https://xama.life/happ/">
-<meta property="og:title" content="Как настроить Happ на телефоне | XAMA">
-<meta property="og:description" content="Установка на iPhone, iPad и Android. Как перенести подписку в новую версию. Видео и пошаговые инструкции.">
+<meta property="og:title" content="Как настроить Happ на телефоне или компьютере | XAMA">
+<meta property="og:description" content="Установка на Windows, Android, iPhone и iPad. Подключение и перенос подписки. Видео и пошаговые инструкции.">
 <meta property="og:url" content="https://xama.life/happ/">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://xama.life/og-image.png">
@@ -93,7 +93,7 @@
   .intro { padding: clamp(22px,3vw,42px) 0 30px; text-align: center; }
   .platforms {
     display: flex; padding: 4px; background: var(--tray); border-radius: 30px;
-    max-width: 366px; margin: 24px auto 0; gap: 4px; border: 1px solid var(--line);
+    max-width: 520px; margin: 24px auto 0; gap: 4px; border: 1px solid var(--line);
   }
   .platforms a {
     flex: 1; display: flex; align-items: center; justify-content: center; min-height: 46px; gap: 8px;
@@ -102,8 +102,9 @@
   .platforms a:hover { background: var(--hover); color: var(--ink); }
   .platforms a[aria-current] { color: var(--paper); background: var(--ink); }
   /* Оставляем переключатель в поле зрения и при прямой ссылке на платформу. */
-  .js :is(#ios, #android) { scroll-margin-top: 38rem; }
+  .js :is(#ios, #android, #windows) { scroll-margin-top: 38rem; }
   .platforms .ic { width: 20px; height: 20px; }
+  .short-ios { display: none; }
   .intro p { color: var(--muted); line-height: 1.5; max-width: 62ch; margin: 20px auto 0; text-wrap: balance; }
   .intro .jump { display: inline-flex; gap: 7px; align-items: center; padding: 10px 0 0; font-weight: 500; }
   .jump:hover, .source:hover, summary:hover { text-decoration: underline; text-underline-offset: .24em; }
@@ -132,6 +133,9 @@
   }
   .action:hover, .account a:hover { opacity: .8; }
   .action .ic { width: 19px; height: 19px; }
+  .editions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+  .editions .action { margin-top: 0; }
+  .editions .action + .action { color: var(--ink); background: var(--tray); box-shadow: inset 0 0 0 1px var(--line); }
   .steps > p { margin-top: 22px; }
   .steps details { margin-top: 18px; border-top: 1px solid var(--line); }
   .steps summary { min-height: 46px; line-height: 1.35; font-weight: 500; padding: 14px 0 4px; }
@@ -147,6 +151,9 @@
   .poster:focus-visible { outline-color: var(--ink); }
   .mockup { position: absolute; width: 50%; right: -3%; top: 16%; z-index: -1; transform: rotate(12deg); transition: transform .32s; }
   .poster:hover .mockup { transform: translate(-2%,-3%) rotate(9deg); }
+  .notebook { position: absolute; width: 58%; right: -7%; top: 16%; z-index: -1; transition: transform .32s; }
+  .poster:hover .notebook { transform: translateX(-4%); }
+  #windows .caption span { display: block; max-width: 6.4em; }
   .play { display: grid; place-items: center; width: 56px; height: 56px; background: #fff; border-radius: 50%; }
   .play svg { width: 23px; height: 23px; fill: #0c0c0c; }
   .poster:hover .play { box-shadow: 0 0 0 6px #ffffff1a; }
@@ -190,6 +197,7 @@
     .topic { grid-template-columns: 1fr; grid-template-areas: "title" "movie" "steps"; padding: 24px 0; gap: 17px; }
     .topic h2 { font-size: 1.49rem; }
     .poster { min-height: 152px; padding: 17px 19px; border-radius: 17px; gap: 12px; }
+    .notebook { width: min(52%,208px); top: 13%; right: -4%; }
     .mockup { width: min(43%,162px); right: 2%; top: 12%; }
     .caption { font-size: 1.12rem; max-width: 60%; }
     .play { width: 46px; height: 46px; }
@@ -206,10 +214,18 @@
     .foot { font-size: .85rem; gap: 12px; flex-wrap: wrap; }
     .foot img { width: 40px; height: 40px; }
   }
+  @media (max-width: 480px) {
+    .long-ios { display: none; }
+    .short-ios { display: inline; }
+    .platforms a:first-child { flex: .76; }
+    .platforms .ic { width: 17px; height: 17px; }
+    .platforms a { gap: 5px; font-size: .89rem; }
+  }
   @media (max-width: 370px) {
     .foot img, .jump .ic { display: none; }
     .foot { gap: 8px; font-size: .8rem; }
-    .platforms a { font-size: .88rem; }
+    .platforms a { font-size: .86rem; }
+    .platforms .ic { display: none; }
     .mockup { right: 0; }
     .intro .jump { font-size: .85rem; }
     .poster { min-height: 142px; }
@@ -237,6 +253,9 @@
       <rect x="3" y="11" width="4.5" height="7" rx="2"/><rect x="16.5" y="11" width="4.5" height="7" rx="2"/>
     </symbol>
     <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="win" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M2 2h9v9H2zm11 0h9v9h-9zM2 13h9v9H2zm11 0h9v9h-9z"/>
+    </symbol>
     <symbol id="apple" viewBox="0 0 24 24">
       <path fill="currentColor" stroke="none" d="M17.34 1a5.04 5.04 0 0 1-1.28 3.64 4.47 4.47 0 0 1-3.53 1.64 4.88 4.88 0 0 1 1.23-3.52A5.24 5.24 0 0 1 17.34 1ZM20.9 8.44a5.21 5.21 0 0 0-2.55 4.41 5.01 5.01 0 0 0 3.09 4.55 12.14 12.14 0 0 1-1.63 3.19c-1.01 1.42-2.03 2.75-3.63 2.71-1.51-.03-2.01-.91-3.82-.91-1.78 0-2.38.88-3.84.94-1.55.05-2.71-1.46-3.71-2.89C2.77 17.5 1.2 12.13 3.3 8.56A5.68 5.68 0 0 1 8.13 5.8c1.52-.04 2.95 1 3.86 1 .9 0 2.6-1.23 4.41-1.07a5.54 5.54 0 0 1 4.5 2.71Z"/>
     </symbol>
@@ -313,8 +332,9 @@
     <div class="intro">
       <h1>Как настроить Happ</h1>
       <div class="platforms" aria-label="Устройство" role="navigation">
-        <a href="#ios"><svg class="ic" aria-hidden="true"><use href="#apple"/></svg>iPhone / iPad</a>
+        <a href="#ios"><svg class="ic" aria-hidden="true"><use href="#apple"/></svg><span class="long-ios">iPhone / iPad</span><span class="short-ios">iOS</span></a>
         <a href="#android"><svg class="ic" aria-hidden="true"><use href="#android-icon"/></svg>Android</a>
+        <a href="#windows"><svg class="ic" aria-hidden="true"><use href="#win"/></svg>Windows</a>
       </div>
       <div data-device="ios">
         <p>Happ из российского App Store больше не обновляется. Установите глобальную версию и перенесите подписку XAMA.</p>
@@ -325,6 +345,12 @@
       <div data-device="android">
         <p>Для Android скачайте файл Happ.apk с FilesHub. Если приложение уже установлено, проверьте, есть ли в нём подписка XAMA.</p>
         <a class="jump" href="#connect">Как подключить подписку
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>
+        </a>
+      </div>
+      <div data-device="windows">
+        <p>Откройте эту страницу на компьютере, где будете пользоваться Happ. Скачайте установщик, затем добавьте подписку из кабинета XAMA.</p>
+        <a class="jump" href="#connect">Happ уже установлен? Подключиться
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>
         </a>
       </div>
@@ -442,6 +468,54 @@
       </div>
     </section>
 
+    <section class="topic" data-device="windows" id="windows" aria-labelledby="windows-title">
+      <h2 id="windows-title">Установка на Windows</h2>
+      <div class="media">
+        <a class="poster" href="windows.mp4" data-width="920" aria-label="Смотреть видео XAMA об установке Happ на Windows, 35 секунд">
+          <img class="notebook" src="windows.svg" alt="">
+          <span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+          <span class="caption"><span>Happ на Windows</span><small>Видео XAMA · 0:35</small></span>
+        </a>
+        <a class="source" href="windows.mp4" download="XAMA-Windows.mp4">Скачать видео<svg class="ic" aria-hidden="true"><use href="#download"/></svg></a>
+      </div>
+      <div class="steps">
+        <ol>
+          <li>
+            <h3>Проверьте тип системы</h3>
+            <p>Нажмите <strong>Win + I</strong>, чтобы открыть параметры. Клавиша Win отмечена логотипом Windows. Выберите «Система», затем «О системе» или «О программе». Найдите строку «Тип системы».</p>
+          </li>
+          <li>
+            <h3>Скачайте установщик</h3>
+            <p>Для большинства компьютеров с процессором Intel или AMD подходит <strong>x64</strong>. Если в строке указан ARM, выберите <strong>ARM64</strong>. Скачайте только один файл.</p>
+            <div class="editions">
+              <a class="action" href="https://files-hub.com/download/275" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#download"/></svg>Скачать Happ для x64</a>
+              <a class="action" href="https://github.com/Happ-proxy/happ-desktop/releases/latest/download/setup-Happ.arm64.exe" target="_blank" rel="noopener">Версия для ARM64</a>
+            </div>
+            <p>Если загрузка с FilesHub не началась, <a href="https://github.com/Happ-proxy/happ-desktop/releases/latest/download/setup-Happ.x64.exe" target="_blank" rel="noopener">скачайте версию x64 с GitHub</a>.</p>
+          </li>
+          <li>
+            <h3>Откройте файл из «Загрузок»</h3>
+            <p>Нажмите <strong>Win + E</strong>, чтобы открыть Проводник. Слева выберите «Загрузки». Дважды щёлкните по файлу <strong>.exe</strong> с названием, которое начинается с <strong>setup-Happ</strong>. Windows может скрывать расширение файла.</p>
+            <p>Следуйте подсказкам установщика. Если вы обновляете Happ, оставьте сброс настроек выключенным, чтобы сохранить подписки.</p>
+          </li>
+          <li>
+            <h3>Запустите Happ</h3>
+            <p>Откройте меню «Пуск», введите Happ и нажмите Enter. Если список серверов пуст, <a href="#connect">добавьте подписку через кабинет XAMA</a> на этом же компьютере.</p>
+          </li>
+        </ol>
+        <details>
+          <summary>Не получается найти файл или запустить установку?<svg class="ic plus" aria-hidden="true"><use href="#plus"/></svg></summary>
+          <p>В браузере нажмите Ctrl + J. Найдите загрузку Happ и выберите «Показать в папке». Если файл не подходит, ещё раз проверьте <a href="https://support.microsoft.com/ru-ru/windows/experience/find-information-about-your-windows-device" target="_blank" rel="noopener">тип системы</a>. Для 32-разрядной Windows эти два установщика не подходят.</p>
+          <p>Если Windows блокирует установку или сообщает об угрозе, оставьте защиту включённой. Отправьте текст предупреждения в <a href="https://lk.xama.life/support" target="_blank" rel="noopener">поддержку XAMA</a>.</p>
+        </details>
+        <details>
+          <summary>Кабинет не открывает Happ. Что делать?<svg class="ic plus" aria-hidden="true"><use href="#plus"/></svg></summary>
+          <p>Убедитесь, что Happ запускается через «Пуск». Откройте кабинет в браузере на этом компьютере, выберите Windows и Happ и снова нажмите «Добавить подписку». Если браузер спросит, открыть ли Happ, подтвердите переход.</p>
+          <p>Если у вас есть ссылка подписки, скопируйте её. В Happ нажмите «+» и выберите вставку из буфера обмена. Никому не передавайте эту ссылку.</p>
+        </details>
+      </div>
+    </section>
+
     <section class="topic connect" id="connect" aria-labelledby="connect-title">
       <h2 id="connect-title">Подключение через кабинет</h2>
       <div class="account">
@@ -503,14 +577,17 @@
       try { localStorage.setItem('xama-theme', root.dataset.theme); } catch {}
     });
 
-    const platforms = document.querySelectorAll('.platforms a');
+    const platforms = Array.from(document.querySelectorAll('.platforms a'));
     const sections = document.querySelectorAll('[data-device]');
-    let device = /Android/i.test(navigator.userAgent) ? 'android' : 'ios';
+    const detectedDevice = /Windows NT/i.test(navigator.userAgent) ? 'windows'
+      : /Android/i.test(navigator.userAgent) ? 'android' : 'ios';
+    let device = detectedDevice;
 
     function showGuide() {
       const hash = location.hash;
-      if (hash === '#android') device = 'android';
-      if (hash === '#transfer' || hash === '#ios') device = 'ios';
+      if (!hash) device = detectedDevice;
+      if (hash === '#transfer') device = 'ios';
+      if (platforms.some(link => link.hash === hash)) device = hash.slice(1);
       sections.forEach(section => { section.hidden = section.dataset.device !== device; });
       platforms.forEach(link => {
         if (link.hash === '#' + device) link.setAttribute('aria-current', 'page');

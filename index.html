@@ -123,7 +123,10 @@
   }
   .tutorial .play svg { width: 45%; height: 45%; fill: currentColor; }
   .tutorial h2 { font-size: clamp(1.38rem,2.4vw,1.66rem); letter-spacing: -.038em; }
-  .tutorial p { margin-top: 5px; line-height: 1.36; color: #383838; }
+  .tutorial p { margin-top: 5px; line-height: 1.36; color: #383838; text-wrap: balance; }
+  .tutorial .computer { display: none; position: absolute; z-index: -1; width: 23%; right: 4%; top: 10%; }
+  .tutorial[href="happ/#windows"] .computer { display: block; }
+  .tutorial[href="happ/#windows"] .phones { display: none; }
   .tutorial .phones {
     position: absolute; width: 23.5%; right: 6%; top: 57%; transform: translateY(-42%);
     z-index: -1; transition: transform .3s ease;
@@ -283,6 +286,7 @@
     .tutorial { margin-top: 12px; border-radius: 18px; gap: 12px; padding: 19px 27% 19px 17px; }
     .tutorial .play { width: 39px; height: 39px; }
     .tutorial .phones { width: 25%; right: 3%; top: 52%; }
+    .tutorial .computer { width: 27%; right: 1%; top: 50%; transform: translateY(-50%); }
     .tutorial h2 { font-size: clamp(1rem, 4.4vw, 1.28rem); }
     .tutorial p { font-size: .88rem; margin-top: 4px; }
     .full-label { display: none; }
@@ -354,6 +358,7 @@
     .type { width: 58px; }
     .tutorial { padding-right: 24%; }
     .tutorial .phones { width: 22%; }
+    .tutorial .computer { width: 23%; }
     .tutorial h2 { font-size: .92rem; }
     .tutorial p { font-size: .78rem; }
     .picker select { width: 122px; padding: 0 22px 0 8px; }
@@ -500,8 +505,9 @@
         <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4Q6 2 8 3L21 11Q23 12 21 13L8 21Q6 22 6 20Z"/></svg></span>
         <div>
           <h2>Как настроить Happ?</h2>
-          <p><span class="full-label">Установка, обновление и перенос подписки. </span>Видео для iOS и Android</p>
+          <p><span class="full-label">Установка и подключение. </span>Видео для iOS, Android и Windows</p>
         </div>
+        <img class="computer" src="happ/windows.svg" alt="">
         <svg class="phones" viewBox="0 0 230 132" overflow="visible" aria-hidden="true" color="#f4f4f4">
           <g transform="translate(126 6) rotate(13 55 107)">
             <use href="#phone" width="110" height="214"/>
@@ -598,6 +604,11 @@
             <svg class="ic" aria-hidden="true"><use href="#download"/></svg>
           </a>
         </div>
+        <a class="guide" href="happ/#windows">
+          <svg class="ic" aria-hidden="true"><use href="#movie"/></svg>
+          <span>Как установить Happ на Windows и подключиться</span>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+        </a>
         <p class="extra"><a href="https://github.com/Happ-proxy/happ-desktop/releases/latest/download/setup-Happ.x64.exe" target="_blank" rel="noopener">Скачать последнюю версию Happ для Windows x64 с GitHub</a></p>
       </div>
       <details class="region" data-for="pc">
@@ -666,6 +677,12 @@
             <p>На <a href="#android">Android</a> выберите одно приложение. Для Happ скачайте файл <b>Happ.apk</b> на FilesHub и откройте его для установки. Incy доступен в Google Play.</p>
             <p>На <a href="#ios">iPhone и iPad</a> подходят оба приложения. Если у вас российский App Store, сначала <a href="#q-ios">смените регион аккаунта Apple</a>.</p>
             <p>Пошаговые инструкции с видео для <a href="happ/#android">Android</a> и <a href="happ/#ios">iPhone и iPad</a>.</p>
+          </div>
+        </details>
+        <details class="faq-item" name="faq" id="q-windows" data-keywords="виндовс винда пк компьютер ноутбук хапп exe установка скачать видео">
+          <summary>Как установить Happ на Windows?<svg class="ic plus" aria-hidden="true"><use href="#plus"/></svg></summary>
+          <div class="faq-body">
+            <p>Откройте <a href="happ/#windows">инструкцию для Windows с видео</a>. Она поможет выбрать версию x64 или ARM64, найти установщик в «Загрузках» и добавить подписку XAMA.</p>
           </div>
         </details>
         <details class="faq-item" name="faq" id="q-ios" data-keywords="айфон айпад иос ios appstore инси хапп регион страна">
@@ -845,8 +862,10 @@
     function selectDevice(id) {
       picker.value = id;
       byId('os-icon').setAttribute('href', '#' + picker.selectedOptions[0].dataset.icon);
-      const guide = id === 'ios' || id === 'android' ? 'happ/#' + id : 'happ/';
-      document.querySelectorAll('.nav-guide, .tutorial').forEach(link => { link.href = guide; });
+      const guide = byId(id).querySelector('.guide');
+      document.querySelectorAll('.nav-guide, .tutorial').forEach(link => {
+        link.setAttribute('href', guide ? guide.getAttribute('href') : 'happ/');
+      });
       panels.forEach(panel => { panel.hidden = panel.id !== id; });
       document.querySelectorAll('[data-for]').forEach(node => { node.hidden = node.dataset.for !== id; });
     }

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 202">
+  <defs>
+    <linearGradient id="metal" x1="0" x2="1" y1="0" y2=".3">
+      <stop stop-color="#777"/><stop offset=".08" stop-color="#fafafa"/>
+      <stop offset=".45" stop-color="#777"/><stop offset=".76" stop-color="#fff"/>
+      <stop offset="1" stop-color="#868686"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".95" y2=".55">
+      <stop stop-color="#484848"/><stop offset=".38" stop-color="#1b1b1b"/><stop offset="1" stop-color="#090909"/>
+    </linearGradient>
+    <linearGradient id="wave" x2="1" y2=".2">
+      <stop stop-color="#aaa" stop-opacity=".02"/><stop offset=".53" stop-color="#aaa" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#eee" stop-opacity=".15"/>
+    </linearGradient>
+    <pattern id="keys" width="15" height="8" patternUnits="userSpaceOnUse">
+      <rect x="1" y="1" width="13" height="6.4" rx="1.6" fill="#222"/>
+    </pattern>
+  </defs>
+  <g transform="translate(2 2) rotate(-5 149 101)">
+    <g transform="translate(30 5) skewX(5)">
+      <rect x="0" y="0" width="224" height="143" rx="10" fill="#090909" stroke="url(#metal)" stroke-width="4"/>
+      <rect x="6" y="7" width="212" height="128" rx="4" fill="url(#glass)"/>
+      <circle cx="112" cy="3.7" r="1.2" fill="#595959"/>
+      <path d="M6 97Q61 147 134 85T218 56V135H6Z" fill="url(#wave)"/>
+      <path d="M6 113Q70 68 156 112T218 97V135H6Z" fill="url(#wave)" opacity=".6"/>
+      <path d="M6 120Q76 73 143 106T218 89" fill="none" stroke="#eee" stroke-opacity=".24"/>
+      <path d="M87 42h24v24H87zm28 0h24v24h-24zM87 70h24v24H87zm28 0h24v24h-24z" fill="#fff"/>
+    </g>
+    <path d="M41 147H267L285 181Q285 189 277 189H18Q9 189 9 181Z" fill="url(#metal)" stroke="#333"/>
+    <path d="M42 147H266L284 181H10Z" fill="#aaa" stroke="url(#metal)" stroke-width="1.5"/>
+    <path d="M47 150H261L268 166H33Z" fill="url(#keys)"/>
+    <path d="M122 169H179L180 179H119Z" stroke="#888" fill="#bcbcbc"/>
+    <path d="M13 181H282" stroke="#eaeaea" stroke-width="1.5"/>
+  </g>
+</svg>
