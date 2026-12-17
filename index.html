@@ -211,17 +211,17 @@
   .downloads { margin-top: 20px; }
   .region:not([open]) + .downloads { margin-top: 6px; }
   .install {
-    position: relative; isolation: isolate; overflow: hidden; display: flex;
-    flex-direction: column; align-items: flex-start; padding: 24px 26px; color: #fff;
+    display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; justify-items: start;
+    column-gap: 14px; padding: 24px 26px; color: #fff;
     border-radius: 22px; background: radial-gradient(ellipse at 93% 32%,#383838,transparent 58%),linear-gradient(125deg,#1c1c1c,#101010);
     box-shadow: inset 0 0 0 1px #ffffff20, inset 0 1px 0 #ffffff17;
     transition: box-shadow .22s;
   }
   .install:only-child { grid-column: 1 / -1; }
   .install:focus-visible { outline-color: var(--ink); }
-  .install .sculpture {
-    position: absolute; z-index: -1; right: 4%; top: 50%; transform: translateY(-50%);
-    width: min(46%,158px); transition: transform .3s ease; pointer-events: none;
+  .app-icon {
+    grid-column: 2; grid-row: 1 / 4; width: clamp(88px,10vw,112px); height: auto;
+    filter: drop-shadow(0 6px 10px #0004); transition: transform .2s ease;
   }
   .install .app-name { font-size: 1.9rem; font-weight: 650; letter-spacing: -.045em; line-height: 1.15; }
   .install small { font-size: .92rem; color: #c9c9c9; margin: 4px 0 20px; }
@@ -261,7 +261,7 @@
   @media (hover: hover) {
     .picker:hover, #close-menu:hover, .devices button[aria-pressed="false"]:hover, .guide:hover { background: var(--hover); }
     .install:hover { box-shadow: inset 0 0 0 1px #ffffff60; }
-    .install:hover .sculpture { transform: translateY(-50%) rotate(-7deg) scale(1.06); }
+    .install:hover .app-icon { transform: scale(1.04); }
     .install:hover .get { background: #fff; }
   }
   .calc { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 4%; }
@@ -369,14 +369,17 @@
     .devices button { padding: 14px; gap: 10px 0; }
     .client p { font-size: .94rem; }
     .downloads { gap: 10px; margin-top: 16px; }
-    .install { padding: 17px 14px 14px; border-radius: 18px; }
-    .install .sculpture { width: min(43%,76px); right: -1%; top: 27%; }
+    .install { padding: 16px 14px 14px; border-radius: 18px; column-gap: 6px; }
+    .app-icon { grid-row: 1 / 3; width: clamp(40px,11vw,52px); }
+    .install:only-child .app-icon { grid-row: 1 / 4; width: 82px; margin-right: 8px; }
     .install .app-name { font-size: 1.46rem; }
-    .install small { font-size: .815rem; margin-bottom: 15px; line-height: 1.35; }
-    .install:only-child .sculpture { top: 50%; width: min(46%,136px); right: 3%; }
-    .get { width: 100%; padding: 8px; border-radius: 11px; font-size: .9rem; gap: 7px; }
+    .install small { font-size: .815rem; margin-bottom: 0; line-height: 1.35; }
+    .get {
+      grid-column: 1 / -1; align-self: end; width: 100%; margin-top: 15px;
+      padding: 8px; border-radius: 11px; font-size: .9rem; gap: 7px;
+    }
     .get .ic { width: 16px; height: 16px; }
-    .install:only-child .get { width: 46%; }
+    .install:only-child .get { grid-column: 1; width: min(100%,165px); }
     .guide { padding: 13px 15px; font-size: .94rem; gap: 10px; text-wrap: balance; }
     .guide .ic:first-child { width: 23px; height: 23px; }
     .next { margin-top: 27px; }
@@ -410,7 +413,7 @@
     .client h2 { font-size: 1.15rem; }
     .install { padding: 15px 10px 10px; }
     .install .app-name { font-size: 1.33rem; }
-    .install:not(:only-child) .sculpture { width: 39%; }
+    .app-icon { width: 34px; }
     .install small { font-size: .77rem; }
     .get { font-size: .86rem; padding-inline: 4px; }
     .devices button { padding: 12px; font-size: .94rem; }
@@ -451,7 +454,7 @@
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
-<link rel="stylesheet" href="footer.css">
+<link rel="stylesheet" href="footer.css?v=2">
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -518,27 +521,6 @@
       <stop stop-color="#bbb" stop-opacity=".42"/><stop offset=".45" stop-color="#717171" stop-opacity=".2"/>
       <stop offset=".85" stop-color="#101010" stop-opacity=".5"/><stop offset="1" stop-color="#aaa" stop-opacity=".26"/>
     </radialGradient>
-    <!-- Проволочные формы на карточках загрузки -->
-    <symbol id="rings" viewBox="0 0 200 200">
-      <g transform="rotate(32 100 100)" fill="none" stroke="url(#silver)" stroke-width="1.85">
-        <ellipse id="rim" cx="73" cy="100" rx="46" ry="81"/>
-        <use href="#rim" x="5"/><use href="#rim" x="10"/><use href="#rim" x="15"/>
-        <use href="#rim" x="20"/><use href="#rim" x="25"/><use href="#rim" x="30"/>
-        <use href="#rim" x="35"/><use href="#rim" x="40"/><use href="#rim" x="45"/>
-        <use href="#rim" x="50"/><use href="#rim" x="55"/>
-        <path d="M27 100A46 81 0 0 1 73 19" stroke="white" stroke-width="1.4"/>
-      </g>
-    </symbol>
-    <symbol id="layers" viewBox="0 0 200 200">
-      <g transform="rotate(-16 100 100)" fill="none" stroke="url(#silver)" stroke-width="2">
-        <path id="layer" d="M28 52Q18 46 28 40L93 12Q100 9 107 12L172 40Q182 46 172 52L107 80Q100 83 93 80Z"/>
-        <use href="#layer" y="9"/><use href="#layer" y="18"/><use href="#layer" y="27"/>
-        <use href="#layer" y="36"/><use href="#layer" y="45"/><use href="#layer" y="54"/>
-        <use href="#layer" y="63"/><use href="#layer" y="72"/><use href="#layer" y="81"/>
-        <use href="#layer" y="90"/><use href="#layer" y="99"/><use href="#layer" y="108"/>
-        <path d="M28 52Q18 46 28 40L93 12Q100 9 107 12" stroke="white" stroke-width="1.4"/>
-      </g>
-    </symbol>
     <symbol id="web-art" viewBox="0 0 210 210">
       <g transform="rotate(22 105 105)">
         <circle cx="105" cy="105" r="84" fill="url(#sphere)"/>
@@ -682,12 +664,12 @@
             </details>
         <div class="downloads">
           <a class="install" href="https://apps.apple.com/app/happ-proxy-utility/id6504287215" target="_blank" rel="noopener">
-            <svg class="sculpture" viewBox="0 0 200 200" aria-hidden="true"><use href="#rings"/></svg>
+            <img class="app-icon" src="icons/happ.webp" width="400" height="400" alt="">
             <span class="app-name">Happ</span><small>App Store</small>
             <span class="get">Скачать<svg class="ic" aria-hidden="true"><use href="#download"/></svg></span>
           </a>
           <a class="install" href="https://apps.apple.com/app/incy/id6756943388" target="_blank" rel="noopener">
-            <svg class="sculpture" viewBox="0 0 200 200" aria-hidden="true"><use href="#layers"/></svg>
+            <img class="app-icon" src="icons/incy.webp" width="400" height="400" alt="">
             <span class="app-name">Incy</span><small>App Store</small>
             <span class="get">Скачать<svg class="ic" aria-hidden="true"><use href="#download"/></svg></span>
           </a>
@@ -703,12 +685,12 @@
         <p>Скачайте <b>Happ.apk</b> с FilesHub, откройте файл и нажмите «Установить». Или установите <b>Incy</b> из Google Play.</p>
         <div class="downloads">
           <a class="install" href="https://files-hub.com/?p=android" target="_blank" rel="noopener noreferrer">
-            <svg class="sculpture" viewBox="0 0 200 200" aria-hidden="true"><use href="#rings"/></svg>
+            <img class="app-icon" src="icons/happ.webp" width="400" height="400" alt="">
             <span class="app-name">Happ</span><small><span class="format">APK · </span>FilesHub</small>
             <span class="get">Скачать<svg class="ic" aria-hidden="true"><use href="#download"/></svg></span>
           </a>
           <a class="install" href="https://play.google.com/store/apps/details?id=llc.itdev.incy" target="_blank" rel="noopener">
-            <svg class="sculpture" viewBox="0 0 200 200" aria-hidden="true"><use href="#layers"/></svg>
+            <img class="app-icon" src="icons/incy.webp" width="400" height="400" alt="">
             <span class="app-name">Incy</span><small>Google Play</small>
             <span class="get">Скачать<svg class="ic" aria-hidden="true"><use href="#download"/></svg></span>
           </a>
@@ -724,12 +706,12 @@
         <p>Скачайте Happ или Incy. Откройте файл .exe и следуйте подсказкам установщика.</p>
         <div class="downloads">
           <a class="install" href="https://files-hub.com/download/275" target="_blank" rel="noopener noreferrer">
-            <svg class="sculpture" viewBox="0 0 200 200" aria-hidden="true"><use href="#rings"/></svg>
+            <img class="app-icon" src="icons/happ.webp" width="400" height="400" alt="">
             <span class="app-name">Happ</span><small>x64 · .exe</small>
             <span class="get">Скачать<svg class="ic" aria-hidden="true"><use href="#download"/></svg></span>
           </a>
           <a class="install" href="https://github.com/INCY-DEV/incy-platforms/releases/latest/download/incy-windows-setup.exe" target="_blank" rel="noopener">
-            <svg class="sculpture" viewBox="0 0 200 200" aria-hidden="true"><use href="#layers"/></svg>
+            <img class="app-icon" src="icons/incy.webp" width="400" height="400" alt="">
             <span class="app-name">Incy</span><small>x64 · .exe</small>
             <span class="get">Скачать<svg class="ic" aria-hidden="true"><use href="#download"/></svg></span>
           </a>
@@ -750,12 +732,12 @@
         <p>Выберите одно приложение. Откройте файл .dmg и перетащите приложение в «Программы».</p>
         <div class="downloads">
           <a class="install" href="https://github.com/Happ-proxy/happ-desktop/releases/latest/download/Happ.macOS.universal.dmg" target="_blank" rel="noopener">
-            <svg class="sculpture" viewBox="0 0 200 200" aria-hidden="true"><use href="#rings"/></svg>
+            <img class="app-icon" src="icons/happ.webp" width="400" height="400" alt="">
             <span class="app-name">Happ</span><small>Все Mac</small>
             <span class="get">Скачать<svg class="ic" aria-hidden="true"><use href="#download"/></svg></span>
           </a>
           <a class="install" href="https://github.com/INCY-DEV/incy-platforms/releases/latest/download/incy-macos-arm64.dmg" target="_blank" rel="noopener">
-            <svg class="sculpture" viewBox="0 0 200 200" aria-hidden="true"><use href="#layers"/></svg>
+            <img class="app-icon" src="icons/incy.webp" width="400" height="400" alt="">
             <span class="app-name">Incy</span><small>Apple Silicon</small>
             <span class="get">Скачать<svg class="ic" aria-hidden="true"><use href="#download"/></svg></span>
           </a>
@@ -767,7 +749,7 @@
         <p>Скачайте <b>Happ.apk</b> на FilesHub. Откройте файл на телевизоре через файловый менеджер и нажмите «Установить».</p>
         <div class="downloads">
           <a class="install" href="https://files-hub.com/?p=android" target="_blank" rel="noopener noreferrer">
-            <svg class="sculpture" viewBox="0 0 200 200" aria-hidden="true"><use href="#rings"/></svg>
+            <img class="app-icon" src="icons/happ.webp" width="400" height="400" alt="">
             <span class="app-name">Happ</span><small><span class="format">APK · </span>FilesHub</small>
             <span class="get">Скачать<svg class="ic" aria-hidden="true"><use href="#download"/></svg></span>
           </a>
@@ -778,12 +760,12 @@
         <p>Выберите Happ или Incy. Скачайте пакет для своего дистрибутива из раздела Assets на GitHub.</p>
         <div class="downloads">
           <a class="install" href="https://github.com/Happ-proxy/happ-desktop/releases/latest" target="_blank" rel="noopener">
-            <svg class="sculpture" viewBox="0 0 200 200" aria-hidden="true"><use href="#rings"/></svg>
+            <img class="app-icon" src="icons/happ.webp" width="400" height="400" alt="">
             <span class="app-name">Happ</span><small>GitHub</small>
             <span class="get">Скачать<svg class="ic" aria-hidden="true"><use href="#download"/></svg></span>
           </a>
           <a class="install" href="https://github.com/INCY-DEV/incy-platforms/releases/latest" target="_blank" rel="noopener">
-            <svg class="sculpture" viewBox="0 0 200 200" aria-hidden="true"><use href="#layers"/></svg>
+            <img class="app-icon" src="icons/incy.webp" width="400" height="400" alt="">
             <span class="app-name">Incy</span><small>GitHub</small>
             <span class="get">Скачать<svg class="ic" aria-hidden="true"><use href="#download"/></svg></span>
           </a>

@@ -1,20 +1,16 @@
-/* Оставляем место для панели, в том числе при прокрутке к якорям. */
-:root {
-  --foot-height: 68px;
-  --foot-space: calc(var(--foot-height) + env(safe-area-inset-bottom, 0px) + 22px);
+/* На коротких страницах свободное место остаётся над подвалом. */
+:root { --foot-height: 68px; }
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
 }
-html { scroll-padding-bottom: var(--foot-space); }
-body { padding-bottom: var(--foot-space); }
+main { padding-bottom: 22px; }
 footer {
-  position: fixed; inset: auto 0 0; z-index: 10;
+  margin-top: auto;
   border-top: 1px solid var(--line); background: var(--paper);
   padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
-}
-@supports (backdrop-filter: blur(1px)) {
-  footer {
-    background: color-mix(in srgb, var(--paper) 89%, transparent);
-    backdrop-filter: blur(20px);
-  }
 }
 .foot {
   display: flex; align-items: center; gap: 24px; height: var(--foot-height);
