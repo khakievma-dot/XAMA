@@ -456,6 +456,72 @@
     .devices { grid-template-columns: repeat(3,minmax(0,1fr)); }
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+  /* Анимация карточек входа. Без JavaScript остаются исходные SVG. */
+  .entry canvas { display:none; }
+  .motion .entry canvas {
+    display:block; pointer-events:none; position:absolute; z-index:-1;
+    width:42%; aspect-ratio:1; top:50%; right:.55%; transform:translateY(-50%);
+  }
+  .motion .entry .art { display:none; }
+  .motion .entry p { width:58.5%; }
+  .motion .entry .cta { min-width:57%; }
+  .motion .entry {
+    transition: transform .32s ease, box-shadow .22s;
+    transform-origin:50% 50%;
+    --lean:-1;
+  }
+  .motion .entry:last-child { --lean:1; }
+  .motion .entry::before {
+    content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+    background:linear-gradient(112deg,transparent 23%,#fff1 41%,#ffffff24 47%,#fff1 52%,transparent 64%);
+    transform:translateX(-104%);
+  }
+  .motion .entry::after {
+    content:""; pointer-events:none; position:absolute; inset:0; border-radius:inherit;
+    box-shadow:inset 0 1px 0 #ffffff35, inset 0 0 0 1px #ffffff12;
+  }
+  @media (max-width:860px) {
+    .motion .entry canvas { width:39%; right:1%; }
+    .motion .entry p { width:62%; }
+  }
+  @media (max-width:720px) {
+    .motion .entry canvas { width:min(37%,162px); right:.45%; }
+    .motion .entry p { width:63%; }
+    .motion .entry .cta { min-width:min(185px,63%); padding-inline:10px; }
+  }
+  @media (max-width:365px) {
+    .motion .entry canvas { width:35%; }
+    .motion .entry p { width:66%; }
+  }
+  @media (max-width:335px) {
+    .motion .entry .cta { padding-inline:8px; font-size:.86rem; }
+  }
+  @keyframes present {
+    from { transform:perspective(920px) translateY(9px) rotateY(calc(var(--lean) * 21deg)) rotateX(10deg) scale(.93); }
+    60% { transform:perspective(920px) translateY(-2px) rotateY(calc(var(--lean) * -3deg)) rotateX(-2deg) scale(1.005); }
+    to { transform:perspective(920px) translateY(0) rotateY(0) rotateX(0) scale(1); }
+  }
+  @keyframes reflection {
+    0% { transform:translateX(-104%); }
+    16%,100% { transform:translateX(104%); }
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    .motion .entry { animation:present 1.06s cubic-bezier(.22,.67,.24,1) backwards; }
+    .motion .entry:last-child { animation-delay:.16s; }
+    .motion .entry::before { animation:reflection 9s ease-in-out infinite; }
+    .motion .entry:last-child::before { animation-delay:.64s; }
+    .motion:not(.running) .entry, .motion .entry:not(.onscreen),
+    .motion:not(.running) .entry::before, .motion .entry:not(.onscreen)::before { animation-play-state:paused; }
+  }
+  @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+    .motion .entry:hover {
+      transform:perspective(900px) translateY(-3px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+      box-shadow:inset 0 0 0 1px #ffffff70, 0 10px 24px -8px #0006;
+      transition:transform .16s ease-out,box-shadow .24s;
+    }
+    .motion .entry:active {transform:scale(.99);}
+  }
 </style>
 <link rel="stylesheet" href="footer.css?v=3">
 </head>
@@ -580,12 +646,14 @@
       <h1 id="name">Где открыть кабинет<span class="question-mark">?</span></h1>
       <div class="entries">
         <a class="entry" href="https://lk.xama.life" target="_blank" rel="noopener">
+          <canvas aria-hidden="true" width="300" height="300"></canvas>
           <svg class="art" viewBox="0 0 210 210" aria-hidden="true"><use href="#web-art"/></svg>
           <h2>В браузере</h2>
           <p>Вход через Google, VK, Яндекс или по почте.</p>
           <span class="cta">Открыть в браузере</span>
         </a>
         <a class="entry" href="https://t.me/XAMA_life_bot" target="_blank" rel="noopener">
+          <canvas aria-hidden="true" width="300" height="300"></canvas>
           <svg class="art" viewBox="0 0 210 210" aria-hidden="true"><use href="#plane-art"/></svg>
           <h2>В Telegram</h2>
           <p>Прямо в чате с ботом, без почты и пароля.</p>
@@ -1162,6 +1230,261 @@
       }
     });
     reveal(location.hash);
+  </script>
+  <script>
+    (() => {
+      'use strict';
+      const panel = document.querySelector('.entries');
+      const cards = Array.from(panel.querySelectorAll('.entry'));
+      const canvases = cards.map(card => card.querySelector('canvas'));
+      const contexts = canvases.map(canvas => canvas.getContext('2d'));
+      const TAU = 2 * Math.PI, { sin, cos } = Math;
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+      const mouse = matchMedia('(hover: hover) and (pointer: fine)');
+      const compact = matchMedia('(max-width: 720px), (pointer: coarse)');
+      const slow = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 3;
+
+      function ramp(g, stops) {
+        for (let i=0; i<stops.length; i+=2) g.addColorStop(stops[i],stops[i+1]);
+        return g;
+      }
+      function disk(g,x,y,r,color) {
+        g.beginPath();
+        g.arc(x,y,r,0,TAU);
+        g.fillStyle=color;
+        g.fill();
+      }
+      function line(g, width, color) {
+        g.lineWidth=width;
+        g.strokeStyle=color;
+        g.stroke();
+      }
+      // Для сетки используем общие точки окружности. Рисуем только видимую часть сферы.
+      const steps=64;
+      const U=new Float32Array(steps+1), V=new Float32Array(steps+1);
+      for (let i=0;i<=steps;i++) {
+        U[i]=cos(TAU*i/steps);
+        V[i]=sin(TAU*i/steps);
+      }
+      const latitudes=[-3,-2,-1,0,1,2,3].map(i=>[cos(i*.383),sin(i*.383)]);
+      const orbit=new Float32Array(2*(steps+1));
+      for (let k=0;k<=steps;k++) {
+        orbit[2*k]=110*U[k]*.905 + 30*V[k]*.425;
+        orbit[2*k+1]=-110*U[k]*.425 + 30*V[k]*.905;
+      }
+      function satellite(g, t, front) {
+        const pos = 2.67 - t*1.38;
+        const start = front ? 0 : steps/2, end=start+steps/2;
+        g.beginPath();
+        for(let i=start;i<=end;i++) g.lineTo(orbit[i*2],orbit[i*2+1]);
+        line(g,1.65,front?'#ffffffb5':'#ffffff65');
+        if ((sin(pos)>0) !== front) return;
+        const x=99.55*cos(pos)+12.75*sin(pos), y=-46.75*cos(pos)+27.15*sin(pos);
+        const tail=Math.min(.91, ((Math.PI-pos%Math.PI)%Math.PI));
+        g.beginPath();
+        for (let i=14;i>=0;i--) {
+          const a=pos+tail*i/14;
+          g.lineTo(99.55*cos(a)+12.75*sin(a),-46.75*cos(a)+27.15*sin(a));
+        }
+        const a=pos+tail;
+        line(g,2.7,ramp(g.createLinearGradient(99.55*cos(a)+12.75*sin(a),-46.75*cos(a)+27.15*sin(a),x,y),[0,'#fff0',1,'white']));
+        const r=4.5+sin(pos);
+        disk(g,x,y,r*3.1,ramp(g.createRadialGradient(x,y,0,x,y,r*3.1),[0,'white',.27,'#ffffffaa',1,'#fff0']));
+        disk(g,x,y,r,'#fff');
+      }
+      function globe(g,t,hover) {
+        const axis=.365+.092*sin(t*.91), tip=-.26+.115*sin(t*1.06);
+        const cy=cos(tip),sy=sin(tip);
+        const rot=t*.52 + .08*sin(t*1.4);
+        const R=84+hover*3;
+        g.translate(0,2.8*cos(t*1.55));
+        satellite(g,t,false);
+        g.save();
+        g.rotate(axis);
+        disk(g,0,0,R,ramp(g.createRadialGradient(-51,-43,1,-17,-18,107),[
+          0,'#7c7c7c',.28,'#4e4e4e',.67,'#282828',.88,'#151515',1,'#424242'
+        ]));
+        g.beginPath();
+        for(let j=0;j<5;j++) {
+          const a=rot+j*Math.PI/5, ca=cos(a),sa=sin(a);
+          let prev=false;
+          for(let i=0;i<=steps;i++) {
+            const z=V[i]*sy + U[i]*sa*cy;
+            const x=U[i]*ca*R, y=(V[i]*cy-U[i]*sa*sy)*R;
+            if(i && prev && z>=0) g.lineTo(x,y);
+            else g.moveTo(x,y);
+            prev=z>=0;
+          }
+        }
+        for (const [radius,height] of latitudes) {
+          let prev=false;
+          for(let i=0;i<=steps;i++) {
+            const z=height*sy+radius*V[i]*cy;
+            const x=radius*U[i]*R, y=(height*cy-radius*V[i]*sy)*R;
+            if(i && prev && z>=0) g.lineTo(x,y);
+            else g.moveTo(x,y);
+            prev=z>=0;
+          }
+        }
+        const shift=sin(t*1.55)*.17;
+        line(g,2.38,ramp(g.createLinearGradient(-74,-52,70,72),[
+          0,'#fff',.22,'#acacac',.49+shift,'#fff',.78,'#969696',1,'#e1e1e1'
+        ]));
+        g.beginPath();
+        g.arc(0,0,R,0,TAU);
+        line(g,2.8,ramp(g.createLinearGradient(-72,-61,63,69),[0,'#fff',.31,'#aaa',.48,'white',.87,'#878787',1,'#ddd']));
+        g.restore();
+        satellite(g,t,true);
+      }
+
+      // Поворачиваем вершины крыльев и сгибов вокруг оси полёта и проецируем их на карточку.
+      const vertices=[[79,-73,0],[-91,-4,6],[-39,17,14],[-25,69,-24],[-16,29,18],[55,76,11]];
+      const pts=vertices.map(()=>[0,0]);
+      function face(g,ids,radii,paint,edge) {
+        g.beginPath();
+        const n=ids.length;
+        for (let j=0;j<n;j++) {
+          const [x,y]=pts[ids[j]], [bx,by]=pts[ids[(j+n-1)%n]], [ax,ay]=pts[ids[(j+1)%n]];
+          const r=radii[j];
+          g.lineTo(x+(bx-x)*r, y+(by-y)*r);
+          g.quadraticCurveTo(x,y,x+(ax-x)*r,y+(ay-y)*r);
+        }
+        g.closePath();
+        g.fillStyle=paint;
+        g.fill();
+        line(g,1.4,edge);
+      }
+      function plane(g,t,hover) {
+        const wave=t*1.56-.55;
+        const turn=.08+.51*sin(wave+.55);
+        const pitch=.21*cos(wave)+.08;
+        const yaw=.085+.12*cos(wave+.35);
+        const c=cos(turn),s=sin(turn),p=cos(pitch),q=sin(pitch);
+        const ca=cos(yaw),sa=sin(yaw);
+        const surge=sin(wave);
+        const dx=6.9*surge+hover*5, dy=-13*surge+2.6*sin(wave*2)-hover*5;
+        const size=1.02+.047*cos(wave+.38)+hover*.035;
+        for(let i=0;i<vertices.length;i++) {
+          const [x,y,z]=vertices[i];
+          const along=.8*x-.6*y, span=.6*x+.8*y;
+          const side=span*c-z*s, up=span*s+z*c;
+          const f=along*p-up*q, h=along*q+up*p;
+          const k=size*580/(580-h);
+          const X=.8*f+.6*side, Y=-.6*f+.8*side;
+          pts[i][0]=dx+(ca*X-sa*Y)*k;
+          pts[i][1]=dy+(sa*X+ca*Y)*k;
+        }
+        // След за самолётиком.
+        for(let i=-1;i<=1;i++) {
+          const ph=(t*.91+1.35+i*.32)%1;
+          const x=dx-28-63*ph+i*13, y=dy+29+55*ph+i*12;
+          const length=23+20*(1-ph);
+          g.globalAlpha=sin(Math.PI*ph)*(.66-.12*Math.abs(i));
+          g.beginPath(); g.moveTo(x,y);
+          g.quadraticCurveTo(x-length*.48, y+length*.48, x-length, y+length*.73+4*sin(wave));
+          line(g,2.05,ramp(g.createLinearGradient(x,y,x-length,y+length*.7),[0,'#fff',1,'#fff0']));
+        }
+        g.globalAlpha=1;
+        const glint=.5+.3*sin(wave+.85);
+        const wing=ramp(g.createLinearGradient(-44+dx, -48+dy, 49+dx,62+dy),
+          [0,'#ffffff',glint*.54,'#dedede',glint,'#fff',.92,'#939393',1,'#727272']);
+        const top=ramp(g.createLinearGradient(-67, -16, 50,16),
+          [0,'#ebebeb',.22,'#aaa',1-glint*.78,'white',1,'#b1b1b1']);
+        const fold=ramp(g.createLinearGradient(-35,14,9,38),[0,'#111',.46,'#565656',1,'#bfbfbf']);
+        const edge=ramp(g.createLinearGradient(0,-85,0,84),[0,'white',.45,'#eee',.75,'#adadad',1,'#595959']);
+
+        face(g,[0,2,3],[.012,0,.045],fold,'#777');
+        face(g,[0,1,2],[.045,.073,.018],top,edge);
+        face(g,[0,4,3],[.012,.03,.063],'#666','#999');
+        face(g,[0,4,5],[.06,.04,.103],wing,edge);
+        g.beginPath();
+        g.moveTo(pts[2][0],pts[2][1]);
+        g.lineTo(pts[0][0]*.91+pts[2][0]*.09,pts[0][1]*.91+pts[2][1]*.09);
+        line(g,1.45,'#ffffffd0');
+      }
+
+      if (!contexts.every(Boolean)) return;
+      let enabled=false, visible=[true,true], request=0, last=0, elapsed=0, step=0;
+      let hover=[0,0], over=[false,false];
+      const draw=[globe,plane];
+      function resize() {
+        const ratio = Math.min(window.devicePixelRatio || 1, slow ? 1.5 : 2);
+        for(let i=0;i<canvases.length;i++) {
+          const canvas=canvases[i];
+          const width=Math.min(slow?264:420,Math.max(112,Math.ceil(canvas.clientWidth*ratio)));
+          if(canvas.width!==width) canvas.width=canvas.height=width;
+        }
+      }
+      function frame(now) {
+        const interval=1000/(slow?24:compact.matches?30:60);
+        if(last && now < step-.8) {
+          request=requestAnimationFrame(frame);
+          return;
+        }
+        const dt=last ? Math.min((now-last)/1000,.085) : 0;
+        step = !last || now-step > interval ? now+interval : step+interval;
+        last=now;
+        elapsed+=dt;
+        for(let i=0;i<2;i++) {
+          if(!visible[i]) continue;
+          const ctx=contexts[i], w=canvases[i].width, scale=w/240;
+          hover[i]+=(Number(over[i])-hover[i])*Math.min(1,dt*9);
+          ctx.setTransform(scale,0,0,scale,w/2,w/2);
+          ctx.clearRect(-120,-120,240,240);
+          ctx.lineCap=ctx.lineJoin='round';
+          ctx.save();
+          draw[i](ctx,elapsed,hover[i]);
+          ctx.restore();
+        }
+        request=requestAnimationFrame(frame);
+      }
+      function update() {
+        const active=enabled && !document.hidden && visible.some(Boolean);
+        panel.classList.toggle('running',active);
+        cards.forEach((card,i)=>card.classList.toggle('onscreen',visible[i]));
+        if (active && !request) {
+          resize();
+          last=step=0;
+          request=requestAnimationFrame(frame);
+        } else if(!active && request) {
+          cancelAnimationFrame(request);
+          request=0;
+        }
+      }
+      function syncMotion() {
+        enabled=!reduced.matches;
+        panel.classList.toggle('motion',enabled);
+        if (!enabled) elapsed=0;
+        update();
+      }
+      if ('IntersectionObserver' in window) {
+        const observer=new IntersectionObserver(entries=>{
+          for(const entry of entries) visible[cards.indexOf(entry.target)]=entry.isIntersecting;
+          update();
+        });
+        cards.forEach(card=>observer.observe(card));
+      }
+      cards.forEach((card,i)=>{
+        const stop=()=>{
+          over[i]=false;
+          card.style.removeProperty('--rx'); card.style.removeProperty('--ry');
+        };
+        card.addEventListener('pointermove',ev=>{
+          if(!enabled || ev.pointerType!=='mouse' || !mouse.matches) return;
+          const r=card.getBoundingClientRect();
+          over[i]=true;
+          card.style.setProperty('--rx',((.5-(ev.clientY-r.top)/r.height)*9).toFixed(2)+'deg');
+          card.style.setProperty('--ry',(((ev.clientX-r.left)/r.width-.5)*10).toFixed(2)+'deg');
+        },{passive:true});
+        card.addEventListener('pointerleave',stop);
+        card.addEventListener('pointercancel',stop);
+      });
+      document.addEventListener('visibilitychange',update);
+      window.addEventListener('resize',()=>{ if (enabled) resize(); },{passive:true});
+      if (reduced.addEventListener) reduced.addEventListener('change',syncMotion);
+      else reduced.addListener?.(syncMotion);
+      syncMotion();
+    })();
   </script>
 </body>
 </html>
