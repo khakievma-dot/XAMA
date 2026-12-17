@@ -56,8 +56,8 @@
   h3 { font-size: 1.16rem; line-height: 1.28; letter-spacing: -.024em; }
   a { color: inherit; text-decoration: none; }
   :is(p,li) a, .region a { color: var(--ink); text-decoration: underline; text-underline-offset: .21em; }
-  button, input, select { font: inherit; color: inherit; padding: 0; border: 0; background: none; }
-  button, summary, select, input[type="range"] { cursor: pointer; }
+  button, input { font: inherit; color: inherit; padding: 0; border: 0; background: none; }
+  button, summary, input[type="range"] { cursor: pointer; }
   summary { display: flex; align-items: center; list-style: none; gap: 12px; }
   summary::-webkit-details-marker { display:none; }
   :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
@@ -72,20 +72,20 @@
   .plus { margin-left: auto; transition: transform .18s ease; }
   details[open] > summary .plus { transform: rotate(45deg); }
   .wrap { width: min(940px,100% - max(8vw, 36px)); margin-inline: auto; }
-  .bar, .brand, nav, .help, .section-head, .foot { display: flex; align-items: center; }
+  .bar, .brand, nav, .help, .section-head { display: flex; align-items: center; }
   .bar, .section-head { justify-content: space-between; gap: 12px; }
   .bar { min-height: 76px; }
   .brand { gap: 10px; }
   .brand .ic { width: 30px; height: 30px; }
   .type { width: 91px; height: 19px; }
   nav { gap: 30px; font-weight: 500; font-size: .94rem; color: var(--muted); }
-  nav a, .foot a { padding-block: 12px; }
+  nav a { padding-block: 12px; }
   .help { gap: 8px; }
   .help .ic { width: 18px; height: 18px; }
   #theme-toggle { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid var(--line); border-radius: 50%; }
   .moon, [data-theme="light"] .sun { display: none; }
   [data-theme="light"] .moon { display: block; }
-  nav a:hover, .foot a:hover, .linked summary:hover { color: var(--ink); }
+  nav a:hover, .linked summary:hover { color: var(--ink); }
   #theme-toggle:hover { background: var(--tray); }
 
   /* Оба варианта открывают кабинет без промежуточного экрана. */
@@ -155,104 +155,162 @@
     .tutorial:hover .play { box-shadow: 0 0 0 6px #0001; }
   }
 
-  /* Скачивание и подключение */
-  .client { padding: 30px 0 28px; border-top: 1px solid var(--line); }
-  .picker { position: relative; display: grid; align-items: center; }
-  .picker .ic { position: absolute; left: 16px; height: 18px; width: 18px; pointer-events: none; }
-  .picker .ic:last-child { left: auto; right: 12px; }
-  .picker select {
-    appearance: none; -webkit-appearance: none; min-height: 46px; padding: 0 38px 0 44px;
-    border-radius: 24px; border: 1px solid var(--line); background: var(--tray); font-weight: 500;
+  /* Выбор устройства */
+  .client { padding: 30px 0 32px; border-top: 1px solid var(--line); }
+  .picker {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    background: var(--tray); border: 1px solid var(--line); border-radius: 30px;
+    min-height: 46px; padding: 0 16px; font-size: 1rem; font-weight: 500;
   }
-  .picker select:hover { background: var(--hover); }
-  .picker option { background: var(--paper); color: var(--ink); }
+  .picker .ic { width: 19px; height: 19px; }
+  .picker .ic:last-child { margin-left: 6px; width: 16px; color: var(--muted); }
+  html:has(#device-menu[open]) { overflow: hidden; }
+  #device-menu:not([open]) { display: none; }
+  #device-menu {
+    position: fixed; inset: 0; margin: auto; width: min(460px, 94vw); height: fit-content;
+    max-height: 92vh; max-height: 92dvh; overflow-y: auto; overscroll-behavior: contain;
+    padding: 22px; background: var(--paper); color: var(--ink); border: 1px solid var(--line);
+    border-radius: 26px; box-shadow: 0 22px 80px #0005;
+  }
+  #device-menu::backdrop { background: #000a; backdrop-filter: blur(6px); }
+  #device-menu h3 { font-size: 1.36rem; letter-spacing: -.038em; }
+  #close-menu {
+    display: grid; place-items: center; background: var(--tray);
+    border-radius: 50%; width: 44px; height: 44px; flex: none;
+  }
+  #close-menu .ic { transform: rotate(45deg); }
+  .devices { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin-top: 18px; }
+  .devices button {
+    display: grid; grid-template-columns: auto auto; justify-content: space-between;
+    align-items: center; gap: 13px 0; padding: 16px; background: var(--tray);
+    border: 1px solid var(--line); border-radius: 17px; font-weight: 600; text-align: left;
+  }
+  .devices button > .ic { width: 25px; height: 25px; }
+  .devices button span { grid-row: 2; grid-column: 1 / -1; }
+  .devices button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  .devices button[aria-pressed="true"]::after {
+    content: ""; grid-area: 1 / 2; align-self: start;
+    width: 15px; height: 8px; border: solid currentColor; border-width: 0 0 2px 2px; transform: rotate(-45deg);
+  }
+  .devices button:focus-visible { outline-color: var(--ink); }
+  @media (prefers-reduced-motion: no-preference) {
+    #device-menu[open] { animation: show-devices .2s ease-out; }
+    @keyframes show-devices { from { opacity: 0; transform: translateY(22px); } }
+  }
+
+  /* Скачивание и подключение */
   .plat-panel { scroll-margin-top: 78px; }
   .js .fallback { display: none; }
   .fallback { margin-top: 26px; }
-  .client p { color: var(--muted); margin-top: 12px; }
+  .client p { color: var(--muted); margin-top: 12px; text-wrap: pretty; }
   .client b { color: var(--ink); font-weight: 600; }
-  .region summary { width: fit-content; font-size: .95rem; min-height: 42px; gap: 8px; font-weight: 500; }
+  .region summary { width: fit-content; font-size: .95rem; min-height: 44px; gap: 8px; font-weight: 500; }
   .region summary .ic { width: 17px; }
   .region p { margin: 0 0 12px; max-width: 80ch; }
   .region a { display: inline-block; padding-block: 4px; }
   .downloads { margin-top: 20px; }
   .region:not([open]) + .downloads { margin-top: 6px; }
   .install {
-    display: grid; align-items: center; grid-template-columns: 1fr auto; gap: 2px 8px;
-    border: 1px solid #494949; padding: 16px 21px; border-radius: 16px; transition: background .2s, border-color .2s;
+    position: relative; isolation: isolate; overflow: hidden; display: flex;
+    flex-direction: column; align-items: flex-start; padding: 24px 26px; color: #fff;
+    border-radius: 22px; background: radial-gradient(ellipse at 93% 32%,#383838,transparent 58%),linear-gradient(125deg,#1c1c1c,#101010);
+    box-shadow: inset 0 0 0 1px #ffffff20, inset 0 1px 0 #ffffff17;
+    transition: box-shadow .22s;
   }
-  [data-theme="light"] .install { background: white; border-color: #bcbcbc; }
-  .install span { font-size: 1.125rem; font-weight: 600; letter-spacing: -.028em; }
-  .install small { grid-row: 2; font-size: .92rem; color: var(--muted); }
-  .install .ic { grid-column: 2; grid-row: 1 / 3; width: 24px; height: 24px; }
-  .downloads .install:hover { background: var(--hover); border-color: var(--ink); }
+  .install:only-child { grid-column: 1 / -1; }
+  .install:focus-visible { outline-color: var(--ink); }
+  .install .sculpture {
+    position: absolute; z-index: -1; right: 4%; top: 50%; transform: translateY(-50%);
+    width: min(46%,158px); transition: transform .3s ease; pointer-events: none;
+  }
+  .install .app-name { font-size: 1.9rem; font-weight: 650; letter-spacing: -.045em; line-height: 1.15; }
+  .install small { font-size: .92rem; color: #c9c9c9; margin: 4px 0 20px; }
+  .get {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px; margin-top: auto;
+    font-weight: 600; min-height: 44px; padding: 9px 23px; border-radius: 12px;
+    color: #111; background: linear-gradient(110deg,#fff,#e2e2e2);
+  }
+  .get .ic { width: 18px; height: 18px; stroke-width: 2; }
+  .install:active .get { background: #cfcfcf; }
   .guide {
-    display: flex; align-items: center; gap: 10px; padding: 11px 15px; margin-top: 12px;
-    background: var(--tray); border-radius: 14px; font-size: .95rem; line-height: 1.4;
+    display: flex; align-items: center; gap: 12px; padding: 14px 18px; margin-top: 12px;
+    background: var(--tray); border-radius: 16px; font-weight: 500; line-height: 1.35;
   }
-  .guide:hover { background: var(--hover); }
-  .guide .ic:last-child { margin-left: auto; width: 17px; }
-  .next { margin-top: 26px; }
-  .next ol { padding: 0; list-style: none; counter-reset: step; }
-  .next li { margin-top: 11px; position: relative; padding-left: 35px; counter-increment: step; color: var(--muted); }
+  .guide .ic:first-child { width: 26px; height: 26px; stroke-width: 1.5; }
+  .guide .ic:last-child { margin-left: auto; width: 16px; color: var(--muted); }
+  .extra { font-size: .92rem; }
+  .next { margin-top: 34px; }
+  .next h3 { font-size: 1.45rem; letter-spacing: -.037em; }
+  .next ol {
+    display: grid; grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 28px; padding: 0; margin-top: 20px; list-style: none; counter-reset: step;
+  }
+  .next li {
+    position: relative; padding-top: 48px; counter-increment: step; color: var(--muted); text-wrap: pretty;
+  }
   .next li::before {
     content: counter(step); position: absolute; top: 0; left: 0; display: grid; place-items: center;
-    background: var(--hover); border-radius: 50%; color: var(--ink); font-size: .875rem; width: 24px; height: 24px;
+    background: linear-gradient(145deg,var(--hover),var(--paper)); border-radius: 50%;
+    box-shadow: inset 0 0 0 1px var(--line); color: var(--ink);
+    font-size: .94rem; font-weight: 600; width: 34px; height: 34px;
   }
-  .calc { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 7%; }
+  .next li:not(:last-child)::after {
+    content: ""; position: absolute; top: 17px; left: 44px; right: -18px; height: 1px;
+    background: linear-gradient(to right,var(--muted),var(--line)); opacity: .6;
+  }
+  @media (hover: hover) {
+    .picker:hover, #close-menu:hover, .devices button[aria-pressed="false"]:hover, .guide:hover { background: var(--hover); }
+    .install:hover { box-shadow: inset 0 0 0 1px #ffffff60; }
+    .install:hover .sculpture { transform: translateY(-50%) rotate(-7deg) scale(1.06); }
+    .install:hover .get { background: #fff; }
+  }
+  .calc { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 4%; }
   .sliders h3 { font-size: clamp(1.3rem,2.05vw,1.75rem); }
   .sliders p { margin: 12px 0 26px; }
-  .calc-row { display: grid; grid-template-columns: 1fr auto; align-items: center; margin-top: 12px; }
+  .calc-row { display: grid; grid-template-columns: 1fr auto; align-items: center; margin-top: 12px; gap: 0 5px; }
   .calc-row output { font-weight: 600; font-variant-numeric: tabular-nums; }
   input[type="range"] { grid-column: 1 / -1; width: 100%; margin: 0; height: 36px; accent-color: var(--ink); }
-  .estimate { border-radius: 22px; padding: clamp(22px, 2.8vw, 38px); background: var(--tray); }
+  .estimate { border-radius: 16px; padding: clamp(18px,2.4vw,27px); background: var(--paper); }
   .result { margin-bottom: 24px; font-weight: 500; }
   .result strong { margin-right: 5px; font-size: clamp(2.5rem,4vw,3.8rem); line-height: 1; letter-spacing: -.055em; font-variant-numeric: tabular-nums; }
   #c-pick { font-size: 1.13rem; margin-top: 8px; }
   .plans article {
-    padding: 16px; border-radius: 11px; display: grid;
+    padding: 14px 10px; border-radius: 11px; display: grid;
     grid-template-columns: 1.2fr .75fr 1fr; align-items: center; gap: 8px;
   }
   .plans h3 { font-size: 1rem; font-weight: 600; }
   .plans article span { text-align: right; white-space: nowrap; font-size: .94rem; }
   .plans .fit { color: var(--paper); background: var(--ink); }
   .fine { margin: 14px 0 20px; font-size: .875rem; color: var(--muted); }
-  .estimate .btn { width: 100%; }
+  .estimate .btn { width: 100%; background: var(--ink); color: var(--paper); }
 
   /* Вопросы и поддержка */
   .faq-search {
     display: flex; align-items: center; gap: 12px; width: 100%;
-    padding-inline: 20px; height: 52px; border-radius: 40px; background: var(--tray);
+    padding-inline: 20px; height: 52px; border-radius: 40px; background: var(--paper); margin-bottom: 18px;
   }
   .faq-search input { width: 100%; min-width: 0; outline: none; }
   .faq-search:focus-within { outline: 2px solid currentColor; }
   .faq-search .ic, .faq-search input::placeholder { color: var(--muted); }
   .faq-item { border-block-start: 1px solid var(--line); }
   .faq-item:last-child { border-block-end: 1px solid var(--line); }
-  .faq-item summary { padding: 22px 0; line-height: 1.42; font-weight: 600; font-size: 1.15rem; letter-spacing: -.023em; }
+  .faq-item summary { padding: 16px 0; line-height: 1.42; font-weight: 500; font-size: 1rem; letter-spacing: -.023em; }
   .faq-body { max-width: 78ch; padding-bottom: 16px; }
   .faq-body p:first-child { margin-top: 0; }
   .faq-link { display: flex; gap: 8px; align-items: center; font-size: .9rem; min-height: 44px; margin-top: 10px; }
   .faq-link .ic { width: 17px; }
   .faq-link:hover { text-decoration: underline; }
-  .extras { padding-bottom: 12px; }
-  .fold { border-top: 1px solid var(--line); }
-  .fold > summary { font-size: 1.16rem; font-weight: 600; letter-spacing: -.025em; padding-block: 21px; }
-  .fold[open] { padding-bottom: 22px; }
-  .faq-search { margin: 0 0 18px; }
-  .faq-item summary { font-size: 1rem; font-weight: 500; padding-block: 16px; }
-  .faq-body p, .sliders p { color: var(--muted); margin-top: 12px; }
-  .estimate .btn { background: var(--ink); color: var(--paper); }
-  .estimate { padding: clamp(18px,2.4vw,27px); }
-  .calc { gap: 4%; }
-  .calc-row { gap: 0 5px; }
-  .plans article { padding: 14px 10px; }
-  .foot {
-    gap: 24px; padding-block: 10px calc(10px + env(safe-area-inset-bottom)); color: var(--muted);
-    border-top: 1px solid var(--line); font-size: .925rem;
+  .extras {
+    padding-inline: 22px; border-radius: 22px; background: var(--tray);
+    border: 1px solid var(--line);
   }
-  .foot img { width: 68px; height: 68px; object-fit: cover; border-radius: 50%; }
-  .foot span { margin-right: auto; }
+  .fold + .fold { border-top: 1px solid var(--line); }
+  .fold > summary { min-height: 74px; gap: 14px; font-size: 1.16rem; font-weight: 600; letter-spacing: -.025em; }
+  .fold > summary .ic:first-child { width: 23px; height: 23px; stroke-width: 1.65; }
+  .fold > summary .plus { color: var(--muted); }
+  .fold > summary:hover .plus { color: var(--ink); }
+  .fold[open] { padding-bottom: 22px; }
+  .faq-body p, .sliders p { color: var(--muted); margin-top: 12px; }
   html:not(.js) :is(.sliders,.result,.fine,.faq-search,#theme-toggle) { display:none; }
   html:not(.js) .estimate { grid-column: 1/-1; }
   @media (max-width: 860px) {
@@ -296,23 +354,44 @@
     .linked { margin-top: 5px; }
     .linked summary { font-size: .875rem; gap: 6px; }
     .linked p { text-align: left; }
-    .client { padding: 19px 0 24px; }
+    .client { padding: 21px 0 25px; }
     .section-head { gap: 6px; flex-wrap: wrap; }
-    .client h2 { font-size: clamp(1.25rem,5.55vw,1.58rem); }
-    .picker select { padding: 0 28px 0 32px; min-height: 42px; font-size: 1rem; }
-    .picker .ic { left: 10px; width: 15px; }
-    .picker .ic:last-child { right: 8px; }
-    .downloads { gap: 10px; margin-top: 15px; }
-    .install { padding: 14px; gap: 3px 4px; border-radius: 14px; }
-    .install span { font-size: 1rem; }
-    .install small { font-size: .845rem; grid-column: span 2; }
-    .install .ic { grid-row: 1; width: 17px; height: 17px; }
-    .next h3, .fold > summary { font-size: 1.065rem; }
-    .next li { padding-left: 32px; }
+    .client h2 { font-size: clamp(1.18rem,5.55vw,1.58rem); }
+    .picker { padding: 0 12px; min-height: 44px; font-size: .94rem; gap: 7px; }
+    .picker .ic { width: 17px; height: 17px; }
+    .picker .ic:last-child { width: 14px; margin-left: 1px; }
+    #device-menu {
+      width: 100%; max-width: 100%; border: 0; border-top: 1px solid var(--line); margin: auto auto 0;
+      border-radius: 26px 26px 0 0; padding: 18px 18px calc(22px + env(safe-area-inset-bottom, 0px));
+    }
+    #device-menu h3 { font-size: 1.24rem; }
+    .devices { margin-top: 14px; }
+    .devices button { padding: 14px; gap: 10px 0; }
+    .client p { font-size: .94rem; }
+    .downloads { gap: 10px; margin-top: 16px; }
+    .install { padding: 17px 14px 14px; border-radius: 18px; }
+    .install .sculpture { width: min(43%,76px); right: -1%; top: 27%; }
+    .install .app-name { font-size: 1.46rem; }
+    .install small { font-size: .815rem; margin-bottom: 15px; line-height: 1.35; }
+    .install:only-child .sculpture { top: 50%; width: min(46%,136px); right: 3%; }
+    .get { width: 100%; padding: 8px; border-radius: 11px; font-size: .9rem; gap: 7px; }
+    .get .ic { width: 16px; height: 16px; }
+    .install:only-child .get { width: 46%; }
+    .guide { padding: 13px 15px; font-size: .94rem; gap: 10px; text-wrap: balance; }
+    .guide .ic:first-child { width: 23px; height: 23px; }
+    .next { margin-top: 27px; }
+    .next h3 { font-size: 1.24rem; }
+    .next ol { margin-top: 16px; grid-template-columns: 1fr; gap: 17px; }
+    .next li { padding: 2px 0 0 44px; font-size: .94rem; }
+    .next li::before { width: 30px; height: 30px; font-size: .85rem; }
+    .next li:not(:last-child)::after {
+      top: 34px; bottom: -13px; left: 15px; width: 1px; height: auto;
+      background: linear-gradient(var(--muted),var(--line));
+    }
+    .extras { padding-inline: 15px; border-radius: 18px; }
+    .fold > summary { min-height: 62px; font-size: 1rem; gap: 11px; }
     .plans article { grid-template-columns: 1fr auto; padding: 10px 12px; gap: 4px; }
     .plans article span:last-child { grid-column: 1 / -1; text-align: left; }
-    .foot { font-size: .85rem; gap: 12px; flex-wrap: wrap; }
-    .foot img { width: 42px; height: 42px; }
   }
   @media (max-width: 465px) {
     .help { width: 40px; justify-content: center; color: var(--ink); }
@@ -321,21 +400,26 @@
     .bar, nav { gap: 7px; }
   }
   @media (max-width: 405px) {
-    .install { padding: 12px 10px; }
-    .install span { font-size: .94rem; }
+    .install:not(:only-child) .format { display: none; }
     .tutorial { gap: 10px; padding-left: 14px; }
     .tutorial .play { width: 35px; height: 35px; }
   }
   @media (max-width: 365px) {
+    .picker { padding: 0 9px; gap: 5px; font-size: .865rem; }
     .picker .ic:first-child { display: none; }
-    .picker select { padding-left: 10px; }
+    .client h2 { font-size: 1.15rem; }
+    .install { padding: 15px 10px 10px; }
+    .install .app-name { font-size: 1.33rem; }
+    .install:not(:only-child) .sculpture { width: 39%; }
+    .install small { font-size: .77rem; }
+    .get { font-size: .86rem; padding-inline: 4px; }
+    .devices button { padding: 12px; font-size: .94rem; }
     .type { width: 66px; }
     nav { gap: 4px; font-size: .87rem; }
     .tutorial { gap: 9px; padding: 17px 26% 17px 12px; }
     .tutorial .phones { width: 24%; }
     .tutorial p { font-size: .81rem; }
     .tutorial .play { width: 32px; height: 32px; }
-    .client h2 { font-size: 1.18rem; }
     .entry .cta { min-width: 72%; }
     .linked summary { gap: 5px; }
     .linked summary .ic:first-child { display: none; }
@@ -343,15 +427,6 @@
     .entry p { width: 71%; }
     .entry .art { width: 29%; }
     .entry:last-child .art { width: 27%; }
-    .install .ic { display: none; }
-    .install { padding: 12px 8px; gap: 3px 0; }
-    .install small { font-size: .79rem; }
-    .install span { font-size: .9rem; }
-    .picker select { width: 131px; padding-right: 22px; font-size: .93rem; }
-    .picker .ic:last-child { right: 4px; }
-    .client p { font-size: .95rem; }
-    .foot { gap: 10px; }
-    .foot img { width: 32px; height: 32px; }
   }
   @media (max-width: 335px) {
     .brand { gap: 5px; }
@@ -361,13 +436,22 @@
     .tutorial .computer { width: 23%; }
     .tutorial h2 { font-size: .92rem; }
     .tutorial p { font-size: .78rem; }
-    .picker select { width: 122px; padding: 0 22px 0 8px; }
-    .client h2 { font-size: 1.13rem; }
     h1 { font-size: 1.54rem; }
     .entry p { font-size: .9rem; }
   }
+  @media (max-height: 460px) {
+    #device-menu { padding: 10px 16px calc(12px + env(safe-area-inset-bottom, 0px)); }
+    .devices { margin-top: 8px; gap: 8px; }
+    .devices button { padding: 9px 14px; gap: 5px; line-height: 1.2; }
+    .devices button > .ic { width: 21px; height: 21px; }
+  }
+  @media (max-height: 460px) and (min-width: 550px) {
+    #device-menu { width: min(96vw, 570px); }
+    .devices { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
+<link rel="stylesheet" href="footer.css">
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -434,6 +518,27 @@
       <stop stop-color="#bbb" stop-opacity=".42"/><stop offset=".45" stop-color="#717171" stop-opacity=".2"/>
       <stop offset=".85" stop-color="#101010" stop-opacity=".5"/><stop offset="1" stop-color="#aaa" stop-opacity=".26"/>
     </radialGradient>
+    <!-- Проволочные формы на карточках загрузки -->
+    <symbol id="rings" viewBox="0 0 200 200">
+      <g transform="rotate(32 100 100)" fill="none" stroke="url(#silver)" stroke-width="1.85">
+        <ellipse id="rim" cx="73" cy="100" rx="46" ry="81"/>
+        <use href="#rim" x="5"/><use href="#rim" x="10"/><use href="#rim" x="15"/>
+        <use href="#rim" x="20"/><use href="#rim" x="25"/><use href="#rim" x="30"/>
+        <use href="#rim" x="35"/><use href="#rim" x="40"/><use href="#rim" x="45"/>
+        <use href="#rim" x="50"/><use href="#rim" x="55"/>
+        <path d="M27 100A46 81 0 0 1 73 19" stroke="white" stroke-width="1.4"/>
+      </g>
+    </symbol>
+    <symbol id="layers" viewBox="0 0 200 200">
+      <g transform="rotate(-16 100 100)" fill="none" stroke="url(#silver)" stroke-width="2">
+        <path id="layer" d="M28 52Q18 46 28 40L93 12Q100 9 107 12L172 40Q182 46 172 52L107 80Q100 83 93 80Z"/>
+        <use href="#layer" y="9"/><use href="#layer" y="18"/><use href="#layer" y="27"/>
+        <use href="#layer" y="36"/><use href="#layer" y="45"/><use href="#layer" y="54"/>
+        <use href="#layer" y="63"/><use href="#layer" y="72"/><use href="#layer" y="81"/>
+        <use href="#layer" y="90"/><use href="#layer" y="99"/><use href="#layer" y="108"/>
+        <path d="M28 52Q18 46 28 40L93 12Q100 9 107 12" stroke="white" stroke-width="1.4"/>
+      </g>
+    </symbol>
     <symbol id="web-art" viewBox="0 0 210 210">
       <g transform="rotate(22 105 105)">
         <circle cx="105" cy="105" r="84" fill="url(#sphere)"/>
@@ -534,19 +639,38 @@
     <section class="client" id="main" aria-labelledby="connect-title">
       <div class="section-head">
         <h2 id="connect-title">Скачать клиент</h2>
-        <label class="picker" hidden>
+        <button class="picker" id="device" type="button" aria-haspopup="dialog" aria-controls="device-menu" aria-expanded="false" hidden>
           <svg class="ic" aria-hidden="true"><use id="os-icon" href="#win"/></svg>
-          <select id="device" aria-label="Выберите устройство">
-            <option value="ios" data-icon="apple">iPhone / iPad</option>
-            <option value="android" data-icon="android-icon">Android</option>
-            <option value="pc" data-icon="win">Windows</option>
-            <option value="mac" data-icon="apple">macOS</option>
-            <option value="television" data-icon="tv">Android TV</option>
-            <option value="linux" data-icon="laptop">Linux</option>
-          </select>
+          <span class="symbols">Выберите устройство, сейчас </span><span id="os-name"></span>
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-        </label>
+        </button>
       </div>
+      <dialog id="device-menu" aria-labelledby="device-title">
+        <div class="section-head">
+          <h3 id="device-title">Выберите устройство</h3>
+          <button type="button" id="close-menu" aria-label="Закрыть"><svg class="ic" aria-hidden="true"><use href="#plus"/></svg></button>
+        </div>
+        <div class="devices">
+          <button type="button" data-device="ios">
+            <svg class="ic" aria-hidden="true"><use href="#apple"/></svg><span>iPhone / iPad</span>
+          </button>
+          <button type="button" data-device="android">
+            <svg class="ic" aria-hidden="true"><use href="#android-icon"/></svg><span>Android</span>
+          </button>
+          <button type="button" data-device="pc">
+            <svg class="ic" aria-hidden="true"><use href="#win"/></svg><span>Windows</span>
+          </button>
+          <button type="button" data-device="mac">
+            <svg class="ic" aria-hidden="true"><use href="#apple"/></svg><span>macOS</span>
+          </button>
+          <button type="button" data-device="television">
+            <svg class="ic" aria-hidden="true"><use href="#tv"/></svg><span>Android TV</span>
+          </button>
+          <button type="button" data-device="linux">
+            <svg class="ic" aria-hidden="true"><use href="#laptop"/></svg><span>Linux</span>
+          </button>
+        </div>
+      </dialog>
       <div id="ios" class="plat-panel">
         <h3 class="fallback">iPhone / iPad</h3>
         <p>Если в App Store выбрана Россия, смените регион, например на <b>Казахстан</b> или <b>США</b>. Выберите <b>Happ</b> или <b>Incy</b> и нажмите «Загрузить».</p>
@@ -558,12 +682,14 @@
             </details>
         <div class="downloads">
           <a class="install" href="https://apps.apple.com/app/happ-proxy-utility/id6504287215" target="_blank" rel="noopener">
-            <span>Скачать Happ</span><small>App Store</small>
-            <svg class="ic" aria-hidden="true"><use href="#download"/></svg>
+            <svg class="sculpture" viewBox="0 0 200 200" aria-hidden="true"><use href="#rings"/></svg>
+            <span class="app-name">Happ</span><small>App Store</small>
+            <span class="get">Скачать<svg class="ic" aria-hidden="true"><use href="#download"/></svg></span>
           </a>
           <a class="install" href="https://apps.apple.com/app/incy/id6756943388" target="_blank" rel="noopener">
-            <span>Скачать Incy</span><small>App Store</small>
-            <svg class="ic" aria-hidden="true"><use href="#download"/></svg>
+            <svg class="sculpture" viewBox="0 0 200 200" aria-hidden="true"><use href="#layers"/></svg>
+            <span class="app-name">Incy</span><small>App Store</small>
+            <span class="get">Скачать<svg class="ic" aria-hidden="true"><use href="#download"/></svg></span>
           </a>
         </div>
         <a class="guide" href="happ/#ios">
@@ -574,20 +700,22 @@
       </div>
       <div id="android" class="plat-panel">
         <h3 class="fallback">Android</h3>
-        <p>Для Happ скачайте <b>Happ.apk</b> на FilesHub, откройте файл и нажмите «Установить». Incy можно установить из Google Play.</p>
+        <p>Скачайте <b>Happ.apk</b> с FilesHub, откройте файл и нажмите «Установить». Или установите <b>Incy</b> из Google Play.</p>
         <div class="downloads">
           <a class="install" href="https://files-hub.com/?p=android" target="_blank" rel="noopener noreferrer">
-            <span>Скачать Happ</span><small>APK · FilesHub</small>
-            <svg class="ic" aria-hidden="true"><use href="#download"/></svg>
+            <svg class="sculpture" viewBox="0 0 200 200" aria-hidden="true"><use href="#rings"/></svg>
+            <span class="app-name">Happ</span><small><span class="format">APK · </span>FilesHub</small>
+            <span class="get">Скачать<svg class="ic" aria-hidden="true"><use href="#download"/></svg></span>
           </a>
           <a class="install" href="https://play.google.com/store/apps/details?id=llc.itdev.incy" target="_blank" rel="noopener">
-            <span>Скачать Incy</span><small>Google Play</small>
-            <svg class="ic" aria-hidden="true"><use href="#download"/></svg>
+            <svg class="sculpture" viewBox="0 0 200 200" aria-hidden="true"><use href="#layers"/></svg>
+            <span class="app-name">Incy</span><small>Google Play</small>
+            <span class="get">Скачать<svg class="ic" aria-hidden="true"><use href="#download"/></svg></span>
           </a>
         </div>
         <a class="guide" href="happ/#android">
           <svg class="ic" aria-hidden="true"><use href="#movie"/></svg>
-          <span>Как установить Happ из APK и подключиться</span>
+          <span>Как установить Happ из APK</span>
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
         </a>
       </div>
@@ -596,20 +724,22 @@
         <p>Скачайте Happ или Incy. Откройте файл .exe и следуйте подсказкам установщика.</p>
         <div class="downloads">
           <a class="install" href="https://files-hub.com/download/275" target="_blank" rel="noopener noreferrer">
-            <span>Скачать Happ</span><small>x64 · FilesHub · .exe</small>
-            <svg class="ic" aria-hidden="true"><use href="#download"/></svg>
+            <svg class="sculpture" viewBox="0 0 200 200" aria-hidden="true"><use href="#rings"/></svg>
+            <span class="app-name">Happ</span><small>x64 · .exe</small>
+            <span class="get">Скачать<svg class="ic" aria-hidden="true"><use href="#download"/></svg></span>
           </a>
           <a class="install" href="https://github.com/INCY-DEV/incy-platforms/releases/latest/download/incy-windows-setup.exe" target="_blank" rel="noopener">
-            <span>Скачать Incy</span><small>Windows x64 · .exe</small>
-            <svg class="ic" aria-hidden="true"><use href="#download"/></svg>
+            <svg class="sculpture" viewBox="0 0 200 200" aria-hidden="true"><use href="#layers"/></svg>
+            <span class="app-name">Incy</span><small>x64 · .exe</small>
+            <span class="get">Скачать<svg class="ic" aria-hidden="true"><use href="#download"/></svg></span>
           </a>
         </div>
         <a class="guide" href="happ/#windows">
           <svg class="ic" aria-hidden="true"><use href="#movie"/></svg>
-          <span>Как установить Happ на Windows и подключиться</span>
+          <span>Как установить Happ на Windows</span>
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
         </a>
-        <p class="extra"><a href="https://github.com/Happ-proxy/happ-desktop/releases/latest/download/setup-Happ.x64.exe" target="_blank" rel="noopener">Скачать последнюю версию Happ для Windows x64 с GitHub</a></p>
+        <p class="extra"><a href="https://github.com/Happ-proxy/happ-desktop/releases/latest/download/setup-Happ.x64.exe" target="_blank" rel="noopener">Последняя версия Happ для x64 на GitHub</a></p>
       </div>
       <details class="region" data-for="pc">
         <summary>У вас Windows на ARM?<svg class="ic plus" aria-hidden="true"><use href="#plus"/></svg></summary>
@@ -620,12 +750,14 @@
         <p>Выберите одно приложение. Откройте файл .dmg и перетащите приложение в «Программы».</p>
         <div class="downloads">
           <a class="install" href="https://github.com/Happ-proxy/happ-desktop/releases/latest/download/Happ.macOS.universal.dmg" target="_blank" rel="noopener">
-            <span>Скачать Happ</span><small>Все Mac · .dmg</small>
-            <svg class="ic" aria-hidden="true"><use href="#download"/></svg>
+            <svg class="sculpture" viewBox="0 0 200 200" aria-hidden="true"><use href="#rings"/></svg>
+            <span class="app-name">Happ</span><small>Все Mac</small>
+            <span class="get">Скачать<svg class="ic" aria-hidden="true"><use href="#download"/></svg></span>
           </a>
           <a class="install" href="https://github.com/INCY-DEV/incy-platforms/releases/latest/download/incy-macos-arm64.dmg" target="_blank" rel="noopener">
-            <span>Скачать Incy</span><small>Apple Silicon · .dmg</small>
-            <svg class="ic" aria-hidden="true"><use href="#download"/></svg>
+            <svg class="sculpture" viewBox="0 0 200 200" aria-hidden="true"><use href="#layers"/></svg>
+            <span class="app-name">Incy</span><small>Apple Silicon</small>
+            <span class="get">Скачать<svg class="ic" aria-hidden="true"><use href="#download"/></svg></span>
           </a>
         </div>
       </div>
@@ -635,8 +767,9 @@
         <p>Скачайте <b>Happ.apk</b> на FilesHub. Откройте файл на телевизоре через файловый менеджер и нажмите «Установить».</p>
         <div class="downloads">
           <a class="install" href="https://files-hub.com/?p=android" target="_blank" rel="noopener noreferrer">
-            <span>Скачать Happ</span><small>APK · FilesHub</small>
-            <svg class="ic" aria-hidden="true"><use href="#download"/></svg>
+            <svg class="sculpture" viewBox="0 0 200 200" aria-hidden="true"><use href="#rings"/></svg>
+            <span class="app-name">Happ</span><small><span class="format">APK · </span>FilesHub</small>
+            <span class="get">Скачать<svg class="ic" aria-hidden="true"><use href="#download"/></svg></span>
           </a>
         </div>
       </div>
@@ -645,27 +778,29 @@
         <p>Выберите Happ или Incy. Скачайте пакет для своего дистрибутива из раздела Assets на GitHub.</p>
         <div class="downloads">
           <a class="install" href="https://github.com/Happ-proxy/happ-desktop/releases/latest" target="_blank" rel="noopener">
-            <span>Скачать Happ</span><small>Пакеты для Linux</small>
-            <svg class="ic" aria-hidden="true"><use href="#download"/></svg>
+            <svg class="sculpture" viewBox="0 0 200 200" aria-hidden="true"><use href="#rings"/></svg>
+            <span class="app-name">Happ</span><small>GitHub</small>
+            <span class="get">Скачать<svg class="ic" aria-hidden="true"><use href="#download"/></svg></span>
           </a>
           <a class="install" href="https://github.com/INCY-DEV/incy-platforms/releases/latest" target="_blank" rel="noopener">
-            <span>Скачать Incy</span><small>Пакеты для Linux</small>
-            <svg class="ic" aria-hidden="true"><use href="#download"/></svg>
+            <svg class="sculpture" viewBox="0 0 200 200" aria-hidden="true"><use href="#layers"/></svg>
+            <span class="app-name">Incy</span><small>GitHub</small>
+            <span class="get">Скачать<svg class="ic" aria-hidden="true"><use href="#download"/></svg></span>
           </a>
         </div>
       </div>
       <div class="next">
-        <h3>Как подключиться после установки</h3>
+        <h3>Как подключиться</h3>
         <ol>
-          <li>Откройте <a href="#login">кабинет</a> и нажмите «Подключить устройство».</li>
-          <li>Выберите устройство и установленное приложение. Нажмите «Добавить подписку».</li>
-          <li>В приложении выберите «Авто-выбор» и нажмите кнопку подключения.</li>
+          <li>Войдите в <a href="#login">кабинет</a> и нажмите <b>«Подключить устройство»</b>.</li>
+          <li>Выберите устройство и приложение. Нажмите <b>«Добавить подписку»</b>.</li>
+          <li>В приложении выберите <b>«Авто-выбор»</b> и нажмите кнопку подключения.</li>
         </ol>
       </div>
     </section>
     <section class="extras" aria-label="Справка">
       <details class="fold" id="faq">
-        <summary>Частые вопросы<svg class="ic plus" aria-hidden="true"><use href="#plus"/></svg></summary>
+        <summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8a6 6 0 0 1 6 6v5a5 5 0 0 1-5 5h-6l-6 3v-4a6 6 0 0 1-3-5V9a6 6 0 0 1 6-6Z"/><path d="M9.6 9a2.4 2.4 0 1 1 4.1 1.7L12 12v.7m0 2.7v.1"/></svg>Частые вопросы<svg class="ic plus" aria-hidden="true"><use href="#plus"/></svg></summary>
         <label class="faq-search">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m20 20-4.5-4.5"/></svg>
           <input type="search" id="faq-input" placeholder="Поиск по вопросам" aria-label="Поиск по вопросам" autocomplete="off">
@@ -774,7 +909,7 @@
       <p id="faq-empty" role="status" hidden>Ничего не нашлось. Попробуйте другое слово или <a href="https://lk.xama.life/support" target="_blank" rel="noopener">напишите в поддержку</a>.</p>
       </details>
       <details class="fold" id="plans">
-        <summary>Подобрать тариф<svg class="ic plus" aria-hidden="true"><use href="#plus"/></svg></summary>
+        <summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h3m6 0h11M2 17h11m6 0h3"/><circle cx="8" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></svg>Подобрать тариф<svg class="ic plus" aria-hidden="true"><use href="#plus"/></svg></summary>
         <div class="calc">
           <div class="sliders">
             <h3>Сколько трафика вам нужно?</h3>
@@ -825,10 +960,12 @@
   </main>
   <footer>
     <div class="wrap foot">
-      <img src="xama-cat.webp" alt="" width="90" height="90" loading="lazy">
-      <span>© 2026 XAMA</span>
-      <a href="https://lk.xama.life/referral" target="_blank" rel="noopener">Партнёрам</a>
-      <a href="https://lk.xama.life/support" target="_blank" rel="noopener">Поддержка</a>
+      <div class="signature">
+        <img src="xama-cat.webp" alt="" width="48" height="48">
+        <span>© <span class="year">2026 </span>XAMA</span>
+      </div>
+      <a href="https://lk.xama.life/referral" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v1m0-16a4 4 0 0 1 0 8m2 3a5 5 0 0 1 4 5"/></svg>Партнёрам</a>
+      <a href="https://lk.xama.life/support" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#support"/></svg>Поддержка</a>
     </div>
   </footer>
   <script>
@@ -859,9 +996,13 @@
       if (/Linux/.test(ua)) return 'linux';
       return 'pc';
     }
+    const menu = byId('device-menu');
+    const choices = Array.from(menu.querySelectorAll('[data-device]'));
     function selectDevice(id) {
-      picker.value = id;
-      byId('os-icon').setAttribute('href', '#' + picker.selectedOptions[0].dataset.icon);
+      const current = choices.find(button => button.dataset.device === id);
+      choices.forEach(button => button.setAttribute('aria-pressed', String(button === current)));
+      byId('os-name').textContent = current.querySelector('span').textContent;
+      byId('os-icon').setAttribute('href', current.querySelector('use').getAttribute('href'));
       const guide = byId(id).querySelector('.guide');
       document.querySelectorAll('.nav-guide, .tutorial').forEach(link => {
         link.setAttribute('href', guide ? guide.getAttribute('href') : 'happ/');
@@ -870,13 +1011,33 @@
       document.querySelectorAll('[data-for]').forEach(node => { node.hidden = node.dataset.for !== id; });
     }
     const isDevice = id => panels.some(panel => panel.id === id);
-    picker.addEventListener('change', () => {
-      selectDevice(picker.value);
-      if (isDevice(location.hash.slice(1))) history.replaceState(null, '', '#' + picker.value);
+    picker.addEventListener('click', () => {
+      picker.setAttribute('aria-expanded', 'true');
+      menu.showModal();
+      menu.querySelector('[aria-pressed="true"]').focus();
     });
+    byId('close-menu').addEventListener('click', () => menu.close());
+    menu.addEventListener('click', event => {
+      if (event.target !== menu) return;
+      const rect = menu.getBoundingClientRect();
+      if (event.clientY < rect.top || event.clientY > rect.bottom ||
+          event.clientX < rect.left || event.clientX > rect.right) menu.close();
+    });
+    menu.addEventListener('close', () => picker.setAttribute('aria-expanded', 'false'));
+    choices.forEach(button => button.addEventListener('click', () => {
+      const id = button.dataset.device;
+      selectDevice(id);
+      menu.close();
+      if (isDevice(location.hash.slice(1))) history.replaceState(null, '', '#' + id);
+    }));
     const detectedDevice = device();
-    selectDevice(detectedDevice);
-    picker.closest('label').hidden = false;
+    if (typeof menu.showModal === 'function') {
+      selectDevice(detectedDevice);
+      picker.hidden = false;
+    } else {
+      // В старых браузерах оставляем доступными ссылки сразу для всех платформ.
+      document.querySelectorAll('.fallback').forEach(title => { title.style.display = 'block'; });
+    }
 
     // Уведомление о переходе на глобальную версию показываем только на устройствах Apple.
     if (detectedDevice === 'ios' && Date.now() < Date.parse('2027-01-16T00:00:00+03:00')) {
@@ -890,6 +1051,19 @@
         try { localStorage.setItem(key, '1'); } catch {}
       });
     }
+
+    // У нижнего края экрана раскрытый блок должен сразу попасть в поле зрения.
+    document.querySelectorAll('.fold > summary').forEach(summary => {
+      summary.addEventListener('click', () => {
+        if (summary.parentElement.open) return;
+        requestAnimationFrame(() => {
+          if (summary.getBoundingClientRect().bottom > window.innerHeight * .55) {
+            const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            summary.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+          }
+        });
+      });
+    });
 
     // Часы указываются суммарно за сутки. Число устройств ограничивает выбор тарифа.
     const inputs = Array.from(document.querySelectorAll('.calc-row input'));
@@ -971,7 +1145,7 @@
       } else if (id === 'faq' || id === 'plans') {
         byId(id).open = true;
         byId(id).scrollIntoView();
-      } else if (isDevice(id)) {
+      } else if (isDevice(id) && !picker.hidden) {
         selectDevice(id);
         byId('main').scrollIntoView();
       }

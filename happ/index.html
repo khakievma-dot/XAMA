@@ -68,28 +68,22 @@
   .plus { margin-left: auto; transition: transform .18s ease; }
   details[open] > summary .plus { transform: rotate(45deg); }
   .wrap { width: min(940px,100% - max(8vw, 36px)); margin-inline: auto; }
-  .bar, .brand, nav, .help, .foot { display: flex; align-items: center; }
+  .bar, .brand, nav, .help { display: flex; align-items: center; }
   .bar { justify-content: space-between; gap: 12px; }
   .bar { min-height: 76px; }
   .brand { gap: 10px; }
   .brand .ic { width: 30px; height: 30px; }
   .type { width: 91px; height: 19px; }
   nav { gap: 30px; font-weight: 500; font-size: .94rem; color: var(--muted); }
-  nav a, .foot a { padding-block: 12px; }
+  nav a { padding-block: 12px; }
   .help { gap: 8px; }
   .help .ic { width: 18px; height: 18px; }
   #theme-toggle { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid var(--line); border-radius: 50%; }
   .moon, [data-theme="light"] .sun { display: none; }
   [data-theme="light"] .moon { display: block; }
-  nav a:hover, .foot a:hover { color: var(--ink); }
+  nav a:hover { color: var(--ink); }
   #theme-toggle:hover { background: var(--tray); }
 
-  .foot {
-    gap: 24px; padding-block: 10px calc(10px + env(safe-area-inset-bottom)); color: var(--muted);
-    border-top: 1px solid var(--line); font-size: .925rem;
-  }
-  .foot img { width: 68px; height: 68px; object-fit: cover; border-radius: 50%; }
-  .foot span { margin-right: auto; }
   .intro { padding: clamp(22px,3vw,42px) 0 30px; text-align: center; }
   .platforms {
     display: flex; padding: 4px; background: var(--tray); border-radius: 30px;
@@ -211,8 +205,6 @@
     .action { width: 100%; font-size: .93rem; padding-inline: 8px; }
     .connect { grid-template-areas: "title" "login" "steps"; }
     .account { padding: 17px; }
-    .foot { font-size: .85rem; gap: 12px; flex-wrap: wrap; }
-    .foot img { width: 40px; height: 40px; }
   }
   @media (max-width: 480px) {
     .long-ios { display: none; }
@@ -222,8 +214,7 @@
     .platforms a { gap: 5px; font-size: .89rem; }
   }
   @media (max-width: 370px) {
-    .foot img, .jump .ic { display: none; }
-    .foot { gap: 8px; font-size: .8rem; }
+    .jump .ic { display: none; }
     .platforms a { font-size: .86rem; }
     .platforms .ic { display: none; }
     .mockup { right: 0; }
@@ -233,6 +224,7 @@
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
+<link rel="stylesheet" href="../footer.css">
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -555,10 +547,12 @@
   </dialog>
   <footer>
     <div class="wrap foot">
-      <img src="../xama-cat.webp" alt="" width="90" height="90" loading="lazy">
-      <span>© 2026 XAMA</span>
-      <a href="../">На главную</a>
-      <a href="https://lk.xama.life/support" target="_blank" rel="noopener">Поддержка</a>
+      <div class="signature">
+        <img src="../xama-cat.webp" alt="" width="48" height="48">
+        <span>© <span class="year">2026 </span>XAMA</span>
+      </div>
+      <a href="../"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg>На главную</a>
+      <a href="https://lk.xama.life/support" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#support"/></svg>Поддержка</a>
     </div>
   </footer>
   <script>

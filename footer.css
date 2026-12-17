@@ -1,0 +1,52 @@
+/* Оставляем место для панели, в том числе при прокрутке к якорям. */
+:root {
+  --foot-height: 68px;
+  --foot-space: calc(var(--foot-height) + env(safe-area-inset-bottom, 0px) + 22px);
+}
+html { scroll-padding-bottom: var(--foot-space); }
+body { padding-bottom: var(--foot-space); }
+footer {
+  position: fixed; inset: auto 0 0; z-index: 10;
+  border-top: 1px solid var(--line); background: var(--paper);
+  padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+}
+@supports (backdrop-filter: blur(1px)) {
+  footer {
+    background: color-mix(in srgb, var(--paper) 89%, transparent);
+    backdrop-filter: blur(20px);
+  }
+}
+.foot {
+  display: flex; align-items: center; gap: 24px; height: var(--foot-height);
+  font-size: .925rem; white-space: nowrap; color: var(--muted);
+}
+.foot .signature {
+  display: flex; align-items: center; gap: 10px; margin-right: auto;
+  min-width: 38px; overflow: hidden;
+}
+.signature span { text-overflow: ellipsis; overflow: hidden; }
+.foot img { width: 48px; height: 48px; border-radius: 50%; border: 1px solid #444; }
+.foot a {
+  display: inline-flex; gap: 7px; align-items: center; min-height: 44px;
+  font-weight: 500; color: var(--ink);
+}
+.foot a:hover { text-decoration: underline; text-underline-offset: .26em; }
+.foot .ic { width: 17px; height: 17px; }
+@media (max-width: 720px) {
+  :root { --foot-height: 58px; }
+  .foot { font-size: min(.85rem, 3.8vw); gap: 16px; }
+  .foot img { width: 38px; height: 38px; }
+  .foot .signature { gap: 7px; }
+}
+@media (max-width: 460px) {
+  .foot .ic { display: none; }
+}
+@media (max-width: 370px) {
+  .foot { font-size: min(.8rem, 4vw); gap: 12px; }
+  .foot .year { display: none; }
+}
+@media (max-width: 319px), (max-height: 400px) {
+  :root { --foot-height: 48px; }
+  .foot img { width: 31px; height: 31px; }
+  .foot .signature span { display: none; }
+}
