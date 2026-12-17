@@ -52,6 +52,7 @@
   }
   :is(h1,h2,h3,p,ol) { margin: 0; }
   h1 { font-size: clamp(2.35rem,4vw,3.3rem); line-height: 1.12; letter-spacing: -.052em; text-align: center; }
+  h1 .question-mark { margin-inline-start: .14em; }
   h2 { font-size: clamp(1.7rem,2.55vw,2.05rem); line-height: 1.16; letter-spacing: -.042em; }
   h3 { font-size: 1.16rem; line-height: 1.28; letter-spacing: -.024em; }
   a { color: inherit; text-decoration: none; }
@@ -576,7 +577,7 @@
 
   <main class="wrap">
     <section class="choice" id="login" aria-labelledby="name">
-      <h1 id="name">Где открыть кабинет?</h1>
+      <h1 id="name">Где открыть кабинет<span class="question-mark">?</span></h1>
       <div class="entries">
         <a class="entry" href="https://lk.xama.life" target="_blank" rel="noopener">
           <svg class="art" viewBox="0 0 210 210" aria-hidden="true"><use href="#web-art"/></svg>
