@@ -71,19 +71,3 @@ window.demo = (() => {
     } else old?.remove();
   };
 })();
-
-// На телефоне переключатель страниц не закрывает текст: прячется при прокрутке вниз и на шагах, возвращается при прокрутке вверх.
-(() => {
-  const bar = document.querySelector('.switch');
-  let last = scrollY;
-  const away = on => bar.classList.toggle('away', on);
-  addEventListener('scroll', () => {
-    const y = scrollY, end = document.documentElement.scrollHeight - innerHeight;
-    if (y < 10 || y > end - 10) away(false);
-    else if (Math.abs(y - last) < 8) return;
-    else away(y > last);
-    last = y;
-  }, { passive: true });
-  document.addEventListener('click', event => { if (event.target.closest('.go, .segs')) away(true); });
-  bar.addEventListener('focusin', () => away(false));
-})();
