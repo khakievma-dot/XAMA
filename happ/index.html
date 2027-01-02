@@ -118,7 +118,7 @@
     grid-template-areas: "title movie" "steps movie";
   }
   .topic h2 { grid-area: title; font-size: clamp(1.55rem,2.7vw,2rem); }
-  .steps { grid-area: steps; }
+  .steps { grid-area: steps; min-width: 0; }
   .steps ol { padding: 0; list-style: none; counter-reset: step; }
   .steps li { position: relative; padding-left: 42px; counter-increment: step; }
   .steps li + li { margin-top: 22px; }
@@ -129,6 +129,27 @@
   }
   .steps p { margin-top: 6px; color: var(--muted); text-wrap: pretty; }
   strong { font-weight: 600; color: var(--ink); }
+  .by-link { margin: 34px 0 18px; }
+  /* Фрагменты настоящих страниц кабинета. Одинаковы для всех устройств, белая рамка показывает, куда нажать. */
+  .cabinet {
+    display: grid; grid-template-columns: minmax(0,1fr); gap: 10px; max-width: 400px; margin-top: 14px; padding: 16px; border-radius: 18px;
+    background: #0e0e0e; color: #bdbdbd; box-shadow: inset 0 0 0 1px #2b2b2b; font-size: .92rem; line-height: 1.35;
+  }
+  .cabinet b { color: #fafafa; font-weight: 600; font-size: 1.05rem; }
+  .cabinet small { display: block; margin-top: 2px; color: #9a9a9a; font-size: .8rem; }
+  .cabinet .ic { width: 19px; height: 19px; flex: none; }
+  .cab-go, .cab-select, .cab-apps span, .cab-add, .cab-link span, .cab-link i { border-radius: 12px; background: #171717; box-shadow: inset 0 0 0 1px #2e2e2e; }
+  .cab-go { display: flex; align-items: center; gap: 13px; padding: 12px 14px; color: #fafafa; }
+  .cab-link { display: flex; gap: 8px; }
+  .cab-link span { flex: 1; min-width: 0; overflow: hidden; padding: 10px 13px; font: .8rem/1.5 ui-monospace, Menlo, Consolas, monospace; white-space: nowrap; }
+  .cab-link i { display: grid; place-items: center; width: 44px; }
+  .cab-select { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; }
+  .cab-apps { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .cab-apps span { display: flex; align-items: center; justify-content: space-between; min-height: 46px; padding: 0 9px 0 14px; }
+  .cab-apps img { width: 28px; height: 28px; border-radius: 8px; }
+  .cab-add { padding: 14px; }
+  .cab-add span { display: inline-flex; align-items: center; gap: 8px; margin-top: 11px; padding: 9px 15px 9px 11px; border-radius: 12px; }
+  .cabinet .hit { color: #fff; box-shadow: inset 0 0 0 2px #fff; }
   .action {
     display: inline-flex; align-items: center; justify-content: center; gap: 9px;
     padding: 12px 19px; margin-top: 15px; background: var(--ink); color: var(--paper);
@@ -546,17 +567,39 @@
       <div class="steps">
         <ol>
           <li>
-            <h3>Добавьте устройство</h3>
-            <p>В кабинете нажмите «Подключить устройство». Выберите свою платформу и приложение Happ.</p>
+            <h3>Откройте «Подписку»</h3>
+            <p>В кабинете перейдите на страницу «Подписка» и нажмите <strong>«Подключить устройство»</strong>.</p>
+            <div class="cabinet" role="img" aria-label="Страница «Подписка» в кабинете: кнопка «Подключить устройство», под ней строка со ссылкой">
+              <b>Подписка</b>
+              <div class="cab-go hit"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="13" height="11" rx="2"/><path d="M6 19h6"/><rect x="15" y="9" width="6" height="11" rx="1.5"/></svg><span>Подключить устройство<small>0 из 1 подключено</small></span></div>
+              <div class="cab-link"><span>https://…/ваша-ссылка</span><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3.5" width="12.5" height="12.5" rx="1.5"/><path d="M8 8H3.5v12.5H16V16"/></svg></i></div>
+            </div>
           </li>
           <li>
-            <h3>Передайте подписку в Happ</h3>
-            <p>Нажмите «Добавить подписку» и подтвердите переход в приложение. Дождитесь появления списка серверов.</p>
+            <h3>Добавьте подписку в Happ</h3>
+            <p>На странице «Установка» выберите своё устройство и <strong>Happ</strong>. Нажмите <strong>«Добавить подписку»</strong> и подтвердите переход в приложение. Дождитесь появления списка серверов.</p>
+            <div class="cabinet" role="img" aria-label="Страница «Установка» в кабинете: выбор устройства, приложения INCY и Happ, кнопка «Добавить подписку»">
+              <b>Установка</b>
+              <div class="cab-select">Ваше устройство<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></div>
+              <div class="cab-apps"><span>INCY</span><span class="hit">Happ<img src="../icons/happ.webp" alt=""></span></div>
+              <div class="cab-add"><b>Добавление подписки</b><small>Нажмите кнопку ниже, чтобы добавить подписку</small><span class="hit"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Добавить подписку</span></div>
+            </div>
           </li>
           <li>
             <h3>Включите подключение</h3>
             <p>Нажмите «Авто-выбор», затем кнопку подключения. При первом запуске подтвердите системный запрос на создание подключения.</p>
           </li>
+        </ol>
+        <h3 class="by-link">Если кнопка не сработала, добавьте по ссылке</h3>
+        <ol>
+          <li>
+            <p>На странице «Подписка» нажмите значок копирования справа от ссылки. Не отправляйте её другим людям: она даёт доступ к вашей подписке.</p>
+            <div class="cabinet" role="img" aria-label="Строка со ссылкой на подписку и кнопка копирования справа">
+              <div class="cab-link"><span>https://…/ваша-ссылка</span><i class="hit"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3.5" width="12.5" height="12.5" rx="1.5"/><path d="M8 8H3.5v12.5H16V16"/></svg></i></div>
+            </div>
+          </li>
+          <li><p>В Happ нажмите <strong>«+»</strong> и выберите <strong>«Вставить из буфера обмена»</strong>.</p></li>
+          <li><p>Нажмите «Авто-выбор», затем кнопку подключения.</p></li>
         </ol>
         <p>Если в кабинете нет вашей подписки или Happ не открывается, <a href="https://lk.xama.life/support" target="_blank" rel="noopener">напишите в поддержку</a>.</p>
       </div>
