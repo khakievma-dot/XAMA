@@ -9,6 +9,12 @@
 .switch a[aria-current] { color: #0c0c0c; }
 .switch a:focus-visible { outline-offset: 2px; }
 .switch:has(a:last-child[aria-current])::before { transform: translateX(100%); }
+@media (max-width: 760px) {
+  .switch { bottom: calc(10px + env(safe-area-inset-bottom,0px)); padding: 3px; font-size: .9rem; transition: transform .35s cubic-bezier(.3,.85,.2,1); }
+  .switch::before { top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); }
+  .switch a { min-height: 40px; padding: 0 15px; gap: 6px; }
+  .switch.away { transform: translate(-50%, calc(100% + 24px + env(safe-area-inset-bottom,0px))); }
+}
 
 /* Переход между страницами: инструкция приезжает справа, главная возвращается слева.
    Включается правилом @view-transition в начале стилей каждой страницы. */
