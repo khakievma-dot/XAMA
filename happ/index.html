@@ -25,6 +25,7 @@
   } catch {}
 </script>
 <style>
+  @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
   :root {
     color-scheme: dark;
     --paper: #090909;
@@ -73,18 +74,12 @@
   .plus { margin-left: auto; transition: transform .18s ease; }
   details[open] > summary .plus { transform: rotate(45deg); }
   .wrap { width: min(940px,100% - max(8vw, 36px)); margin-inline: auto; }
-  .bar, .brand, nav, .help, .home { display: flex; align-items: center; }
+  .bar, .brand, nav, .help { display: flex; align-items: center; }
   .bar { justify-content: space-between; gap: 12px; min-height: 76px; flex-wrap: wrap; }
   .brand { gap: 10px; }
   .brand .ic { width: 30px; height: 30px; }
   .type { width: 91px; height: 19px; }
   nav { gap: 30px; font-weight: 500; font-size: .94rem; color: var(--muted); }
-  .home {
-    gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 24px;
-    background: var(--tray); border: 1px solid var(--line); color: var(--ink); white-space: nowrap;
-  }
-  .home .ic { width: 18px; height: 18px; }
-  .home:hover { background: var(--hover); }
   .help { gap: 8px; min-height: 44px; }
   .help .ic { width: 18px; height: 18px; }
   #theme-toggle { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid var(--line); border-radius: 50%; }
@@ -105,20 +100,18 @@
   .platforms a:hover { background: var(--hover); color: var(--ink); }
   .platforms a[aria-current] { color: var(--paper); background: var(--ink); }
   /* Оставляем переключатель в поле зрения и при прямой ссылке на платформу. */
-  .js :is(#ios, #android, #windows) { scroll-margin-top: 38rem; }
   .platforms .ic { width: 20px; height: 20px; }
   .short-ios { display: none; }
   .intro p { color: var(--muted); line-height: 1.5; max-width: 62ch; margin: 20px auto 0; text-wrap: balance; }
-  .intro .jump { display: inline-flex; gap: 7px; align-items: center; padding: 10px 0 0; font-weight: 500; }
-  .jump:hover, .source:hover, summary:hover { text-decoration: underline; text-underline-offset: .24em; }
-  .jump .ic, .source .ic { width: 16px; height: 16px; }
+  .source:hover, summary:hover { text-decoration: underline; text-underline-offset: .24em; }
+  .source .ic { width: 16px; height: 16px; }
   .topic {
     padding-block: clamp(28px,4vw,48px); border-top: 1px solid var(--line);
     display: grid; grid-template-columns: minmax(0,1fr) 35%; gap: 22px 6%; align-items: start;
     grid-template-areas: "title movie" "steps movie";
   }
   .topic h2 { grid-area: title; font-size: clamp(1.55rem,2.7vw,2rem); }
-  .steps { grid-area: steps; min-width: 0; }
+  .steps { grid-area: steps; }
   .steps ol { padding: 0; list-style: none; counter-reset: step; }
   .steps li { position: relative; padding-left: 42px; counter-increment: step; }
   .steps li + li { margin-top: 22px; }
@@ -129,27 +122,6 @@
   }
   .steps p { margin-top: 6px; color: var(--muted); text-wrap: pretty; }
   strong { font-weight: 600; color: var(--ink); }
-  .by-link { margin: 34px 0 18px; }
-  /* Фрагменты настоящих страниц кабинета. Одинаковы для всех устройств, белая рамка показывает, куда нажать. */
-  .cabinet {
-    display: grid; grid-template-columns: minmax(0,1fr); gap: 10px; max-width: 400px; margin-top: 14px; padding: 16px; border-radius: 18px;
-    background: #0e0e0e; color: #bdbdbd; box-shadow: inset 0 0 0 1px #2b2b2b; font-size: .92rem; line-height: 1.35;
-  }
-  .cabinet b { color: #fafafa; font-weight: 600; font-size: 1.05rem; }
-  .cabinet small { display: block; margin-top: 2px; color: #9a9a9a; font-size: .8rem; }
-  .cabinet .ic { width: 19px; height: 19px; flex: none; }
-  .cab-go, .cab-select, .cab-apps span, .cab-add, .cab-link span, .cab-link i { border-radius: 12px; background: #171717; box-shadow: inset 0 0 0 1px #2e2e2e; }
-  .cab-go { display: flex; align-items: center; gap: 13px; padding: 12px 14px; color: #fafafa; }
-  .cab-link { display: flex; gap: 8px; }
-  .cab-link span { flex: 1; min-width: 0; overflow: hidden; padding: 10px 13px; font: .8rem/1.5 ui-monospace, Menlo, Consolas, monospace; white-space: nowrap; }
-  .cab-link i { display: grid; place-items: center; width: 44px; }
-  .cab-select { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; }
-  .cab-apps { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .cab-apps span { display: flex; align-items: center; justify-content: space-between; min-height: 46px; padding: 0 9px 0 14px; }
-  .cab-apps img { width: 28px; height: 28px; border-radius: 8px; }
-  .cab-add { padding: 14px; }
-  .cab-add span { display: inline-flex; align-items: center; gap: 8px; margin-top: 11px; padding: 9px 15px 9px 11px; border-radius: 12px; }
-  .cabinet .hit { color: #fff; box-shadow: inset 0 0 0 2px #fff; }
   .action {
     display: inline-flex; align-items: center; justify-content: center; gap: 9px;
     padding: 12px 19px; margin-top: 15px; background: var(--ink); color: var(--paper);
@@ -211,16 +183,13 @@
     .brand { gap: 8px; }
     .brand .ic { width: 25px; height: 25px; }
     nav { gap: 16px; font-size: .9rem; }
-    .home { padding-inline: 12px; gap: 6px; min-height: 40px; }
-    .home .ic { width: 16px; height: 16px; }
     #theme-toggle { width: 40px; height: 40px; }
     .intro { padding: 18px 0 21px; }
     h1 { font-size: clamp(1.78rem,8vw,2.15rem); }
     .platforms { margin-top: 18px; }
     .platforms a { min-height: 42px; font-size: .94rem; gap: 6px; }
     .intro p { margin-top: 16px; font-size: .96rem; }
-    .intro .jump { font-size: .93rem; }
-    .topic { grid-template-columns: 1fr; grid-template-areas: "title" "movie" "steps"; padding: 24px 0; gap: 17px; }
+      .topic { grid-template-columns: 1fr; grid-template-areas: "title" "movie" "steps"; padding: 24px 0; gap: 17px; }
     .topic h2 { font-size: 1.49rem; }
     .poster { min-height: 152px; padding: 17px 19px; border-radius: 17px; gap: 12px; }
     .notebook { width: min(52%,208px); top: 13%; right: -4%; }
@@ -252,23 +221,82 @@
   @media (max-width: 390px) {
     .brand { gap: 5px; }
     .type { width: 64px; }
-    .home { padding-inline: 9px; font-size: .86rem; gap: 4px; }
   }
   @media (max-width: 370px) {
     .brand .ic { display: none; }
     .bar, nav { gap: 3px; }
     .type { width: clamp(54px, 100vw - 266px, 74px); }
-    .jump .ic { display: none; }
     .platforms a { font-size: .86rem; }
     .platforms .ic { display: none; }
     .mockup { right: 0; }
-    .intro .jump { font-size: .85rem; }
-    .poster { min-height: 142px; }
+      .poster { min-height: 142px; }
     .action { font-size: .89rem; }
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+  html { scroll-behavior: smooth; } body { overflow-x: clip; }
+  .platforms { position: relative; }
+  .platforms::before { content: ""; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 16px)/3); border-radius: 26px; background: var(--ink); transform: translateX(calc(var(--n,0)*(100% + 4px))); transition: transform .55s cubic-bezier(.3,1.2,.4,1); }
+  .platforms a { position: relative; flex: 1 1 0; transition: color .3s; }
+  .platforms a[aria-current], .platforms a[aria-current]:hover { background: none; color: var(--paper); }
+  .steps li::before { transition: background .3s, color .3s; }
+  @media (hover:hover) { .steps li:hover::before { background: var(--ink); color: var(--paper); } .poster, .action { transition: translate .4s cubic-bezier(.2,.8,.2,1), opacity .2s; } .poster:hover { translate: 0 -5px; } }
+  .done { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin: 8px 0 34px; padding: 24px 28px; border-radius: 21px; color: #0c0c0c; background: linear-gradient(112deg,#d6d6d6,#fafafa 36%,#e4e4e4 69%,#aaa); }
+  .done p { margin-top: 4px; color: #383838; }
+  .done a { display: inline-flex; align-items: center; justify-content: center; gap: 9px; flex: none; min-height: 48px; padding: 0 20px; border-radius: 12px; background: #101010; color: #fff; font-weight: 600; }
+  .done a .ic { width: 18px; height: 18px; transition: transform .35s; } .done a:hover .ic { transform: translateX(-4px); }
+  body > footer { padding-bottom: 84px; }
+  #main { min-height: 100svh; }
+  @media (max-width: 720px) { .done { display: grid; padding: 20px; gap: 16px; } }
+
+
+  .topic { display: block; border: 0; padding-block: 10px 30px; }
+  .topic > h2 { font-size: clamp(1.6rem,3vw,2.2rem); margin-bottom: 20px; }
+  .intro { padding-bottom: 18px; }
+  .chapters { display: flex; justify-content: center; gap: clamp(18px,4vw,40px); margin-bottom: 30px; border-bottom: 1px solid var(--line); }
+  .chapters button { position: relative; min-height: 50px; font-weight: 600; color: var(--muted); cursor: pointer; transition: color .3s; }
+  .chapters button::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; border-radius: 3px; background: var(--ink); transform: scaleX(0); transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+  .chapters [aria-pressed="true"] { color: var(--ink); } .chapters [aria-pressed="true"]::after { transform: none; }
+  .book { overflow: clip; overflow-clip-margin: 30px; }
+  .wiz { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,400px); gap: 28px 64px; align-items: center; }
+  .wiz .demo { grid-column: 2; grid-row: 1; background: radial-gradient(circle at 50% 45%,#2a2a2a,#121212 72%); box-shadow: inset 0 0 0 1px #ffffff1c; height: 500px; --z: .565; }
+  .side, .below > * { grid-area: auto !important; }
+  .js .topic > h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .js .intro { padding: 14px 0 12px; } .js .intro h1 { font-size: clamp(1.9rem,3.6vw,2.9rem); } .js .platforms { margin-top: 20px; }
+  .note { margin: 0 0 18px !important; }
+  .side { grid-column: 1 !important; grid-row: 1 !important; display: flex; flex-direction: column; gap: 26px; }
+  .segs { display: flex; gap: 7px; }
+  .segs button { flex: 1; height: 32px; cursor: pointer; } .segs i { display: block; height: 4px; border-radius: 4px; background: var(--line); overflow: hidden; }
+  .segs i::after { content: ""; display: block; height: 100%; background: var(--ink); transform: scaleX(0); transform-origin: 0 0; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+  .segs .full i::after { transform: none; }
+  .count { color: var(--muted); font-weight: 500; margin-bottom: -18px; }
+  .lists { overflow-x: clip; }
+  .side ol { display: grid; } .side .way { align-self: start; margin: 0 0 4px; }
+  .side li { grid-area: 1/1; padding: 0; margin: 0 !important; visibility: hidden; opacity: 0; transform: translateX(70px); transition: opacity .4s, transform .55s cubic-bezier(.3,.85,.2,1), visibility .4s; }
+  .side li::before { display: none; }
+  .side li.past { transform: translateX(-70px); } .side li.cur { visibility: visible; opacity: 1; transform: none; }
+  .side li h3 { font-size: clamp(1.5rem,3vw,2.15rem); letter-spacing: -.045em; line-height: 1.12; }
+  .side li p { font-size: 1.06rem; margin-top: 12px; }
+  .go { display: flex; gap: 10px; }
+  .go button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 52px; padding: 0 24px; border-radius: 14px; font-weight: 600; cursor: pointer; background: var(--ink); color: var(--paper); transition: opacity .25s; }
+  .go button:first-child { background: var(--tray); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); } .go button:disabled { opacity: .35; cursor: default; }
+  .go .ic { width: 18px; height: 18px; transition: transform .3s; } .go button:last-child:hover .ic { transform: translateX(4px); }
+  .below { display: grid; grid-template-columns: minmax(0,1fr) 400px; gap: 10px 64px; align-items: start; margin-top: 40px; }
+  .below .poster { min-height: 190px; } .topic .way { margin-bottom: 26px; }
+  /* Переход по якорю показывает страницу с самого верха, вместе с выбором устройства. */
+  .js .topic { scroll-margin-top: 100vh; }
+  @media (max-width: 960px) { .wiz { grid-template-columns: minmax(0,1fr) minmax(0,340px); gap: 28px; } .below { grid-template-columns: minmax(0,1fr) 340px; gap: 28px; } .wiz .demo { --z: .53; height: 470px; } }
+  @media (max-width: 760px) {
+    .chapters { margin-bottom: 20px; } .topic > h2 { margin-bottom: 14px; } .topic .way { display: grid; margin-bottom: 16px; }
+    .wiz { display: flex; flex-direction: column; align-items: stretch; gap: 12px; } .side { display: contents; }
+    .wiz .demo { height: 256px; --z: .66; --h: 388px; order: 1; } .wiz .pan { min-height: 0; padding: 17px 20px; } .wiz .pt { padding-bottom: 12px; margin-bottom: 12px; } .wiz .ppow { padding: 6px 0 10px; } .wiz .ppow span { width: 80px; height: 80px; }
+    .topic .way { margin: 0; } .segs { order: 2; margin-bottom: -10px; } .go { order: 3; } .count { order: 4; margin: 10px 0 -6px; } .lists { order: 5; }
+    .side li p { font-size: 1rem; margin-top: 8px; } .go button { flex: 1; padding: 0 12px; } .go button:first-child { flex: 0 1 36%; }
+    .chapters { gap: clamp(8px,4vw,24px); font-size: clamp(.84rem,4vw,1rem); } .below { grid-template-columns: minmax(0,1fr); margin-top: 24px; }
+  }
 </style>
 <link rel="stylesheet" href="../footer.css?v=3">
+<link rel="stylesheet" href="../steps.css?v=1">
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -345,6 +373,7 @@
       <path d="M91 79v28m-10-10 10 10 10-10" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
     </symbol>
   </svg>
+  <nav class="switch" aria-label="Страницы"><a href="../"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8M5.5 9.5V20h13V9.5M10 20v-6h4v6"/></svg>Главная</a><a href="#top" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9.500 4.300 6.500 4 3 4v14.500c3.500 0 6.500.3 9 2 2.500-1.700 5.500-2 9-2V4c-3.500 0-6.500.3-9 2Zm0 0v14.500"/></svg>Инструкция</a></nav>
   <a class="skip" href="#main">Перейти к инструкции</a>
   <header id="top">
     <div class="wrap bar">
@@ -353,9 +382,6 @@
         <svg class="type" viewBox="0 0 506 96" aria-hidden="true"><use href="#wordmark"/></svg>
       </a>
       <nav aria-label="Быстрые ссылки">
-        <a class="home" href="../">
-          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg>На главную
-        </a>
         <a class="help" href="https://lk.xama.life/support" target="_blank" rel="noopener" aria-label="Поддержка">
           <svg class="ic" aria-hidden="true"><use href="#support"/></svg><span>Поддержка</span>
         </a>
@@ -377,24 +403,17 @@
       </div>
       <div data-device="ios">
         <p>Happ из российского App Store больше не обновляется. Установите глобальную версию и перенесите подписку XAMA.</p>
-        <a class="jump" href="#transfer">Уже установили? Перенести подписку
-          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>
-        </a>
       </div>
       <div data-device="android">
         <p>Для Android скачайте файл Happ.apk с FilesHub. Если приложение уже установлено, проверьте, есть ли в нём подписка XAMA.</p>
-        <a class="jump" href="#connect">Как подключить подписку
-          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>
-        </a>
       </div>
       <div data-device="windows">
         <p>Откройте эту страницу на компьютере, где будете пользоваться Happ. Скачайте установщик, затем добавьте подписку из кабинета XAMA.</p>
-        <a class="jump" href="#connect">Happ уже установлен? Подключиться
-          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>
-        </a>
       </div>
     </div>
 
+    <div class="chapters" role="group" aria-label="Раздел инструкции"></div>
+    <div class="book">
     <section class="topic" data-device="ios" id="ios" aria-labelledby="ios-title">
       <h2 id="ios-title">Установка на iPhone и iPad</h2>
       <div class="media">
@@ -556,7 +575,8 @@
     </section>
 
     <section class="topic connect" id="connect" aria-labelledby="connect-title">
-      <h2 id="connect-title">Подключение через кабинет</h2>
+      <h2 id="connect-title">Подключение подписки</h2>
+      <div class="way" role="group" aria-label="Способ подключения"><button type="button" aria-pressed="true">Кнопкой</button><button type="button" aria-pressed="false">Ссылкой</button></div>
       <div class="account">
         <h3>Открыть кабинет XAMA</h3>
         <p>Войдите тем же способом, что и при оформлении подписки.</p>
@@ -565,45 +585,22 @@
         <a class="bot-help" href="https://t.me/XAMAsupport" target="_blank" rel="noopener noreferrer">Бот не отвечает? <span>Написать оператору<svg class="ic" aria-hidden="true"><use href="#external-arrow"/></svg></span></a>
       </div>
       <div class="steps">
-        <ol>
-          <li>
-            <h3>Откройте «Подписку»</h3>
-            <p>В кабинете перейдите на страницу «Подписка» и нажмите <strong>«Подключить устройство»</strong>.</p>
-            <div class="cabinet" role="img" aria-label="Страница «Подписка» в кабинете: кнопка «Подключить устройство», под ней строка со ссылкой">
-              <b>Подписка</b>
-              <div class="cab-go hit"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="13" height="11" rx="2"/><path d="M6 19h6"/><rect x="15" y="9" width="6" height="11" rx="1.5"/></svg><span>Подключить устройство<small>0 из 1 подключено</small></span></div>
-              <div class="cab-link"><span>https://…/ваша-ссылка</span><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3.5" width="12.5" height="12.5" rx="1.5"/><path d="M8 8H3.5v12.5H16V16"/></svg></i></div>
-            </div>
-          </li>
-          <li>
-            <h3>Добавьте подписку в Happ</h3>
-            <p>На странице «Установка» выберите своё устройство и <strong>Happ</strong>. Нажмите <strong>«Добавить подписку»</strong> и подтвердите переход в приложение. Дождитесь появления списка серверов.</p>
-            <div class="cabinet" role="img" aria-label="Страница «Установка» в кабинете: выбор устройства, приложения INCY и Happ, кнопка «Добавить подписку»">
-              <b>Установка</b>
-              <div class="cab-select">Ваше устройство<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></div>
-              <div class="cab-apps"><span>INCY</span><span class="hit">Happ<img src="../icons/happ.webp" alt=""></span></div>
-              <div class="cab-add"><b>Добавление подписки</b><small>Нажмите кнопку ниже, чтобы добавить подписку</small><span class="hit"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Добавить подписку</span></div>
-            </div>
-          </li>
-          <li>
-            <h3>Включите подключение</h3>
-            <p>Нажмите «Авто-выбор», затем кнопку подключения. При первом запуске подтвердите системный запрос на создание подключения.</p>
-          </li>
+        <ol data-way="0" data-demo="sub,app,add,power">
+          <li><h3>Откройте «Подписку»</h3><p>Войдите в кабинет тем же способом, что и при покупке. На странице «Подписка» нажмите <strong>«Подключить устройство»</strong>.</p></li>
+          <li><h3>Выберите устройство и Happ</h3><p>На странице «Установка» сверху укажите своё устройство, ниже нажмите <strong>Happ</strong>. Если приложения ещё нет, установите его кнопками в блоке «Установка приложения».</p></li>
+          <li><h3>Добавьте подписку</h3><p>В блоке «Добавление подписки» нажмите <strong>«Добавить подписку»</strong> и подтвердите переход в Happ. Дождитесь списка серверов.</p><p>Happ не открылся? Переключитесь на способ «Ссылкой».</p></li>
+          <li><h3>Включите подключение</h3><p>Нажмите <strong>«Авто-выбор»</strong>, затем кнопку подключения. При первом запуске подтвердите системный запрос на создание подключения.</p></li>
         </ol>
-        <h3 class="by-link">Если кнопка не сработала, добавьте по ссылке</h3>
-        <ol>
-          <li>
-            <p>На странице «Подписка» нажмите значок копирования справа от ссылки. Не отправляйте её другим людям: она даёт доступ к вашей подписке.</p>
-            <div class="cabinet" role="img" aria-label="Строка со ссылкой на подписку и кнопка копирования справа">
-              <div class="cab-link"><span>https://…/ваша-ссылка</span><i class="hit"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3.5" width="12.5" height="12.5" rx="1.5"/><path d="M8 8H3.5v12.5H16V16"/></svg></i></div>
-            </div>
-          </li>
-          <li><p>В Happ нажмите <strong>«+»</strong> и выберите <strong>«Вставить из буфера обмена»</strong>.</p></li>
-          <li><p>Нажмите «Авто-выбор», затем кнопку подключения.</p></li>
+        <ol data-way="1" data-demo="copy,paste,power">
+          <li><h3>Скопируйте ссылку</h3><p>На странице «Подписка» под кнопкой «Подключить устройство» есть строка со ссылкой. Нажмите <strong>значок копирования</strong> справа.</p><p>Не отправляйте ссылку другим людям. Она даёт доступ к вашей подписке.</p></li>
+          <li><h3>Вставьте её в Happ</h3><p>Откройте Happ, нажмите <strong>«+»</strong> и выберите <strong>«Вставить из буфера обмена»</strong>. Если телефон спросит разрешение на вставку, подтвердите.</p></li>
+          <li><h3>Включите подключение</h3><p>Нажмите <strong>«Авто-выбор»</strong>, затем кнопку подключения. При первом запуске подтвердите системный запрос на создание подключения.</p></li>
         </ol>
         <p>Если в кабинете нет вашей подписки или Happ не открывается, <a href="https://lk.xama.life/support" target="_blank" rel="noopener">напишите в поддержку</a>.</p>
       </div>
     </section>
+    </div>
+    <div class="done" hidden><div><h2>Всё настроили?</h2><p>На главной можно открыть кабинет и скачать другие приложения.</p></div><a href="../"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Вернуться на главную</a></div>
   </main>
 
   <dialog id="player" aria-labelledby="video-title">
@@ -655,27 +652,6 @@
       try { localStorage.setItem('xama-theme', root.dataset.theme); } catch {}
     });
 
-    const platforms = Array.from(document.querySelectorAll('.platforms a'));
-    const sections = document.querySelectorAll('[data-device]');
-    const detectedDevice = /Windows NT/i.test(navigator.userAgent) ? 'windows'
-      : /Android/i.test(navigator.userAgent) ? 'android' : 'ios';
-    let device = detectedDevice;
-
-    function showGuide() {
-      const hash = location.hash;
-      if (!hash) device = detectedDevice;
-      if (hash === '#transfer') device = 'ios';
-      if (platforms.some(link => link.hash === hash)) device = hash.slice(1);
-      sections.forEach(section => { section.hidden = section.dataset.device !== device; });
-      platforms.forEach(link => {
-        if (link.hash === '#' + device) link.setAttribute('aria-current', 'page');
-        else link.removeAttribute('aria-current');
-      });
-      if (hash === '#transfer' || hash === '#connect') byId(hash.slice(1)).scrollIntoView();
-    }
-    showGuide();
-    window.addEventListener('hashchange', showGuide);
-
     const player = byId('player');
     const video = player.querySelector('video');
     if (typeof player.showModal === 'function') {
@@ -707,6 +683,85 @@
         video.load();
       });
     }
+  </script>
+  <script src="../steps.js?v=1"></script>
+  <script>
+    (() => {
+      const pill = document.querySelector('.platforms'), platforms = [...pill.children], chapters = document.querySelector('.chapters'), book = document.querySelector('.book'), done = document.querySelector('.done');
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const plan = { ios: [['ios', 'Установка'], ['transfer', 'Перенос'], ['connect', 'Подключение']], android: [['android', 'Установка'], ['connect', 'Подключение']], windows: [['windows', 'Установка'], ['connect', 'Подключение']] };
+      const order = ['ios', 'android', 'windows'], arrow = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>';
+      const detected = /Windows NT/i.test(navigator.userAgent) ? 'windows' : /Android/i.test(navigator.userAgent) ? 'android' : 'ios';
+      let device = detected, chapter = '', way = 0;
+      const wiz = {};
+
+      // Каждый раздел превращается в шаги. Без скрипта остаётся обычный список.
+      document.querySelectorAll('.topic').forEach(topic => {
+        const id = topic.id, steps = topic.querySelector('.steps'), lists = [...steps.querySelectorAll(':scope > ol')];
+        const box = document.createElement('div'), below = document.createElement('div');
+        if (id !== 'connect') { const p = [...document.querySelectorAll('.intro [data-device]')].find(n => n.dataset.device === topic.dataset.device)?.firstElementChild; if (p && id !== 'transfer') { p.className = 'note'; steps.prepend(p); } }
+        box.className = 'wiz'; below.className = 'below';
+        box.innerHTML = '<div class="demo" aria-hidden="true"></div><div class="side steps"><div class="segs"></div><div class="count" aria-live="polite"></div><div class="lists"></div><div class="go"><button type="button">Назад</button><button type="button"></button></div></div>';
+        box.querySelector('.lists').append(...lists);
+        steps.before(box); below.append(steps); const aside = topic.querySelector('.media, .account'); if (aside) below.append(aside); topic.append(below);
+        const sw = topic.querySelector('.way'); if (sw) box.querySelector('.side').prepend(sw);
+        const [prev, next] = box.querySelectorAll('.go button'), segs = box.querySelector('.segs'), stage = box.querySelector('.demo');
+        const api = wiz[id] = { i: 0, show(i, dir = i < api.i ? -1 : 1) {
+          const list = lists[lists.length > 1 ? way : 0], items = [...list.children], names = list.dataset.demo?.split(',') || items.map((_, n) => id + (n + 1));
+          api.i = i; lists.forEach(l => { l.hidden = l !== list; });
+          items.forEach((li, n) => { li.className = n === i ? 'cur' : n < i ? 'past' : ''; });
+          if (segs.children.length !== items.length) segs.innerHTML = items.map((_, n) => `<button type="button" aria-label="Шаг ${n + 1}"><i></i></button>`).join('');
+          [...segs.children].forEach((b, n) => b.classList.toggle('full', n <= i));
+          box.querySelector('.count').textContent = `Шаг ${i + 1} из ${items.length}`;
+          prev.disabled = !i; const end = i === items.length - 1;
+          next.innerHTML = (end ? (id === 'connect' || id === 'transfer' ? 'Готово' : 'К подключению') : 'Дальше') + arrow;
+          demo(stage, names[i], dir, device);
+          api.step = d => { if (d < 0 ? i : !end) return api.show(i + d); if (d > 0) id === 'connect' || id === 'transfer' ? finish() : visit('connect'); };
+        } };
+        prev.onclick = () => api.step(-1); next.onclick = () => api.step(1);
+        segs.onclick = event => { const b = event.target.closest('button'); if (b) api.show([...segs.children].indexOf(b)); };
+        let x, y; box.addEventListener('touchstart', e => { x = e.touches[0].clientX; y = e.touches[0].clientY; }, { passive: true });
+        box.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - x, dy = e.changedTouches[0].clientY - y; if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.6) { const end = api.i === segs.children.length - 1; if (dx > 0 || !end) api.step(dx < 0 ? 1 : -1); } }, { passive: true });
+        const ways = [...topic.querySelectorAll('.way button')];
+        ways.forEach((b, n) => b.onclick = () => { if (way === n) return; way = n; ways.forEach((c, m) => c.setAttribute('aria-pressed', m === n)); api.show(0, n ? 1 : -1); });
+      });
+      function finish() { done.hidden = false; done.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' }); if (!calm) done.animate([{ transform: 'scale(.94)', opacity: 0 }, {}], { duration: 600, easing: 'cubic-bezier(.2,.8,.2,1)' }); }
+
+      let turn = 0;
+      async function open(dev, id, quiet) {
+        if (dev === device && id === chapter) return;
+        const from = plan[device].findIndex(c => c[0] === chapter), to = plan[dev].findIndex(c => c[0] === id), my = ++turn;
+        const dir = dev !== device ? Math.sign(order.indexOf(dev) - order.indexOf(device)) : to < from ? -1 : 1, first = !chapter;
+        device = dev; chapter = id; done.hidden = true;
+        platforms.forEach(a => a.hash === '#' + dev ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+        pill.style.setProperty('--n', order.indexOf(dev));
+        chapters.innerHTML = plan[dev].map(([c, n]) => `<button type="button" data-c="${c}" aria-pressed="${c === id}">${n}</button>`).join('');
+        if (!first && !calm) await book.animate([{}, { transform: `translateX(${-dir * 90}px)`, opacity: 0 }], { duration: 170, easing: 'ease-in', fill: 'forwards' }).finished;
+        if (my !== turn) return;
+        document.querySelectorAll('.topic').forEach(t => { t.hidden = t.id !== id; });
+        document.querySelectorAll('.intro [data-device]').forEach(t => { t.hidden = t.dataset.device !== dev; });
+        wiz[id].show(0, 1); book.getAnimations().forEach(a => a.cancel());
+        if (!first && !calm) book.animate([{ transform: `translateX(${dir * 130}px)`, opacity: 0 }, {}], { duration: 480, easing: 'cubic-bezier(.3,.85,.2,1)' });
+        if (!first && !quiet && chapters.getBoundingClientRect().top < 0) scrollTo({ top: scrollY + chapters.getBoundingClientRect().top - 12, behavior: calm ? 'auto' : 'smooth' });
+      }
+      chapters.onclick = event => { const b = event.target.closest('button'); if (b) visit(b.dataset.c); };
+      function route(quiet) {
+        const id = location.hash.slice(1);
+        if (plan[id]) open(id, id, quiet);
+        else if (id === 'transfer') open('ios', id, quiet);
+        else if (id === 'connect') open(device, id, quiet);
+        else if (!id || !chapter) open(detected, detected, quiet);
+      }
+      // Адрес меняется вместе с разделом, поэтому ссылкой можно поделиться, а «Назад» возвращает предыдущий.
+      function visit(id) { if (location.hash !== '#' + id) history.pushState(null, '', '#' + id); route(); }
+      route(true);
+      addEventListener('hashchange', () => route());
+      document.addEventListener('click', event => {
+        const link = event.target.closest('a[href^="#"]');
+        if (!link || event.button || event.metaKey || event.ctrlKey || event.shiftKey || !/^#(ios|android|windows|transfer|connect)$/.test(link.hash)) return;
+        event.preventDefault(); visit(link.hash.slice(1));
+      });
+    })();
   </script>
 </body>
 </html>
