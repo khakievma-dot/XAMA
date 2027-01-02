@@ -1,35 +1,32 @@
 /* Общее для главной и /happ/: переход между страницами, переключатели и экраны для шагов.
    После правки обновите версию в ссылках на обеих страницах. */
 
-/* Шапка одинаковая на обеих страницах. Отличается только ссылка .hop: она ведёт на вторую страницу, стрелка показывает, куда сдвинется экран. */
+/* Шапка одинаковая на обеих страницах. Отличается только ссылка .hop: она ведёт на вторую страницу.
+   На широком экране ссылки подписаны, на телефоне остаются круглые значки. */
 .bar, .brand, .bar nav, .bar nav a { display: flex; align-items: center; }
 .bar { justify-content: space-between; gap: 12px; min-height: 76px; }
 .brand { gap: 10px; }
 .brand .ic { width: 30px; height: 30px; }
 .type { width: 91px; height: 19px; }
-.bar nav { gap: 8px; font-weight: 500; font-size: .94rem; line-height: 1; color: var(--muted); }
-.bar nav a { white-space: nowrap; transition: color .2s, background .2s; }
-.to-apps { min-height: 44px; margin-right: 16px; }
-.to-apps:hover { color: var(--ink); }
-.hop, #theme-toggle { height: 38px; border-radius: 38px; background: var(--tray); color: var(--ink); transition: background .2s; }
-.hop { gap: 7px; padding: 0 15px; }
-.hop .ic { width: 16px; height: 16px; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
-#theme-toggle { display: grid; place-items: center; width: 38px; }
-#theme-toggle .ic { width: 18px; height: 18px; }
-@media (hover:hover) {
-  .hop:hover, #theme-toggle:hover { background: var(--hover); }
-  .hop:hover .ic:last-child { transform: translateX(3px); }
-  .hop:hover .ic:first-child { transform: translateX(-3px); }
-}
+.bar nav { gap: 28px; font-weight: 500; font-size: .94rem; line-height: 1; color: var(--muted); }
+.bar nav a { min-height: 44px; white-space: nowrap; transition: color .2s, background .2s; }
+.bar nav a .ic { display: none; }
+#theme-toggle { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--tray); color: var(--ink); transition: background .2s; }
+.bar nav .ic { width: 18px; height: 18px; }
+@media (hover:hover) { .bar nav a:hover { color: var(--ink); } #theme-toggle:hover { background: var(--hover); } }
 @media (max-width: 720px) {
   .wrap { max-width: 500px; }
   .bar { min-height: 60px; }
   .brand { gap: 8px; }
   .brand .ic { width: 25px; height: 25px; }
   .type { width: 74px; }
-  .to-apps { display: none !important; }
+  .bar nav { gap: 8px; }
+  .bar nav a { justify-content: center; width: 40px; min-height: 40px; border-radius: 50%; background: var(--tray); color: var(--ink); }
+  .bar nav a:active { background: var(--hover); }
+  .bar nav a .ic { display: block; }
+  .bar nav a span { display: none; }
 }
-@media (max-width: 350px) { .bar { gap: 8px; } .type { width: 66px; } .hop { gap: 5px; padding: 0 11px; } .bar nav { gap: 6px; } }
+@media (max-width: 350px) { .bar { gap: 8px; } .brand { gap: 6px; } .type { width: 64px; } .bar nav { gap: 5px; } }
 
 /* Переход между страницами: инструкция приезжает справа, главная возвращается слева.
    Включается правилом @view-transition в начале стилей каждой страницы. */
