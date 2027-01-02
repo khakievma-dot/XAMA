@@ -269,7 +269,12 @@
   .segs button { flex: 1; height: 32px; cursor: pointer; } .segs i { display: block; height: 4px; border-radius: 4px; background: var(--line); overflow: hidden; }
   .segs i::after { content: ""; display: block; height: 100%; background: var(--ink); transform: scaleX(0); transform-origin: 0 0; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
   .segs .full i::after { transform: none; }
-  .count { color: var(--muted); font-weight: 500; margin-bottom: -18px; }
+  .now { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; margin-bottom: -14px; }
+  .count { color: var(--muted); font-weight: 500; white-space: nowrap; }
+  .watch { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 17px 0 14px; border-radius: 99px; background: var(--tray); box-shadow: inset 0 0 0 1px var(--line); font-weight: 600; font-size: .95rem; white-space: nowrap; cursor: pointer; }
+  .watch[hidden] { display: none; } .watch:hover { background: var(--hover); }
+  .watch svg { width: 15px; height: 15px; fill: currentColor; } .watch small { color: var(--muted); font-size: .86rem; font-weight: 500; }
+  html:not(.js) .steps li[data-first] { padding-left: 0; counter-increment: none; } html:not(.js) .steps li[data-first]::before { display: none; }
   .lists { overflow-x: clip; }
   .side ol { display: grid; } .side .way { align-self: start; margin: 0 0 4px; }
   .side li { grid-area: 1/1; padding: 0; margin: 0 !important; visibility: hidden; opacity: 0; transform: translateX(70px); transition: opacity .4s, transform .55s cubic-bezier(.3,.85,.2,1), visibility .4s; }
@@ -287,16 +292,20 @@
   .js .topic { scroll-margin-top: 100vh; }
   @media (max-width: 960px) { .wiz { grid-template-columns: minmax(0,1fr) minmax(0,340px); gap: 28px; } .below { grid-template-columns: minmax(0,1fr) 340px; gap: 28px; } .wiz .demo { --z: .53; height: 470px; } }
   @media (max-width: 760px) {
-    .chapters { margin-bottom: 20px; } .topic > h2 { margin-bottom: 14px; } .topic .way { display: grid; margin-bottom: 16px; }
+    .chapters { margin-bottom: 10px; } .topic > h2 { margin-bottom: 14px; } .topic .way { display: grid; margin-bottom: 16px; }
     .wiz { display: flex; flex-direction: column; align-items: stretch; gap: 12px; } .side { display: contents; }
-    .wiz .demo { height: 256px; --z: .66; --h: 388px; order: 1; } .wiz .pan { min-height: 0; padding: 17px 20px; } .wiz .pt { padding-bottom: 12px; margin-bottom: 12px; } .wiz .ppow { padding: 6px 0 10px; } .wiz .ppow span { width: 80px; height: 80px; }
-    .topic .way { margin: 0; } .segs { order: 2; margin-bottom: -10px; } .go { order: 3; } .count { order: 4; margin: 10px 0 -6px; } .lists { order: 5; }
+    .wiz .demo { height: 232px; --z: .66; --h: 352px; order: 1; } .wiz .pan { min-height: 0; padding: 17px 20px; } .wiz .pt { padding-bottom: 12px; margin-bottom: 12px; } .wiz .ppow { padding: 6px 0 10px; } .wiz .ppow span { width: 80px; height: 80px; }
+    .topic .way { margin: 0; } .segs { order: 2; margin-bottom: -10px; } .go { order: 3; } .now { margin: 0; } .lists { order: 4; margin-top: 8px; }
+    /* На невысоких телефонах кнопки шага должны помещаться над нижним переключателем. */
+    .js .intro { padding: 4px 0 2px; } .js .intro h1 { font-size: 1.6rem; } .js .platforms { margin-top: 12px; } .topic { padding-top: 0; } .wiz { gap: 8px !important; }
+    .watch { font-size: clamp(.84rem,3.9vw,.95rem); padding: 0 13px 0 11px; gap: 7px; } .go button { font-size: clamp(.9rem,4.1vw,1rem); white-space: nowrap; }
+    .lead .demo, .lead li:not(.cur) { display: none; } .lead .lists { order: 1; margin: 4px 0 8px; }
     .side li p { font-size: 1rem; margin-top: 8px; } .go button { flex: 1; padding: 0 12px; } .go button:first-child { flex: 0 1 36%; }
     .chapters { gap: clamp(8px,4vw,24px); font-size: clamp(.84rem,4vw,1rem); } .below { grid-template-columns: minmax(0,1fr); margin-top: 24px; }
   }
 </style>
 <link rel="stylesheet" href="../footer.css?v=3">
-<link rel="stylesheet" href="../steps.css?v=1">
+<link rel="stylesheet" href="../steps.css?v=2">
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -401,12 +410,6 @@
         <a href="#android"><svg class="ic" aria-hidden="true"><use href="#android-icon"/></svg>Android</a>
         <a href="#windows"><svg class="ic" aria-hidden="true"><use href="#win"/></svg>Windows</a>
       </div>
-      <div data-device="ios">
-        <p>Happ из российского App Store больше не обновляется. Установите глобальную версию и перенесите подписку XAMA.</p>
-      </div>
-      <div data-device="android">
-        <p>Для Android скачайте файл Happ.apk с FilesHub. Если приложение уже установлено, проверьте, есть ли в нём подписка XAMA.</p>
-      </div>
       <div data-device="windows">
         <p>Откройте эту страницу на компьютере, где будете пользоваться Happ. Скачайте установщик, затем добавьте подписку из кабинета XAMA.</p>
       </div>
@@ -426,6 +429,11 @@
       </div>
       <div class="steps">
         <ol>
+          <li data-first>
+            <h3>Happ удалён из российского App Store</h3>
+            <p>Сначала смените регион App Store, затем скачайте глобальную версию Happ.</p>
+            <p><strong>Уже скачали Happ из российского App Store?</strong> Он больше не обновится. Установите глобальную версию, перенесите подписку и удалите старый Happ.</p>
+          </li>
           <li>
             <h3>Проверьте регион App Store</h3>
             <p>Нажмите на фото профиля в App Store, затем на своё имя. Подтвердите вход, если потребуется. Откройте «Страна/регион».</p>
@@ -438,7 +446,8 @@
           </li>
           <li>
             <h3>Установите глобальную версию Happ</h3>
-            <p>Снова откройте App Store по кнопке ниже. Нажмите «Загрузить» или «Открыть». <strong>Старое приложение пока не удаляйте.</strong></p>
+            <p>Снова откройте App Store по кнопке ниже. Нажмите «Загрузить» или «Открыть». </p>
+            <p>На iPhone уже был Happ? Пока не удаляйте его: сначала <a href="#transfer">перенесите подписку</a>.</p>
             <a class="action" href="https://apps.apple.com/app/happ-proxy-utility/id6504287215" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#apple"/></svg>Happ в App Store</a>
           </li>
         </ol>
@@ -476,8 +485,8 @@
             <p>Нажмите «+» вверху справа и выберите «Вставить из буфера обмена» (Paste from Clipboard). Если iPhone запросит разрешение на вставку, подтвердите её.</p>
           </li>
           <li>
-            <h3>Проверьте подключение</h3>
-            <p>Отключитесь в старом приложении. В новом выберите «Авто-выбор» и нажмите кнопку подключения. Удалять прежнюю версию можно, когда убедитесь, что всё работает.</p>
+            <h3>Проверьте и удалите старый Happ</h3>
+            <p>Отключитесь в старом приложении. В новом выберите «Авто-выбор» и нажмите кнопку подключения. Когда убедитесь, что всё работает, удалите прежнюю версию: обновлений она не получит.</p>
           </li>
         </ol>
         <p>Старое приложение уже удалено или нет ссылки? <a href="#connect">Подключитесь через кабинет XAMA</a>.</p>
@@ -496,6 +505,11 @@
       </div>
       <div class="steps">
         <ol>
+          <li data-first>
+            <h3>Happ удалён из Google Play</h3>
+            <p>Даже если он уже установлен, обновления не приходят. Скачайте файл <strong>Happ.apk</strong> и установите его вручную.</p>
+            <p><strong>Happ уже на телефоне?</strong> Установите файл поверх него, затем проверьте, что подписка XAMA осталась в списке.</p>
+          </li>
           <li>
             <h3>Скачайте Happ.apk</h3>
             <p>На FilesHub откройте вкладку <strong>Stable</strong>. В последнем выпуске найдите строку «Android (universal)» и нажмите на файл <strong>Happ.apk</strong>.</p>
@@ -587,7 +601,7 @@
       <div class="steps">
         <ol data-way="0" data-demo="sub,app,add,power">
           <li><h3>Откройте «Подписку»</h3><p>Войдите в кабинет тем же способом, что и при покупке. На странице «Подписка» нажмите <strong>«Подключить устройство»</strong>.</p></li>
-          <li><h3>Выберите устройство и Happ</h3><p>На странице «Установка» сверху укажите своё устройство, ниже нажмите <strong>Happ</strong>. Если приложения ещё нет, установите его кнопками в блоке «Установка приложения».</p></li>
+          <li><h3>Выберите устройство и Happ</h3><p>На странице «Установка» сверху укажите своё устройство, ниже нажмите <strong>Happ</strong>. Если приложения ещё нет, сначала пройдите раздел «Установка» этой инструкции.</p></li>
           <li><h3>Добавьте подписку</h3><p>В блоке «Добавление подписки» нажмите <strong>«Добавить подписку»</strong> и подтвердите переход в Happ. Дождитесь списка серверов.</p><p>Happ не открылся? Переключитесь на способ «Ссылкой».</p></li>
           <li><h3>Включите подключение</h3><p>Нажмите <strong>«Авто-выбор»</strong>, затем кнопку подключения. При первом запуске подтвердите системный запрос на создание подключения.</p></li>
         </ol>
@@ -684,7 +698,7 @@
       });
     }
   </script>
-  <script src="../steps.js?v=1"></script>
+  <script src="../steps.js?v=2"></script>
   <script>
     (() => {
       const pill = document.querySelector('.platforms'), platforms = [...pill.children], chapters = document.querySelector('.chapters'), book = document.querySelector('.book'), done = document.querySelector('.done');
@@ -701,20 +715,26 @@
         const box = document.createElement('div'), below = document.createElement('div');
         if (id !== 'connect') { const p = [...document.querySelectorAll('.intro [data-device]')].find(n => n.dataset.device === topic.dataset.device)?.firstElementChild; if (p && id !== 'transfer') { p.className = 'note'; steps.prepend(p); } }
         box.className = 'wiz'; below.className = 'below';
-        box.innerHTML = '<div class="demo" aria-hidden="true"></div><div class="side steps"><div class="segs"></div><div class="count" aria-live="polite"></div><div class="lists"></div><div class="go"><button type="button">Назад</button><button type="button"></button></div></div>';
+        box.innerHTML = '<div class="demo" aria-hidden="true"></div><div class="side steps"><div class="now"><span class="count" aria-live="polite"></span><button class="watch" type="button"></button></div><div class="segs"></div><div class="lists"></div><div class="go"><button type="button">Назад</button><button type="button"></button></div></div>';
         box.querySelector('.lists').append(...lists);
         steps.before(box); below.append(steps); const aside = topic.querySelector('.media, .account'); if (aside) below.append(aside); topic.append(below);
         const sw = topic.querySelector('.way'); if (sw) box.querySelector('.side').prepend(sw);
         const [prev, next] = box.querySelectorAll('.go button'), segs = box.querySelector('.segs'), stage = box.querySelector('.demo');
         const api = wiz[id] = { i: 0, show(i, dir = i < api.i ? -1 : 1) {
-          const list = lists[lists.length > 1 ? way : 0], items = [...list.children], names = list.dataset.demo?.split(',') || items.map((_, n) => id + (n + 1));
+          const list = lists[lists.length > 1 ? way : 0], items = [...list.children], lead = 'first' in items[0].dataset ? 1 : 0, names = list.dataset.demo?.split(',') || items.map((_, n) => id + (n + 1 - lead));
           api.i = i; lists.forEach(l => { l.hidden = l !== list; });
           items.forEach((li, n) => { li.className = n === i ? 'cur' : n < i ? 'past' : ''; });
-          if (segs.children.length !== items.length) segs.innerHTML = items.map((_, n) => `<button type="button" aria-label="Шаг ${n + 1}"><i></i></button>`).join('');
+          if (segs.children.length !== items.length) segs.innerHTML = items.map((_, n) => `<button type="button" aria-label="${lead && !n ? 'Важное' : `Шаг ${n + 1 - lead}`}"><i></i></button>`).join('');
           [...segs.children].forEach((b, n) => b.classList.toggle('full', n <= i));
-          box.querySelector('.count').textContent = `Шаг ${i + 1} из ${items.length}`;
+          box.querySelector('.count').textContent = lead && !i ? 'Важно' : `Шаг ${i + 1 - lead} из ${items.length - lead}`;
+          box.classList.toggle('lead', !!lead && !i);
+          // Видео доступно на каждом шаге. В «Подключении» это ролик выбранного устройства, для iPhone такого нет.
+          const poster = document.querySelector(`#${id === 'connect' ? device : id} .poster`), watch = box.querySelector('.watch');
+          watch.hidden = id === 'connect' && device === 'ios';
+          watch.innerHTML = `<svg aria-hidden="true"><use href="#play"/></svg>Смотреть видео <small>${poster.textContent.match(/\d+:\d+/)[0]}</small>`;
+          watch.onclick = () => poster.click();
           prev.disabled = !i; const end = i === items.length - 1;
-          next.innerHTML = (end ? (id === 'connect' || id === 'transfer' ? 'Готово' : 'К подключению') : 'Дальше') + arrow;
+          next.innerHTML = (end ? (id === 'connect' || id === 'transfer' ? 'Готово' : 'К подключению') : lead && !i ? 'Начать' : 'Дальше') + arrow;
           demo(stage, names[i], dir, device);
           api.step = d => { if (d < 0 ? i : !end) return api.show(i + d); if (d > 0) id === 'connect' || id === 'transfer' ? finish() : visit('connect'); };
         } };

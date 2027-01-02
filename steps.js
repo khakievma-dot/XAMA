@@ -26,11 +26,10 @@ window.demo = (() => {
     <small>ЛОКАЦИИ</small><div class="cfl"><span>${flag('#eee', '#eee', '#2a4fa8', '#c33')}</span><span>${flag('0', '#111', '#c22', '#ec3')}${flag('0', '#48c', '#111', '#eee')}${flag('0', '#b33', '#eee', '#359')}${flag('0', '#eee', '#c34')}</span></div></div></div>
     <div class="cnav">${[['home', 'Главная'], ['star', 'Подписка'], ['wal', 'Баланс'], ['ppl', 'Рефералы'], ['chat', 'Поддержка']].map(([i, n], k) => `<span${k === 1 ? ' class="a"' : ''}>${I(P[i], 20)}${n}</span>`).join('')}</div>`.replace('linear-gradient(#eee,#eee', 'linear-gradient(180deg,#eee').replace(/linear-gradient\(0,/g, 'linear-gradient(180deg,') });
   const inst = (tap, d) => {
-    const store = { android: ['Откройте страницу в Google Play и установите приложение. Или установите приложение из APK файла напрямую, если Google Play не работает.', ['Открыть в Google Play', 'Скачать APK']], ios: ['Откройте страницу в App Store и установите приложение.', ['Открыть в App Store']], windows: ['Скачайте приложение для Windows и установите его.', ['Скачать']] }[d];
-    return { f: tap === 'add' ? .88 : .2, h: `${top}<div class="cpage"><div class="cr"><div class="ch s">Установка</div><span class="cbtn">${I(P.qr, 20)}</span></div>
+    return { f: tap === 'add' ? .6 : .2, h: `${top}<div class="cpage"><div class="cr"><div class="ch s">Установка</div><span class="cbtn">${I(P.qr, 20)}</span></div>
     <div class="csel">${I(P[{ android: 'droid', ios: 'phone', windows: 'pc' }[d]], 19)}<span>${names[d]}</span>${I(P.down, 17)}</div>
     <div class="capps"><span>INCY</span><span class="a"${t(tap === 'happ')}><i></i>Happ<img src="${happIcon}" alt=""></span></div>
-    <div class="ccard st"><span class="cn">${I(P.get, 19)}</span><div><b>Установка приложения</b><p>${store[0]}</p>${store[1].map(x => `<span class="cb">${I(P.ext, 15)}${x}</span>`).join('')}</div></div>
+    <div class="ccard st"><span class="cn">${I(P.get, 19)}</span><div><b>Установка приложения</b><i class="ln"></i><i class="ln"></i><i class="ln s"></i></div></div>
     <div class="ccard st"><span class="cn">${I(P.cloud, 19)}</span><div><b>Добавление подписки</b><p>Нажмите кнопку ниже, чтобы добавить подписку</p><span class="cb"${t(tap === 'add')}>${I(P.plus, 15)}Добавить подписку</span></div></div></div>` };
   };
   const pan = (title, body, icon = '') => ({ pan: 1, h: `<div class="pt">${icon}${title}</div>${body}` });
@@ -38,8 +37,10 @@ window.demo = (() => {
   const happ = `<img class="pi" src="${happIcon}" alt="">`;
   const paste = pan('Happ', `<div class="pplus">${I(P.plus, 20)}</div><div class="pmenu">${row('Вставить из буфера обмена', '', true)}</div><div class="late">${row('XAMA', 'Авто-выбор', 0, 'sel')}</div>`, happ);
   const power = pan('Happ', `${row('Авто-выбор', I(P.ok, 17), 0, 'sel')}<div class="ppow"><span data-tap>${I(P.pow, 46)}</span></div><div class="pst"><span>Подключить</span><span>Подключено</span></div>`, happ);
+  const gone = `<div class="papp">${happ}<span><b>Happ</b><small>Приложение удалено</small></span></div>${row('Обновления', 'Не приходят')}`;
   const all = {
     sub: () => sub('go'), copy: () => sub('copy'), app: d => inst('happ', d), add: d => inst('add', d), paste: () => paste, power: () => power,
+    ios0: () => pan('App Store, Россия', gone), android0: () => pan('Google Play', gone),
     ios1: () => pan('Учётная запись', row('Имя и почта', '›') + row('Страна/регион', 'Россия ›', true, 'sel') + row('История покупок', '›')),
     ios2: () => pan('Страна или регион', row('Россия') + row('Казахстан', I(P.ok, 17), true, 'sel') + row('США')),
     ios3: () => pan('App Store', `<div class="papp">${happ}<span><b>Happ</b><small>Глобальная версия</small></span></div><div class="pbtn" data-tap>Загрузить</div>`),
