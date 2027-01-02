@@ -1,12 +1,36 @@
 /* Общее для главной и /happ/: переход между страницами, переключатели и экраны для шагов.
    После правки обновите версию в ссылках на обеих страницах. */
 
-/* Кнопка в шапке ведёт на вторую страницу */
-.hop { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 17px 0 14px; border-radius: 99px; background: var(--ink); color: var(--paper); font-weight: 600; white-space: nowrap; transition: opacity .2s; }
-nav .hop:hover { color: var(--paper); opacity: .85; }
-.hop .ic { width: 18px; height: 18px; }
-@media (max-width: 465px) { .hop { min-height: 40px; padding: 0 14px 0 11px; gap: 6px; margin-right: 4px; } }
-@media (max-width: 335px) { .hop { padding: 0 12px; } .hop .ic { display: none; } }
+/* Шапка одинаковая на обеих страницах. Отличается только ссылка .hop, она ведёт на вторую страницу. */
+.bar, .brand, .bar nav, .bar nav a { display: flex; align-items: center; }
+.bar { justify-content: space-between; gap: 12px; min-height: 76px; }
+.brand { gap: 10px; }
+.brand .ic { width: 30px; height: 30px; }
+.type { width: 91px; height: 19px; }
+.bar nav { gap: 28px; font-weight: 500; font-size: .94rem; line-height: 1; color: var(--muted); }
+.bar nav a { gap: 8px; min-height: 44px; white-space: nowrap; transition: color .2s; }
+.bar nav a .ic { width: 18px; height: 18px; }
+.bar nav a:hover, .bar nav .hop { color: var(--ink); }
+#theme-toggle { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid var(--line); border-radius: 50%; }
+#theme-toggle:hover { background: var(--tray); }
+@media (max-width: 720px) {
+  .wrap { max-width: 500px; }
+  .bar { min-height: 60px; }
+  .brand { gap: 8px; }
+  .brand .ic { width: 25px; height: 25px; }
+  .type { width: 74px; }
+  .bar nav { gap: 16px; }
+  .bar nav .to-apps { display: none; }
+  #theme-toggle { width: 40px; height: 40px; }
+}
+@media (max-width: 480px) {
+  .bar nav { gap: 8px; }
+  .bar nav .help { width: 40px; justify-content: center; color: var(--ink); }
+  .bar nav .help .ic { width: 20px; height: 20px; }
+  .help span { display: none; }
+}
+@media (max-width: 380px) { .bar { gap: 8px; } .bar nav { gap: 2px; } .bar nav .hop { gap: 6px; } }
+@media (max-width: 340px) { .type { width: 66px; } .bar nav .hop .ic { display: none; } }
 
 /* Переход между страницами: инструкция приезжает справа, главная возвращается слева.
    Включается правилом @view-transition в начале стилей каждой страницы. */

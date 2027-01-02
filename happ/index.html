@@ -74,19 +74,8 @@
   .plus { margin-left: auto; transition: transform .18s ease; }
   details[open] > summary .plus { transform: rotate(45deg); }
   .wrap { width: min(940px,100% - max(8vw, 36px)); margin-inline: auto; }
-  .bar, .brand, nav, .help { display: flex; align-items: center; }
-  .bar { justify-content: space-between; gap: 12px; min-height: 76px; flex-wrap: wrap; }
-  .brand { gap: 10px; }
-  .brand .ic { width: 30px; height: 30px; }
-  .type { width: 91px; height: 19px; }
-  nav { gap: 30px; font-weight: 500; font-size: .94rem; color: var(--muted); }
-  .help { gap: 8px; min-height: 44px; }
-  .help .ic { width: 18px; height: 18px; }
-  #theme-toggle { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid var(--line); border-radius: 50%; }
   .moon, [data-theme="light"] .sun { display: none; }
   [data-theme="light"] .moon { display: block; }
-  nav a:hover { color: var(--ink); }
-  #theme-toggle:hover { background: var(--tray); }
 
   .intro { padding: clamp(22px,3vw,42px) 0 30px; text-align: center; }
   .platforms {
@@ -127,7 +116,7 @@
     padding: 12px 19px; margin-top: 15px; background: var(--ink); color: var(--paper);
     border-radius: 13px; font-weight: 600; font-size: .97rem; line-height: 1.5;
   }
-  .action:hover, .account a:hover { opacity: .8; }
+  .action:hover, .account .bot-help:hover { opacity: .8; }
   .action .ic { width: 19px; height: 19px; }
   .editions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
   .editions .action { margin-top: 0; }
@@ -156,12 +145,27 @@
   .caption { max-width: 58%; text-shadow: 0 1px 7px #000; font-size: 1.16rem; letter-spacing: -.024em; line-height: 1.2; font-weight: 600; }
   .caption small { display: block; margin-top: 7px; color: #cecece; font-size: .89rem; letter-spacing: -.012em; font-weight: 400; }
   .source { color: var(--muted); display: inline-flex; align-items: center; gap: 6px; font-size: .92rem; padding: 12px 0; }
-  .connect { grid-template-areas: "title login" "steps login"; }
-  .account { grid-area: login; padding: 22px; background: var(--tray); border-radius: 20px; }
-  .account p { margin: 6px 0 16px; color: var(--muted); font-size: .97rem; }
-  .account .action { min-height: 46px; text-align: center; width: 100%; margin-top: 0; }
-  .account .action + .action { background: none; color: var(--ink); border: 1px solid var(--muted); margin-top: 10px; }
-  .account .bot-help { display: flex; margin: 10px auto -6px; }
+  .account { grid-area: login; }
+  .account h3 { font-size: clamp(1.5rem,2.6vw,2rem); letter-spacing: -.045em; line-height: 1.15; }
+  .account > p { margin: 8px 0 20px; color: var(--muted); }
+  .doors { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
+  .door {
+    position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start;
+    padding: clamp(18px,2.4vw,30px); border-radius: 24px; color: #fff;
+    background: radial-gradient(ellipse at 92% 38%,#303030 0%,transparent 58%), linear-gradient(112deg,#191919,#111);
+    box-shadow: inset 0 0 0 1px #ffffff20, inset 0 1px 0 #ffffff17; transition: translate .45s cubic-bezier(.2,.8,.2,1), box-shadow .3s;
+  }
+  .door strong { color: #fff; font-size: clamp(1.38rem,2.4vw,1.9rem); line-height: 1.16; letter-spacing: -.042em; }
+  .door-note { width: 62%; margin: 8px 0 20px; color: #c5c5c5; line-height: 1.42; text-wrap: pretty; }
+  .door-go { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-width: 60%; min-height: 46px; margin-top: auto; padding: 0 17px; border-radius: 12px; background: #fff; color: #090909; font-weight: 600; font-size: .96rem; white-space: nowrap; }
+  .door-go .ic { width: 18px; height: 18px; transition: transform .35s; }
+  .door-art { position: absolute; z-index: -1; top: 50%; right: 2%; width: min(36%,165px); transform: translateY(-50%); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+  @media (hover:hover) {
+    .door:hover { translate: 0 -6px; box-shadow: inset 0 0 0 1px #ffffff65, 0 26px 44px -18px #000c; }
+    .door:hover .door-art { transform: translateY(-50%) rotate(-7deg) scale(1.05); }
+    .door:hover .door-go .ic { transform: translateX(4px); }
+  }
+  .account .bot-help { display: flex; width: fit-content; margin: 12px auto 0; }
   html:has(dialog[open]) { overflow: hidden; }
   dialog {
     margin: auto; padding: 0; background: #111; color: #fafafa; width: min(94vw, var(--width,540px));
@@ -177,13 +181,6 @@
   #external { display: block; padding: 12px 18px; color: #ddd; font-size: .92rem; text-decoration: underline; text-underline-offset: 3px; }
   html:not(.js) #theme-toggle { display: none; }
   @media (max-width: 760px) {
-    .wrap { max-width: 520px; }
-    .bar { min-height: 60px; }
-    .type { width: 74px; }
-    .brand { gap: 8px; }
-    .brand .ic { width: 25px; height: 25px; }
-    nav { gap: 16px; font-size: .9rem; }
-    #theme-toggle { width: 40px; height: 40px; }
     .intro { padding: 18px 0 21px; }
     h1 { font-size: clamp(1.78rem,8vw,2.15rem); }
     .platforms { margin-top: 18px; }
@@ -204,28 +201,20 @@
     .steps h3 { font-size: 1.045rem; }
     .steps p { font-size: .97rem; }
     .action { width: 100%; font-size: .93rem; padding-inline: 8px; }
-    .connect { grid-template-areas: "title" "login" "steps"; }
-    .account { padding: 17px; }
+    .doors { grid-template-columns: minmax(0,1fr); gap: 12px; }
+    .door { padding: 17px 18px; border-radius: 18px; }
+    .door-art { width: min(30%,135px); top: 42%; }
+    .door-note { width: 66%; margin-bottom: 16px; }
+    .door-go { min-height: 44px; font-size: .92rem; }
   }
   @media (max-width: 480px) {
-    .bar, nav { gap: 6px; }
-    .help { width: 40px; justify-content: center; color: var(--ink); }
-    .help .ic { width: 20px; height: 20px; }
-    .help span { display: none; }
     .long-ios { display: none; }
     .short-ios { display: inline; }
     .platforms a:first-child { flex: .76; }
     .platforms .ic { width: 17px; height: 17px; }
     .platforms a { gap: 5px; font-size: .89rem; }
   }
-  @media (max-width: 390px) {
-    .brand { gap: 5px; }
-    .type { width: 64px; }
-  }
   @media (max-width: 370px) {
-    .brand .ic { display: none; }
-    .bar, nav { gap: 3px; }
-    .type { width: clamp(54px, 100vw - 266px, 74px); }
     .platforms a { font-size: .86rem; }
     .platforms .ic { display: none; }
     .mockup { right: 0; }
@@ -286,6 +275,8 @@
   .go button:first-child { background: var(--tray); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); } .go button:disabled { opacity: .35; cursor: default; }
   .go .ic { width: 18px; height: 18px; transition: transform .3s; } .go button:last-child:hover .ic { transform: translateX(4px); }
   .below { display: grid; grid-template-columns: minmax(0,1fr) 400px; gap: 10px 64px; align-items: start; margin-top: 40px; }
+  .connect .below { grid-template-columns: minmax(0,1fr); gap: 22px; }
+  .connect .below .account { order: -1; }
   .below .poster { min-height: 190px; } .topic .way { margin-bottom: 26px; }
   /* Переход по якорю показывает страницу с самого верха, вместе с выбором устройства. */
   .js .topic { scroll-margin-top: 100vh; }
@@ -304,7 +295,7 @@
   }
 </style>
 <link rel="stylesheet" href="../footer.css?v=3">
-<link rel="stylesheet" href="../steps.css?v=3">
+<link rel="stylesheet" href="../steps.css?v=4">
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -341,6 +332,45 @@
     </symbol>
     <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
     <symbol id="play" viewBox="0 0 24 24"><path d="M6 4Q6 2 8 3L21 11Q23 12 21 13L8 21Q6 22 6 20Z"/></symbol>
+    <!-- Серебристые пиктограммы двух способов входа. -->
+    <linearGradient id="silver" x1="13%" y1="8%" x2="83%" y2="95%">
+      <stop stop-color="#fff"/><stop offset=".24" stop-color="#999"/><stop offset=".46" stop-color="#fafafa"/>
+      <stop offset=".65" stop-color="#8d8d8d"/><stop offset=".9" stop-color="#4a4a4a"/><stop offset="1" stop-color="#aaa"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="75%" y1="6%" x2="55%" y2="92%">
+      <stop stop-color="#fafafa"/><stop offset=".53" stop-color="#aaa"/><stop offset="1" stop-color="#494949"/>
+    </linearGradient>
+    <linearGradient id="crease" x1="70%" y1="25%" x2="40%" y2="88%">
+      <stop stop-color="#111"/><stop offset=".7" stop-color="#545454"/><stop offset="1" stop-color="#959595"/>
+    </linearGradient>
+    <radialGradient id="sphere" cx=".28" cy=".14" r=".9">
+      <stop stop-color="#bbb" stop-opacity=".42"/><stop offset=".45" stop-color="#717171" stop-opacity=".2"/>
+      <stop offset=".85" stop-color="#101010" stop-opacity=".5"/><stop offset="1" stop-color="#aaa" stop-opacity=".26"/>
+    </radialGradient>
+    <symbol id="web-art" viewBox="0 0 210 210">
+      <g transform="rotate(22 105 105)">
+        <circle cx="105" cy="105" r="84" fill="url(#sphere)"/>
+        <g fill="none" stroke="url(#silver)" stroke-width="2.4">
+          <circle cx="105" cy="105" r="84" stroke-width="3"/>
+          <ellipse cx="105" cy="105" rx="38" ry="84"/>
+          <ellipse cx="105" cy="105" rx="70" ry="84"/>
+          <path d="M37 56Q105 80 173 56M24 82Q105 108 186 82M22 111Q105 138 188 111M31 143Q105 167 179 143M53 171Q105 185 157 171M57 37Q105 55 153 37"/>
+        </g>
+        <path d="M21 105A84 84 0 0 1 152 35" stroke="#fff" stroke-width="1.7" fill="none"/>
+      </g>
+      <path d="M30 84C-20 142 30 157 125 119C196 90 233 32 166 53" fill="none" stroke="url(#silver)" stroke-width="1.6"/>
+      <circle cx="15" cy="133" r="4" fill="#fff"/>
+    </symbol>
+    <symbol id="plane-art" viewBox="0 0 210 210">
+      <g transform="rotate(5 105 105)" stroke-linejoin="round">
+        <path d="M15 100 183 20Q196 14 194 29L173 179Q171 193 159 186L108 155 79 181 62 123 15 110Q4 106 15 100Z" fill="url(#fold)" stroke="url(#silver)" stroke-width="2"/>
+        <path d="M13 100 183 20Q192 15 194 23L62 123 15 110Q4 106 13 100Z" fill="url(#silver)"/>
+        <path d="M62 123 177 40 87 134 79 181Z" fill="url(#crease)"/>
+        <path d="M79 181 87 134 111 154Z" fill="#373737"/>
+        <path d="M62 123 177 40 87 134 162 185" stroke="url(#silver)" stroke-width="1.35" fill="none"/>
+        <path d="M87 134 177 40 193 22 109 118Z" fill="#fff" opacity=".19"/>
+      </g>
+    </symbol>
     <linearGradient id="frame" x1="20%" y1="0%" x2="53%" y2="100%">
       <stop stop-color="#f8f8f8"/><stop offset=".08" stop-color="#686868"/><stop offset=".2" stop-color="#f8f8f8"/>
       <stop offset=".35" stop-color="#888"/><stop offset=".6" stop-color="#282828"/><stop offset=".7" stop-color="#ddd"/>
@@ -389,6 +419,7 @@
         <svg class="type" viewBox="0 0 506 96" aria-hidden="true"><use href="#wordmark"/></svg>
       </a>
       <nav aria-label="Быстрые ссылки">
+        <a class="to-apps" href="../#main">Скачать клиент</a>
         <a class="hop" href="../"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8M5.5 9.5V20h13V9.5M10 20v-6h4v6"/></svg>Главная</a>
         <a class="help" href="https://lk.xama.life/support" target="_blank" rel="noopener" aria-label="Поддержка">
           <svg class="ic" aria-hidden="true"><use href="#support"/></svg><span>Поддержка</span>
@@ -593,8 +624,20 @@
       <div class="account">
         <h3>Открыть кабинет XAMA</h3>
         <p>Войдите тем же способом, что и при оформлении подписки.</p>
-        <a class="action" href="https://lk.xama.life" target="_blank" rel="noopener">В браузере</a>
-        <a class="action" href="https://t.me/XAMA_life_bot" target="_blank" rel="noopener">В Telegram</a>
+        <div class="doors">
+          <a class="door" href="https://lk.xama.life" target="_blank" rel="noopener">
+            <svg class="door-art" viewBox="0 0 210 210" aria-hidden="true"><use href="#web-art"/></svg>
+            <strong>В браузере</strong>
+            <span class="door-note">Вход через Google, VK, Яндекс или по почте.</span>
+            <span class="door-go">Открыть в браузере<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+          </a>
+          <a class="door" href="https://t.me/XAMA_life_bot" target="_blank" rel="noopener">
+            <svg class="door-art" viewBox="0 0 210 210" aria-hidden="true"><use href="#plane-art"/></svg>
+            <strong>В Telegram</strong>
+            <span class="door-note">Прямо в чате с ботом, без почты и пароля.</span>
+            <span class="door-go">Запустить бота<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+          </a>
+        </div>
         <a class="bot-help" href="https://t.me/XAMAsupport" target="_blank" rel="noopener noreferrer">Бот не отвечает? <span>Написать оператору<svg class="ic" aria-hidden="true"><use href="#external-arrow"/></svg></span></a>
       </div>
       <div class="steps">

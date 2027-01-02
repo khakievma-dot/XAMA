@@ -91,21 +91,10 @@
   .plus { margin-left: auto; transition: transform .18s ease; }
   details[open] > summary .plus { transform: rotate(45deg); }
   .wrap { width: min(940px,100% - max(8vw, 36px)); margin-inline: auto; }
-  .bar, .brand, nav, .help, .section-head { display: flex; align-items: center; }
-  .bar, .section-head { justify-content: space-between; gap: 12px; }
-  .bar { min-height: 76px; }
-  .brand { gap: 10px; }
-  .brand .ic { width: 30px; height: 30px; }
-  .type { width: 91px; height: 19px; }
-  nav { gap: 30px; font-weight: 500; font-size: .94rem; color: var(--muted); }
-  nav a { padding-block: 12px; }
-  .help { gap: 8px; }
-  .help .ic { width: 18px; height: 18px; }
-  #theme-toggle { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid var(--line); border-radius: 50%; }
+  .section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .moon, [data-theme="light"] .sun { display: none; }
   [data-theme="light"] .moon { display: block; }
-  nav a:hover, .linked summary:hover { color: var(--ink); }
-  #theme-toggle:hover { background: var(--tray); }
+  .linked summary:hover { color: var(--ink); }
 
   /* Оба варианта открывают кабинет без промежуточного экрана. */
   .choice { padding: clamp(24px, 3.2vw, 50px) 0 24px; }
@@ -323,15 +312,6 @@
     .calc { grid-template-columns: 1fr; gap: 22px; }
   }
   @media (max-width: 720px) {
-    .wrap { max-width: 500px; }
-    .bar { min-height: 60px; }
-    .brand { gap: 8px; }
-    .type { width: 74px; }
-    .brand .ic { width: 25px; height: 25px; }
-    nav { gap: 11px; font-size: .9rem; }
-    nav a[href="#main"] { display: none; }
-    .help { padding: 0; min-height: 40px; }
-    #theme-toggle { width: 40px; height: 40px; }
     .choice { padding: 18px 0 10px; }
     h1 { font-size: clamp(1.63rem,7.5vw,2.15rem); }
     .entries { grid-template-columns: 1fr; gap: 12px; margin-top: 20px; }
@@ -389,10 +369,6 @@
     .plans article span:last-child { grid-column: 1 / -1; text-align: left; }
   }
   @media (max-width: 465px) {
-    .help { width: 40px; justify-content: center; color: var(--ink); }
-    .help .ic { width: 20px; height: 20px; }
-    .help span { display: none; }
-    .bar, nav { gap: 7px; }
   }
   @media (max-width: 405px) {
     .install:not(:only-child) .format { display: none; }
@@ -409,8 +385,6 @@
     .install small { font-size: .77rem; }
     .get { font-size: .86rem; padding-inline: 4px; }
     .devices button { padding: 12px; font-size: .94rem; }
-    .type { width: 66px; }
-    nav { gap: 4px; font-size: .87rem; }
     .tutorial { gap: 9px; padding: 17px 26% 17px 12px; }
     .tutorial .phones { width: 24%; }
     .tutorial p { font-size: .81rem; }
@@ -424,8 +398,6 @@
     .entry:last-child .art { width: 27%; }
   }
   @media (max-width: 335px) {
-    .brand .ic { display: none; }
-    .type { width: 58px; }
     .tutorial { padding-right: 24%; }
     .tutorial .phones { width: 22%; }
     .tutorial .computer { width: 23%; }
@@ -633,7 +605,7 @@
   .more .ic { width: 18px; height: 18px; transition: transform .35s; } .more:hover .ic { transform: translateX(4px); }
 </style>
 <link rel="stylesheet" href="footer.css?v=3">
-<link rel="stylesheet" href="steps.css?v=3">
+<link rel="stylesheet" href="steps.css?v=4">
 <link rel="prefetch" href="happ/">
 </head>
 <body>
@@ -740,7 +712,7 @@
         <svg class="type" viewBox="0 0 506 96" aria-hidden="true"><use href="#wordmark"/></svg>
       </a>
       <nav aria-label="Быстрые ссылки">
-        <a href="#main">Скачать клиент</a>
+        <a class="to-apps" href="#main">Скачать клиент</a>
         <a class="hop nav-guide" href="happ/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9.500 4.300 6.500 4 3 4v14.500c3.500 0 6.500.3 9 2 2.500-1.700 5.500-2 9-2V4c-3.500 0-6.500.3-9 2Zm0 0v14.500"/></svg>Инструкция</a>
         <a class="help" href="https://lk.xama.life/support" target="_blank" rel="noopener" aria-label="Поддержка">
           <svg class="ic" aria-hidden="true"><use href="#support"/></svg><span>Поддержка</span>
