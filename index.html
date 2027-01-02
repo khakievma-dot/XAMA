@@ -94,7 +94,6 @@
   .section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .moon, [data-theme="light"] .sun { display: none; }
   [data-theme="light"] .moon { display: block; }
-  .linked summary:hover { color: var(--ink); }
 
   /* Оба варианта открывают кабинет без промежуточного экрана. */
   .choice { padding: clamp(24px, 3.2vw, 50px) 0 24px; }
@@ -133,13 +132,6 @@
   .tutorial .play svg { width: 45%; height: 45%; fill: currentColor; }
   .tutorial h2 { font-size: clamp(1.38rem,2.4vw,1.66rem); letter-spacing: -.038em; }
   .tutorial p { margin-top: 5px; line-height: 1.36; color: #383838; text-wrap: balance; }
-  .tutorial .computer { display: none; position: absolute; z-index: -1; width: 23%; right: 4%; top: 10%; }
-  .tutorial[href="happ/#windows"] .computer { display: block; }
-  .tutorial[href="happ/#windows"] .phones { display: none; }
-  .tutorial .phones {
-    position: absolute; width: 23.5%; right: 6%; top: 57%; transform: translateY(-42%);
-    z-index: -1; transition: transform .3s ease;
-  }
   .ios-notice {
     display: flex; align-items: center; gap: 12px; margin-top: 12px; padding: 12px 10px 12px 18px;
     border: 1px solid var(--line); background: var(--tray); border-radius: 16px;
@@ -152,15 +144,24 @@
   }
   .ios-notice button:hover { background: var(--hover); }
   .ios-notice button .ic { transform: rotate(45deg); }
-  .linked { font-size: .94rem; color: var(--muted); margin: 10px auto 0; }
-  .linked summary { gap: 9px; min-height: 46px; width: fit-content; margin-inline: auto; }
-  .linked .ic { width: 18px; height: 18px; }
-  .linked p { max-width: 60ch; margin: 6px auto 12px; font-size: 1rem; text-align: center; text-wrap: pretty; }
+  .linked { border: 1px solid var(--line); border-radius: 21px; background: var(--tray); }
+  .linked summary { gap: 12px; min-height: 60px; padding: 0 28px; font-weight: 600; font-size: 1.04rem; }
+  .linked summary .ic { width: 20px; height: 20px; }
+  .linked summary .plus { margin-left: auto; }
+  .bind { padding: 2px 28px 26px; color: var(--muted); line-height: 1.45; }
+  .bind ol { list-style: none; padding: 0; margin: 20px 0; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 20px; }
+  .bind li > span { display: grid; place-items: center; width: 42px; height: 42px; margin-bottom: 12px; border-radius: 12px; background: var(--ink); color: var(--paper); }
+  .bind li .ic { width: 20px; height: 20px; }
+  .bind b { display: block; color: var(--ink); font-weight: 600; line-height: 1.3; }
+  .bind small { display: block; margin-top: 3px; font-size: .9rem; }
+  .ways { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+  .ways span { padding: 4px 11px; border: 1px solid var(--line); border-radius: 20px; color: var(--ink); font-size: .9rem; }
+  .bind .btn { margin: 20px 0 12px; background: var(--ink); color: var(--paper); text-align: center; }
+  .hint { font-size: .9rem; }
   @media (hover:hover) {
     .entry:hover { box-shadow: inset 0 0 0 1px #ffffff65, inset 0 1px 0 #ffffff17; }
     .entry:hover .art { transform: translateY(-50%) rotate(-7deg) scale(1.05); }
     .entry:last-child:hover .art { transform: translate(4%,-54%); }
-    .tutorial:hover .phones { transform: translateY(-45%) rotate(-2deg); }
     .tutorial:hover .play { box-shadow: 0 0 0 6px #0001; }
   }
 
@@ -324,17 +325,20 @@
     .choice .bot-help { margin-block: 3px; }
     .tutorial { border-radius: 18px; gap: 12px; padding: 19px 27% 19px 17px; }
     .tutorial .play { width: 39px; height: 39px; }
-    .tutorial .phones { width: 25%; right: 3%; top: 52%; }
-    .tutorial .computer { width: 27%; right: 1%; top: 50%; transform: translateY(-50%); }
     .tutorial h2 { font-size: clamp(1rem, 4.4vw, 1.28rem); }
     .tutorial p { font-size: .88rem; margin-top: 4px; }
     .full-label { display: none; }
     .ios-notice { font-size: .89rem; padding: 11px 6px 11px 14px; gap: 3px; }
     .ios-notice > .ic { display: none; }
     .ios-notice a { margin-top: 3px; }
-    .linked { margin-top: 5px; }
-    .linked summary { font-size: .875rem; gap: 6px; }
-    .linked p { text-align: left; }
+    .linked { border-radius: 18px; }
+    .linked summary { min-height: 54px; padding: 0 17px; font-size: .97rem; }
+    .bind { padding: 0 17px 19px; font-size: .94rem; }
+    .bind ol { grid-template-columns: minmax(0,1fr); gap: 15px; margin: 18px 0; }
+    .bind li { display: grid; grid-template-columns: 40px minmax(0,1fr); column-gap: 13px; align-content: center; }
+    .bind li > span { grid-row: 1/3; width: 40px; height: 40px; margin: 0; align-self: center; }
+    .bind b { align-self: end; } .bind small { margin-top: 1px; }
+    .bind .btn { display: flex; margin-top: 17px; }
     .client { padding: 21px 0 25px; }
     .section-head { gap: 6px; flex-wrap: wrap; }
     .client h2 { font-size: clamp(1.18rem,5.55vw,1.58rem); }
@@ -385,22 +389,16 @@
     .install small { font-size: .77rem; }
     .get { font-size: .86rem; padding-inline: 4px; }
     .devices button { padding: 12px; font-size: .94rem; }
-    .tutorial { gap: 9px; padding: 17px 26% 17px 12px; }
-    .tutorial .phones { width: 24%; }
+    .tutorial { gap: 10px; padding: 17px 12px; }
     .tutorial p { font-size: .81rem; }
     .tutorial .play { width: 32px; height: 32px; }
     .entry .cta { min-width: 72%; }
-    .linked summary { gap: 5px; }
-    .linked summary .ic:first-child { display: none; }
     .entry { padding: 16px; }
     .entry p { width: 71%; }
     .entry .art { width: 29%; }
     .entry:last-child .art { width: 27%; }
   }
   @media (max-width: 335px) {
-    .tutorial { padding-right: 24%; }
-    .tutorial .phones { width: 22%; }
-    .tutorial .computer { width: 23%; }
     .tutorial h2 { font-size: .92rem; }
     .tutorial p { font-size: .78rem; }
     h1 { font-size: 1.54rem; }
@@ -590,24 +588,20 @@
     @keyframes gleam { 0% { -webkit-mask-position: 130% 0; mask-position: 130% 0; } 32%,100% { -webkit-mask-position: -30% 0; mask-position: -30% 0; } }
   }
 
-  /* Кнопка в карточке инструкции */
-  .open { display: inline-flex; align-items: center; gap: 9px; margin-left: auto; flex: none; min-height: 46px; padding: 0 19px; border-radius: 12px; background: #101010; color: #fff; font-weight: 600; font-size: .96rem; white-space: nowrap; }
-  .open .ic { width: 18px; height: 18px; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
-  .tutorial:hover .open .ic { transform: translateX(4px); }
+  /* Стрелка в карточке инструкции */
+  .open { display: grid; place-items: center; flex: none; width: 46px; height: 46px; margin-left: auto; border: 1.5px solid #0003; border-radius: 50%; transition: background .25s, color .25s; }
+  .open .ic { width: 20px; height: 20px; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+  @media (hover:hover) { .tutorial:hover .open { background: #101010; color: #fff; } .tutorial:hover .open .ic { transform: translateX(2px); } }
   .full-label { display: none; }
-  .tutorial { padding-right: 30%; }
+  .tutorial { padding-right: 28px; margin-top: 12px; }
 
-  @media (max-width: 860px) and (min-width: 721px) { .tutorial .phones, .tutorial .computer { display: none !important; } .tutorial { padding-right: 24px; } }
   @media (max-width: 720px) {
     .hero-title h1 { font-size: clamp(1.6rem,8.9vw,2.75rem); }
     .ask { margin-top: 5px; font-size: 1.16rem; }
     .edge { inset: -9px -12px; }
     .entries { margin-top: 18px; }
-    .tutorial { display: grid; grid-template-columns: auto minmax(0,1fr); padding-right: 17px; gap: 14px 12px; }
-    .tutorial > div { padding-right: 27%; }
-    .open { grid-column: 1/-1; margin: 0; justify-content: center; }
-    .tutorial .phones { top: 38%; }
-    .tutorial .computer { top: 34%; }
+    .tutorial { padding-right: 16px; margin-top: 10px; }
+    .open { width: 40px; height: 40px; }
   }
 
   .how .way { margin-top: 20px; justify-self: start; }
@@ -642,17 +636,6 @@
     </symbol>
     <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
     <symbol id="movie" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l5.5-3.5Z" fill="currentColor" stroke-width="1"/></symbol>
-    <symbol id="phone" viewBox="0 0 110 214">
-      <rect x="2" y="1" width="106" height="212" rx="22" fill="url(#silver)" stroke="#333"/>
-      <rect x="5" y="3" width="101" height="208" rx="20" fill="#060606"/>
-      <rect x="9" y="7" width="93" height="200" rx="17" fill="url(#screen)"/>
-      <path d="M4 35v9m0 7v17m0 4v17m103-45v26" stroke="#aaa" stroke-width="2" stroke-linecap="round"/>
-      <path d="M21 98h68m-68 17h68m-68 17h68" stroke="#fff" opacity=".14" stroke-width="11" stroke-linecap="round"/>
-      <path d="M22 98h31m-31 17h46m-46 17h39" stroke="#fff" opacity=".58" stroke-width="3" stroke-linecap="round"/>
-    </symbol>
-    <linearGradient id="screen" x1="20%" y1="0%" x2="75%" y2="90%">
-      <stop stop-color="#484848"/><stop offset=".37" stop-color="#141414"/><stop offset="1" stop-color="#333"/>
-    </linearGradient>
     <symbol id="apple" viewBox="0 0 24 24">
       <path fill="currentColor" stroke="none" d="M17.34 1a5.04 5.04 0 0 1-1.28 3.64 4.47 4.47 0 0 1-3.53 1.64 4.88 4.88 0 0 1 1.23-3.52A5.24 5.24 0 0 1 17.34 1ZM20.9 8.44a5.21 5.21 0 0 0-2.55 4.41 5.01 5.01 0 0 0 3.09 4.55 12.14 12.14 0 0 1-1.63 3.19c-1.01 1.42-2.03 2.75-3.63 2.71-1.51-.03-2.01-.91-3.82-.91-1.78 0-2.38.88-3.84.94-1.55.05-2.71-1.46-3.71-2.89C2.77 17.5 1.2 12.13 3.3 8.56A5.68 5.68 0 0 1 8.13 5.8c1.52-.04 2.95 1 3.86 1 .9 0 2.6-1.23 4.41-1.07a5.54 5.54 0 0 1 4.5 2.71Z"/>
     </symbol>
@@ -755,36 +738,34 @@
         </a>
       </div>
       <a class="bot-help" href="https://t.me/XAMAsupport" target="_blank" rel="noopener noreferrer">Бот не отвечает? <span>Написать оператору<svg class="ic" aria-hidden="true"><use href="#external-arrow"/></svg></span></a>
+      <details class="linked">
+        <summary><svg class="ic" aria-hidden="true"><use href="#chain"/></svg>Как привязать второй вход?<svg class="ic plus" aria-hidden="true"><use href="#plus"/></svg></summary>
+        <div class="bind">
+          <p>Тогда в браузере и в Telegram будет один и тот же кабинет. Сначала войдите тем способом, которым оформили подписку.</p>
+          <ol>
+            <li><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></span><b>Откройте меню</b><small>Три полоски справа вверху.</small></li>
+            <li><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9ZM4.5 20.5c.8-3.5 3.8-5 7.5-5s6.7 1.5 7.5 5"/></svg></span><b>Зайдите в «Профиль»</b><small>Он внизу меню.</small></li>
+            <li><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span><b>Откройте «Привязанные аккаунты»</b><small>Под информацией об аккаунте.</small></li>
+            <li><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><b>Нажмите «Привязать»</b><small>Рядом с нужным способом входа.</small></li>
+          </ol>
+          <p class="ways">Можно привязать: <span>Telegram</span> <span>Email</span> <span>Google</span> <span>Яндекс</span> <span>VK</span></p>
+          <a class="btn" href="https://lk.xama.life/profile/accounts" target="_blank" rel="noopener">Открыть «Привязанные аккаунты»</a>
+          <p class="hint">Кнопка откроет кабинет в браузере. Если вы входите только через Telegram, откройте кабинет там и пройдите по шагам.</p>
+        </div>
+      </details>
       <a class="tutorial" href="happ/">
         <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4Q6 2 8 3L21 11Q23 12 21 13L8 21Q6 22 6 20Z"/></svg></span>
         <div>
           <h2>Как настроить Happ?</h2>
           <p><span class="full-label">Установка и подключение. </span>Видео для iOS, Android и Windows</p>
         </div>
-        <span class="open">Открыть инструкцию<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
-        <img class="computer" src="happ/windows.svg" alt="">
-        <svg class="phones" viewBox="0 0 230 132" overflow="visible" aria-hidden="true" color="#f4f4f4">
-          <g transform="translate(126 6) rotate(13 55 107)">
-            <use href="#phone" width="110" height="214"/>
-            <circle cx="55" cy="15" r="3" fill="#070707"/>
-            <use href="#android-icon" x="33" y="32" width="44" height="44" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          </g>
-          <g transform="translate(30 20) rotate(-13 55 107)">
-            <use href="#phone" width="110" height="214"/>
-            <rect x="39" y="11" width="32" height="8" rx="4" fill="#080808"/>
-            <use href="#apple" x="38" y="33" width="35" height="35"/>
-          </g>
-        </svg>
+        <span class="open" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
       </a>
       <aside class="ios-notice" id="ios-notice" aria-label="Обновление Happ" hidden>
         <svg class="ic" aria-hidden="true"><use href="#apple"/></svg>
         <p>Happ удалён из российского App Store и больше не обновляется. <a href="happ/#ios">Перейти на глобальную версию</a></p>
         <button type="button" aria-label="Закрыть уведомление об обновлении Happ"><svg class="ic" aria-hidden="true"><use href="#plus"/></svg></button>
       </aside>
-      <details class="linked">
-        <summary><svg class="ic" aria-hidden="true"><use href="#chain"/></svg>Как связать оба способа входа?<svg class="ic plus" aria-hidden="true"><use href="#plus"/></svg></summary>
-        <p>Войдите тем способом, которым оформили подписку. В «Профиле» привяжите второй способ входа. После этого в браузере и Telegram будет открываться один и тот же кабинет.</p>
-      </details>
     </section>
   </div></div></div>
   <main class="sheet"><div class="wrap">
