@@ -545,13 +545,23 @@
     details[open]::details-content { height: auto; }
     .jump details::details-content { transition: none; }
   }
+  .pager { display: none; }
   @media (max-width: 720px) {
     .sheet { border-radius: 26px 26px 0 0; padding-bottom: 40px; }
     .sheet .client { padding-top: 30px; }
     .how { grid-template-columns: minmax(0,1fr); gap: 0; padding-block: 34px 48px; }
     .how > div:first-child { display: contents; }
-    .how .way { order: 1; margin-top: 18px; } .how .demo { order: 2; margin-top: 22px; }
-    .how ol { order: 3; margin-top: 10px; } .more { order: 4; }
+    .how .way { order: 1; margin-top: 18px; } .more { order: 4; }
+    .how .demo { order: 2; margin-top: 18px; height: 404px; --h: 490px; background: radial-gradient(circle at 50% 40%,#2c2c2c,#121212 75%); box-shadow: inset 0 0 0 1px #ffffff1c; touch-action: pan-y; }
+    .how .is-pan { padding-bottom: 54px; }
+    .how ol { order: 3; margin-top: 16px; }
+    /* Листание прямо на картинке. Под ней виден только текущий шаг. */
+    .js .pager { order: 2; z-index: 1; justify-self: center; display: flex; align-items: center; margin-top: -58px; height: 46px; border-radius: 46px; background: #fff; color: #0c0c0c; font-weight: 600; font-size: .94rem; }
+    .pager span { min-width: 62px; text-align: center; }
+    .pager button { display: grid; place-items: center; width: 50px; height: 46px; } .pager button:disabled { opacity: .28; }
+    .js .how ol { display: grid; }
+    .js .how li { grid-area: 1/1; visibility: hidden; opacity: 0; transition: opacity .35s, visibility .35s; }
+    .js .how li.now { visibility: visible; opacity: 1; }
     .how li button { padding: 14px 0; font-size: .94rem; }
     .how li b { font-size: 1.05rem; }
   }
@@ -605,7 +615,7 @@
   .more .ic { width: 18px; height: 18px; transition: transform .35s; } .more:hover .ic { transform: translateX(4px); }
 </style>
 <link rel="stylesheet" href="footer.css?v=3">
-<link rel="stylesheet" href="steps.css?v=5">
+<link rel="stylesheet" href="steps.css?v=6">
 <link rel="prefetch" href="happ/">
 </head>
 <body>
@@ -943,6 +953,11 @@
           <a class="more" href="happ/#connect">Подробная инструкция<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
         </div>
         <div class="demo" aria-hidden="true"></div>
+        <div class="pager" role="group" aria-label="Листать шаги">
+          <button type="button" aria-label="Предыдущий шаг"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button>
+          <span></span>
+          <button type="button" aria-label="Следующий шаг"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
+        </div>
       </section>
     <section class="extras" aria-label="Справка">
       <details class="fold" id="faq">
@@ -1602,11 +1617,13 @@
         [['copy', 'Скопируйте ссылку в кабинете', 'Она в «Подписке», под кнопкой «Подключить устройство». Никому её не отправляйте.'], ['paste', 'Вставьте её в приложение', 'В Happ нажмите «+» и «Вставить из буфера обмена».'], ['power', 'Включите подключение', 'Выберите «Авто-выбор» и нажмите кнопку.']],
       ];
       const phone = /iPhone|iPad/.test(navigator.userAgent) ? 'ios' : 'android';
+      const [prev, next] = how.querySelectorAll('.pager button'), count = how.querySelector('.pager span');
       let flow = 0, now = -1, timer, manual = false;
       const go = (i, dir = i < now ? -1 : 1) => {
         now = i;
         [...list.children].forEach((li, j) => { li.classList.toggle('now', j === i); j === i ? li.firstElementChild.setAttribute('aria-current', 'step') : li.firstElementChild.removeAttribute('aria-current'); });
         demo(screen, flows[flow][i][0], dir, phone);
+        count.textContent = `${i + 1} из 3`; prev.disabled = !i; next.disabled = i === 2;
       };
       const build = dir => {
         ways.forEach((b, j) => b.setAttribute('aria-pressed', j === flow));
@@ -1616,6 +1633,11 @@
       const stop = () => { manual = true; clearInterval(timer); how.classList.remove('auto'); };
       list.addEventListener('click', event => { const li = event.target.closest('li'); if (li) { stop(); go([...list.children].indexOf(li)); } });
       ways.forEach((b, i) => b.addEventListener('click', () => { if (i === flow) return; stop(); flow = i; build(i ? 1 : -1); }));
+      const step = d => { stop(); if (flows[flow][now + d]) go(now + d, d); };
+      prev.addEventListener('click', () => step(-1)); next.addEventListener('click', () => step(1));
+      let x, y;
+      screen.addEventListener('touchstart', e => { x = e.touches[0].clientX; y = e.touches[0].clientY; }, { passive: true });
+      screen.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - x, dy = e.changedTouches[0].clientY - y; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1); }, { passive: true });
       build(1);
       if (!calm.matches) new IntersectionObserver(([e]) => {
         clearInterval(timer); how.classList.toggle('auto', e.isIntersecting && !manual);

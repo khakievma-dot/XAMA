@@ -100,6 +100,7 @@ html:not(.js) :is(.way, .demo) { display: none; }
 @keyframes d-on{0%,42%{opacity:0}48%,94%{opacity:1}100%{opacity:0}}@keyframes d-off{0%,42%{opacity:1}48%,94%{opacity:0}100%{opacity:1}}
 @keyframes d-late{0%,44%{opacity:0;transform:translateY(-8px)}54%,94%{opacity:1;transform:none}100%{opacity:0}}
 @keyframes d-pow{0%,42%{background:#2b2b2b;color:#fff}48%,94%{background:#fff;color:#111}100%{background:#2b2b2b;color:#fff}}
-@media(max-width:760px){.demo{height:390px;--z:.72;border-radius:22px;-webkit-mask:linear-gradient(transparent,#000 7% 90%,transparent);mask:linear-gradient(transparent,#000 7% 90%,transparent)}
+@media(max-width:760px){.demo{height:390px;--z:.72;border-radius:22px;}
+ .demo::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff1c;background:linear-gradient(#141414,#14141400 9% 80%,#141414);pointer-events:none}
  .is-phone,.is-win{place-items:start center}.dev{top:calc((var(--h,540px) - 846px)*var(--f))}.is-win .dev{top:calc((var(--h,540px) - 760px)*var(--f))}}
 @media(prefers-reduced-motion:reduce){.demo *,.demo *::after{animation:none!important}.ccopy .di+.di,.pst span:first-child{display:none}.pst span+span{opacity:1}}
