@@ -424,7 +424,7 @@
     .entry:last-child .art { width: 27%; }
   }
   @media (max-width: 335px) {
-    .brand { gap: 5px; }
+    .brand .ic { display: none; }
     .type { width: 58px; }
     .tutorial { padding-right: 24%; }
     .tutorial .phones { width: 22%; }
@@ -514,8 +514,18 @@
   /* Листание: первый экран стоит, лист наезжает сверху */
   html { scroll-behavior: smooth; }
   body { overflow-x: clip; }
-  .stage { position: sticky; top: var(--stick,0px); z-index: 0; min-height: 100vh; min-height: 100lvh; padding-bottom: 96px; display: flex; flex-direction: column; }
-  .stage-in { flex: 1; display: flex; flex-direction: column; transform-origin: 50% 40%; }
+  .stage { position: relative; z-index: 0; min-height: 100vh; min-height: 100svh; padding-bottom: 28px; display: flex; flex-direction: column; }
+  .stage-in { flex: 1; display: flex; flex-direction: column; }
+  /* Когда первый экран прокручен до конца, он плавно замедляется, и лист его догоняет. Без скрипта и пересчёта высоты, поэтому без рывков.
+     Где браузер так не умеет, страница прокручивается как обычно. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .stage { view-timeline: --stage block; }
+      .stage-in { animation: stage-slow cubic-bezier(.33,0,.67,.33) both, stage-dim linear both; animation-timeline: --stage; animation-range: exit 0% exit 100%; }
+      @keyframes stage-slow { to { transform: translateY(50vh); } }
+      @keyframes stage-dim { to { opacity: .35; } }
+    }
+  }
   .stage .wrap.login { flex: 1; display: grid; align-content: center; }
   .sheet, footer { position: relative; z-index: 1; }
   .sheet {
@@ -605,7 +615,6 @@
   .full-label { display: none; }
   .tutorial { padding-right: 30%; }
 
-  body > footer { padding-bottom: 84px; }
   @media (max-width: 860px) and (min-width: 721px) { .tutorial .phones, .tutorial .computer { display: none !important; } .tutorial { padding-right: 24px; } }
   @media (max-width: 720px) {
     .hero-title h1 { font-size: clamp(1.6rem,8.9vw,2.75rem); }
@@ -624,7 +633,7 @@
   .more .ic { width: 18px; height: 18px; transition: transform .35s; } .more:hover .ic { transform: translateX(4px); }
 </style>
 <link rel="stylesheet" href="footer.css?v=3">
-<link rel="stylesheet" href="steps.css?v=2">
+<link rel="stylesheet" href="steps.css?v=3">
 <link rel="prefetch" href="happ/">
 </head>
 <body>
@@ -723,7 +732,6 @@
   </svg>
 
   <a class="skip" href="#main">Скачать клиент</a>
-<nav class="switch" aria-label="Страницы"><a href="#top" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8M5.5 9.5V20h13V9.5M10 20v-6h4v6"/></svg>Главная</a><a class="nav-guide" href="happ/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9.500 4.300 6.500 4 3 4v14.500c3.500 0 6.500.3 9 2 2.500-1.700 5.500-2 9-2V4c-3.500 0-6.500.3-9 2Zm0 0v14.500"/></svg>Инструкция</a></nav>
   <div class="stage"><div class="stage-in">
   <header id="top">
     <div class="wrap bar">
@@ -733,6 +741,7 @@
       </a>
       <nav aria-label="Быстрые ссылки">
         <a href="#main">Скачать клиент</a>
+        <a class="hop nav-guide" href="happ/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9.500 4.300 6.500 4 3 4v14.500c3.500 0 6.500.3 9 2 2.500-1.700 5.500-2 9-2V4c-3.500 0-6.500.3-9 2Zm0 0v14.500"/></svg>Инструкция</a>
         <a class="help" href="https://lk.xama.life/support" target="_blank" rel="noopener" aria-label="Поддержка">
           <svg class="ic" aria-hidden="true"><use href="#support"/></svg><span>Поддержка</span>
         </a>
@@ -1604,23 +1613,11 @@
       syncMotion();
     })();
   </script>
-  <script src="steps.js?v=2"></script>
+  <script src="steps.js?v=3"></script>
   <script>
     (() => {
       const calm = matchMedia('(prefers-reduced-motion: reduce)');
-      const stage = document.querySelector('.stage'), inner = stage.firstElementChild, sheet = document.querySelector('.sheet');
-      // Сначала первый экран докручивается до конца, вместе с карточкой Happ. Только потом снизу выходит лист.
-      let stick = 0;
-      const fit = () => { stick = Math.min(0, innerHeight - stage.offsetHeight); stage.style.setProperty('--stick', stick + 'px'); slide(); };
-      function slide() {
-        const p = Math.min(1, Math.max(0, (scrollY + stick) / innerHeight));
-        inner.style.transform = calm.matches || !p ? '' : `scale(${1 - p * .06})`;
-        inner.style.opacity = calm.matches ? '' : 1 - p * .65;
-        stage.style.visibility = sheet.getBoundingClientRect().top <= -60 ? 'hidden' : '';
-      }
-      new ResizeObserver(fit).observe(stage);
-      addEventListener('resize', fit); addEventListener('scroll', slide, { passive: true }); fit();
-      // Закреплённый экран прокручивается к самому верху.
+      // «Вход» и «Наверх» возвращают к самому началу.
       document.addEventListener('click', event => {
         const link = event.target.closest('a[href="#login"],a[href="#top"]');
         if (link) { event.preventDefault(); scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' }); }

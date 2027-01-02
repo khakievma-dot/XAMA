@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-page="guide">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -245,7 +245,6 @@
   .done p { margin-top: 4px; color: #383838; }
   .done a { display: inline-flex; align-items: center; justify-content: center; gap: 9px; flex: none; min-height: 48px; padding: 0 20px; border-radius: 12px; background: #101010; color: #fff; font-weight: 600; }
   .done a .ic { width: 18px; height: 18px; transition: transform .35s; } .done a:hover .ic { transform: translateX(-4px); }
-  body > footer { padding-bottom: 84px; }
   #main { min-height: 100svh; }
   @media (max-width: 720px) { .done { display: grid; padding: 20px; gap: 16px; } }
 
@@ -296,7 +295,7 @@
     .wiz { display: flex; flex-direction: column; align-items: stretch; gap: 12px; } .side { display: contents; }
     .wiz .demo { height: 232px; --z: .66; --h: 352px; order: 1; } .wiz .pan { min-height: 0; padding: 17px 20px; } .wiz .pt { padding-bottom: 12px; margin-bottom: 12px; } .wiz .ppow { padding: 6px 0 10px; } .wiz .ppow span { width: 80px; height: 80px; }
     .topic .way { margin: 0; } .segs { order: 2; margin-bottom: -10px; } .go { order: 3; } .now { margin: 0; } .lists { order: 4; margin-top: 8px; }
-    /* На невысоких телефонах кнопки шага должны помещаться над нижним переключателем. */
+    /* На невысоких телефонах кнопки шага должны быть видны без прокрутки. */
     .js .intro { padding: 4px 0 2px; } .js .intro h1 { font-size: 1.6rem; } .js .platforms { margin-top: 12px; } .topic { padding-top: 0; } .wiz { gap: 8px !important; }
     .watch { font-size: clamp(.84rem,3.9vw,.95rem); padding: 0 13px 0 11px; gap: 7px; } .go button { font-size: clamp(.9rem,4.1vw,1rem); white-space: nowrap; }
     .lead .demo, .lead li:not(.cur) { display: none; } .lead .lists { order: 1; margin: 4px 0 8px; }
@@ -305,7 +304,7 @@
   }
 </style>
 <link rel="stylesheet" href="../footer.css?v=3">
-<link rel="stylesheet" href="../steps.css?v=2">
+<link rel="stylesheet" href="../steps.css?v=3">
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -382,7 +381,6 @@
       <path d="M91 79v28m-10-10 10 10 10-10" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
     </symbol>
   </svg>
-  <nav class="switch" aria-label="Страницы"><a href="../"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8M5.5 9.5V20h13V9.5M10 20v-6h4v6"/></svg>Главная</a><a href="#top" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9.500 4.300 6.500 4 3 4v14.500c3.500 0 6.500.3 9 2 2.500-1.700 5.500-2 9-2V4c-3.500 0-6.500.3-9 2Zm0 0v14.500"/></svg>Инструкция</a></nav>
   <a class="skip" href="#main">Перейти к инструкции</a>
   <header id="top">
     <div class="wrap bar">
@@ -391,6 +389,7 @@
         <svg class="type" viewBox="0 0 506 96" aria-hidden="true"><use href="#wordmark"/></svg>
       </a>
       <nav aria-label="Быстрые ссылки">
+        <a class="hop" href="../"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8M5.5 9.5V20h13V9.5M10 20v-6h4v6"/></svg>Главная</a>
         <a class="help" href="https://lk.xama.life/support" target="_blank" rel="noopener" aria-label="Поддержка">
           <svg class="ic" aria-hidden="true"><use href="#support"/></svg><span>Поддержка</span>
         </a>
@@ -698,7 +697,7 @@
       });
     }
   </script>
-  <script src="../steps.js?v=2"></script>
+  <script src="../steps.js?v=3"></script>
   <script>
     (() => {
       const pill = document.querySelector('.platforms'), platforms = [...pill.children], chapters = document.querySelector('.chapters'), book = document.querySelector('.book'), done = document.querySelector('.done');
@@ -728,11 +727,13 @@
           [...segs.children].forEach((b, n) => b.classList.toggle('full', n <= i));
           box.querySelector('.count').textContent = lead && !i ? 'Важно' : `Шаг ${i + 1 - lead} из ${items.length - lead}`;
           box.classList.toggle('lead', !!lead && !i);
-          // Видео доступно на каждом шаге. В «Подключении» это ролик выбранного устройства, для iPhone такого нет.
-          const poster = document.querySelector(`#${id === 'connect' ? device : id} .poster`), watch = box.querySelector('.watch');
-          watch.hidden = id === 'connect' && device === 'ios';
-          watch.innerHTML = `<svg aria-hidden="true"><use href="#play"/></svg>Смотреть видео <small>${poster.textContent.match(/\d+:\d+/)[0]}</small>`;
-          watch.onclick = () => poster.click();
+          // Видео раздела доступно на каждом шаге. В «Подключении» своего ролика нет, поэтому нет и кнопки.
+          const poster = topic.querySelector('.poster'), watch = box.querySelector('.watch');
+          watch.hidden = !poster;
+          if (poster) {
+            watch.innerHTML = `<svg aria-hidden="true"><use href="#play"/></svg>Смотреть видео <small>${poster.textContent.match(/\d+:\d+/)[0]}</small>`;
+            watch.onclick = () => poster.click();
+          }
           prev.disabled = !i; const end = i === items.length - 1;
           next.innerHTML = (end ? (id === 'connect' || id === 'transfer' ? 'Готово' : 'К подключению') : lead && !i ? 'Начать' : 'Дальше') + arrow;
           demo(stage, names[i], dir, device);
